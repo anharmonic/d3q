@@ -101,7 +101,6 @@ contains
     end do
   end function
   !
-  !
   subroutine diag_degen_cmplx(nat3, dim_deg, V1, Udeg, e1)
     use fc2_interpolate, only : mat2_diag
     !
@@ -143,7 +142,6 @@ contains
     complex(dp), intent(inout) :: U(nat3,nat3)
     real(dp), intent(out), optional :: e1(nat3)
     !
-    REAL(DP),PARAMETER :: epsq = 1.e-8_dp
     integer :: i,j, dim_deg
     real(dp) :: e1_(nat3)
     !
@@ -182,7 +180,6 @@ contains
     LOGICAL :: gamma
     !
     ! RAF
-    !U = CONJG(U)
     CALL fftinterp_mat2(xq, S, fc2, U)
     CALL mat2_diag(S%nat3, U, freq)
     cq = xq
@@ -222,7 +219,6 @@ contains
     END IF
     !
   END SUBROUTINE
-  !
   !
   SUBROUTINE quter_cmplx(nq1, nq2, nq3, nat,tau,at,bg, matq, gridq, fc, xR, far)
     USE input_fc,  ONLY : forceconst2_grid, allocate_fc2_grid, write_fc2
@@ -284,7 +280,6 @@ contains
         END DO
       END DO
       IF(nRbig/=size(Rbig)/3) call errore('main','wrong nRbig',1)
-      !       WRITE(*,*) "seeking over ", nRbig," vectors"
     ELSE
       nRbig = nq1*nq2*nq3
       ALLOCATE(Rbig(3,nRbig))
@@ -298,7 +293,6 @@ contains
         END DO
       END DO
       IF(nRbig/=size(Rbig)/3) call errore('main','wrong nRbig',1)
-!        WRITE(*,*) "nfar==0 => standard FT over ", nRbig," vectors"
     ENDIF
     !
     ! dyn.mat. FFT
@@ -374,25 +368,25 @@ contains
     !
   END SUBROUTINE
   !
-  SUBROUTINE quter_R(nq, nat,tau,at,bg, xR, nR, weight)
+  SUBROUTINE quter_R(nq, nat, tau, at, xR, nR, weight)
     IMPLICIT NONE
     ! Dummy arguments
     INTEGER,INTENT(in)     :: nq(3) ! dimensions of the q-points grid
     INTEGER,INTENT(in)     :: nat ! number of atoms
     REAL(DP),INTENT(in)    :: tau(3,nat) ! atom positions (alat units)
-    REAL(DP),INTENT(in)    :: at(3,3), bg(3,3) ! real, reciprocal lattice
+    REAL(DP),INTENT(in)    :: at(3,3) ! real-space lattice vectors
     REAL(DP), allocatable, INTENT(out)    :: xR(:,:,:,:)
     integer, intent(out) :: nR(nat, nat)
     real(dp), allocatable, intent(out) :: weight(:,:,:)
     !
     REAL(DP),PARAMETER :: eps = 1.d-8
-    INTEGER :: i, na1, na2, iR, l1,l2,l3, far_
+    INTEGER :: na1, na2, iR, l1, l2, l3, far_
     INTEGER :: nRbig, nqt
-    REAL(DP),ALLOCATABLE :: Rbig(:,:)
+    REAL(DP),ALLOCATABLE :: Rbig(:,:), grown_xR(:,:,:,:), grown_weight(:,:,:)
     REAL(DP) :: dist(3), totalweight
     !
     ! For the list of used R vectors:
-    INTEGER :: nRout
+    INTEGER :: nRout, capacity
     !
     ! Stuff used to compute Wigner-Seitz weights:
     INTEGER, PARAMETER:: nrwsx=5000
@@ -400,7 +394,6 @@ contains
     REAL(DP) :: atws(3,3) ! supercell of size nq1 x nq2 x nq3
     REAL(DP) :: wg, rws(0:3,nrwsx)
     REAL(DP),EXTERNAL :: wsweight
-    !
     !
     far_ = 2
     nqt = nq(1)*nq(2)*nq(3)
@@ -423,12 +416,13 @@ contains
       END DO
     END DO
     IF(nRbig/=size(Rbig)/3) call errore('main','wrong nRbig',1)
-    !       WRITE(*,*) "seeking over ", nRbig," vectors"
     !
     ! dyn.mat. FFT
     !
-    allocate(weight(2*product(nq), nat, nat))
-    allocate(xR(3, 2*product(nq), nat, nat))
+    capacity = 2*nqt
+    allocate(weight(capacity, nat, nat))
+    allocate(xR(3, capacity, nat, nat))
+    xR = 0._dp
     weight = 0._dp
     nR = 0
     DO na2=1,nat
@@ -439,10 +433,19 @@ contains
           !
           dist(:) = Rbig(:,iR) + tau(:,na1) - tau(:,na2)
           wg = wsweight(dist,rws,nrws)
-          !wg = wg/DFLOAT(nqt)
           IF(wg > 0._dp) THEN
             !
             nRout = nRout + 1
+            if (nRout > capacity) then
+              allocate(grown_xR(3,2*capacity,nat,nat), grown_weight(2*capacity,nat,nat))
+              grown_xR = 0._dp
+              grown_weight = 0._dp
+              grown_xR(:,:capacity,:,:) = xR
+              grown_weight(:capacity,:,:) = weight
+              call move_alloc(grown_xR, xR)
+              call move_alloc(grown_weight, weight)
+              capacity = 2*capacity
+            endif
             xR(:,nRout,na1,na2) = Rbig(:,iR)
             weight(nRout,na1,na2) = wg
             totalweight=totalweight+wg/DFLOAT(nqt)
@@ -497,5 +500,4 @@ contains
     !
   END SUBROUTINE
   !
-
 end module

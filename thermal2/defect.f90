@@ -72,7 +72,6 @@ contains
       do i = 1, S%nat3
         overlap(i,iqp) = dot_product(den_UL(:,i,iqp), den_UR(:,i,iqp))
       enddo
-      ! call merge_degen(S%nat3, den_eig(:,iq), den_eig(:,iq))
     enddo
     if (grid%scattered) then
       call mpi_bsum(S%nat3, grid%nqtot, den_eig)
@@ -151,7 +150,6 @@ contains
           overlap(i,iqp) = dot_product(den_UL(:,i,iqp), den_UR(:,i,iqp))
         enddo
       endif
-      ! call merge_degen(S%nat3, den_eig(:,iq), den_eig(:,iq))
     enddo
     if (grid%scattered) then
       call mpi_bsum(S%nat3, grid%nqtot, den_eig)
@@ -176,10 +174,8 @@ contains
     complex(dp), intent(out), dimension(S%nat3, grid%nqtot) :: den_weights
     logical, optional, intent(in) :: mpi
     !
-    complex(dp), dimension(S%nat3, S%nat3) :: DL, DR, temp_U_idx
-    integer :: iq, i, idx(S%nat3), iqp
     complex(dp) :: den_eig(S%nat3, grid%nqtot)
-    real(dp) :: real_eig(S%nat3)
+
     logical :: mpi_
     !
     if(present(mpi)) then
@@ -231,10 +227,8 @@ contains
     list_of_R => R_new
   end subroutine
   !
-  subroutine build_csr_sym(A)!, row_ptr, col_ind, values)
+  subroutine build_csr_sym(A)
     complex(dp), intent(in) :: A(:,:)
-    ! integer, pointer, intent(out) :: row_ptr(:), col_ind(:)
-    ! complex(dp), pointer, intent(out) :: values(:)
     !
     integer :: nrows, ncols, i, j, count, N2
     integer, allocatable :: col_ind_(:)
@@ -244,12 +238,10 @@ contains
     ncols = size(A, 2)
     N2 = nrows * ncols
     !
-    ! allocate(row_ptr(nrows + 1))
     allocate(col_ind_(N2))
     allocate(values_(N2))
     !
     count = 0
-    ! row_ptr(1) = 1
     do i = 1, nrows
       do j = i, ncols
         if (A(i,j) /= 0._dp) then
@@ -258,14 +250,8 @@ contains
           values_(count) = A(i,j)
         end if
       end do
-      ! row_ptr(i + 1) = count + 1
     end do
     !
-    ! Resize col_ind and values arrays to actual number of non-zero elements
-    ! allocate(col_ind(count))
-    ! allocate(values(count))
-    ! col_ind = col_ind_(1:count)
-    ! values = values_(1:count)
     deallocate(col_ind_)
     deallocate(values_)
     print*, "Non-zero elements in CSR matrix: ", count / real(N2, dp) * 100.0_dp, "%"
@@ -313,10 +299,10 @@ contains
     complex(dp), allocatable :: S__(:,:), S1__(:,:), Sg__(:,:), &
       I_Sg__(:,:), Gm__(:,:), GVS__(:,:), I_GVS__(:,:), G__(:,:)
     integer, allocatable :: g0_iR(:)
-    real(dp), parameter :: alpha = 1.0_dp
+
     complex(dp) :: w_self(S%nat3, out_grid%nqtot)
     complex(dp) :: self_lw(S%nat3, out_grid%nqtot)
-    real(dp) :: scattering_rate(S%nat3, out_grid%nqtot)
+
     real(dp) :: dos(input%n_omega)
     type(q_star_cache_type), allocatable :: out_stars(:)
     complex(dp) :: T_star(S%nat3,S%nat3,48)
@@ -429,7 +415,6 @@ contains
       enddo
     enddo
     !
-
     do iw = 1+my_id, input%n_omega, num_procs
       print*, "Frequency index: ", iw
       g0 = green_0_c(iw, wg, S, grid, Us, diff_large, g0_iR)
@@ -485,7 +470,6 @@ contains
         do ibnd = 1, S%nat3
           self_energy(ibnd,iq,iw) = Tq(ibnd,ibnd,iq,iw)
         enddo
-        ! call merge_degen(S%nat3, self_energy(:,iq,iw), out_freqs(:,iq))
       enddo
       if(input%calculation == 'dos' .or. input%calculation == 'test') then
         call tetra_from_self(S, out_grid, out_freqs, Tq(:,:,:,iw), wg_out%en(iw)**2, w_self)
@@ -501,17 +485,8 @@ contains
       return
     endif
     !
-    ! do iq = 1, out_grid%nqtot
-    !   do ibnd = 1, S%nat3
-    !     x = out_freqs(ibnd,iq)*input%n_omega/wg%max_f + 1
-    !     x0 = INT(x)
-    !     dx = x - x0
-    !     lws(ibnd,iq) = (1.0_dp - dx) * Tq(ibnd,ibnd,iq,x0) + dx * Tq(ibnd,ibnd,iq,x0+1)
-    !   enddo
-    !   call merge_degen(S%nat3, lws(:,iq), out_freqs(:,iq))
-    ! enddo
     ! !
-    ! call write_file(out_freqs, lws, "spectral-full.dat", out_grid%type)
+    call check_self_causality('causality-fb.dat', wg%en, out_grid, Tq)
     select case(input%calculation)
      case('lw')
       call interpolate_self_on_shell(wg%en, out_freqs, self_energy, self_lw)
@@ -559,7 +534,7 @@ contains
       integer, intent(in) :: g0_iR(:)
       !
       complex(dp), allocatable :: g0(:,:,:)
-      complex(dp) :: g0_(S%nat3,S%nat3,size(diffs,2))
+
       complex(dp) :: g0_R(S%nat3, S%nat3, grid%nqtot)
       complex(dp) :: g0_q(S%nat3, S%nat3, grid%nqtot)
       integer :: iR, iq, iq_tetra, ibnd
@@ -597,12 +572,12 @@ contains
     type(forceconst2_sc), intent(inout) :: fc2_sc
     type(q_grid), intent(in) :: grid, sym_grid, out_grid
     !
-    integer :: iR1, iR2, iR, nR, nR_large, jR
-    integer :: i, j, iq, ibnd, N, istar, nstar
+    integer :: iR, nR, jR
+    integer :: iq, ibnd, N, istar, nstar
     real(dp) :: c
-    integer :: R(3)
+
     complex(dp), allocatable :: g0(:,:,:,:)
-    complex(dp), allocatable :: T(:,:,:)
+
     complex(dp) :: Tq(S%nat3, S%nat3,out_grid%nqtot, input%n_omega)
     complex(dp) :: self_energy(S%nat3, out_grid%nqtot, input%n_omega)
     integer :: iw
@@ -751,7 +726,7 @@ contains
     !
   end subroutine
   !
-  subroutine find_where(R, list_of_R, idx) !res(idx)
+  subroutine find_where(R, list_of_R, idx)
     integer, intent(in) :: R(3)
     integer, intent(in) :: list_of_R(:,:)
     integer, intent(out) :: idx
@@ -767,7 +742,7 @@ contains
   end subroutine
   !
   subroutine main_defect(S, fc2, fc2_sc, grid, sym_grid, out_grid, input)
-    use constants, only: BOHR_RADIUS_CM, RY_TO_CMM1
+
     type(ph_system_info), intent(in) :: S
     type(forceconst2_sc), intent(inout) :: fc2_sc
     type(forceconst2_grid), intent(in) :: fc2
@@ -786,14 +761,13 @@ contains
     integer :: iq, iw, ibnd, nR, jq, jbnd
     complex(dp), allocatable, dimension(:,:,:) :: Vqqs_out, Vms
     character(15) :: filename
-    real(dp) :: spectral_function(input%n_omega), c
+    real(dp) :: c
     real(dp), dimension(input%n_omega) :: dos, dos0
     complex(dp) :: self_energy(S%nat3, out_grid%nqtot, input%n_omega)
     complex(dp) :: w_self(S%nat3, out_grid%nqtot)
     complex(dp) :: self_ndiag(S%nat3, S%nat3, out_grid%nqtot, input%n_omega)
     CHARACTER (LEN=6), EXTERNAL :: int_to_char
-    complex(dp) :: phase_factor(grid%nqtot)
-    ! complex(dp) :: vk_plus_vm
+
     complex(dp), dimension(S%nat3,S%nat3) :: U_dagger
     !
     !> full born quantities in real space
@@ -812,10 +786,6 @@ contains
     call freq_in_grid(S, fc2, out_grid, out_freqs, out_Us)
     call freq_in_grid(S, fc2, grid, freqs, Us)
     !
-    ! call freq_in_grid_degen(S, fc2, fc2_sc, out_grid, out_freqs, out_Us, out_freqs1)
-    ! call freq_in_grid_degen(S, fc2, fc2_sc, grid, freqs, Us, freqs1)
-
-    !
     call set_wg(S, fc2, sym_grid, input, w_in)
     call set_wg(S, fc2, out_grid, input, w_out)
     call print_message("end of tetra initialization")
@@ -831,7 +801,6 @@ contains
       do jq = 1, grid%nqtot
         call fc2_sc%r2q(grid%xq(:,jq), V(:,:,jq,iq))
         V(:,:,jq,iq) = matmul(U_dagger, matmul(V(:,:,jq,iq), Us(:,:,jq)))
-        ! pixel(jq,iq) = sum(V(:,:,jq))
       enddo
     enddo
     !
@@ -844,8 +813,6 @@ contains
     do iw = 1+my_id, input%n_omega, num_procs
       !
       do iq = 1, out_grid%nqtot
-        ! if(mod(iw, input%n_omega/10) == 0) &
-        ! print"(A,A,I3,A)", input%calculation, " progress ", NINT(100 * REAL(iw,DP) / input%n_omega), "%"
         omega = w_in%en(iw)
         if (trim(input%calculation) /= 'lw') interp = w_in%w(:,:,iw)
         if (iw > 1 .and. trim(input%calculation) == 'lw') exit
@@ -862,7 +829,6 @@ contains
             enddo
           enddo
         enddo
-        ! call merge_degen(S%nat3, lws_out(:,iq), out_freqs(:,iq))
         !
         self_energy(:,iq,iw) = c*lws_out(:,iq)
         do ibnd = 1, S%nat3
@@ -887,7 +853,6 @@ contains
       else
         write(filename, '(I2.2,I2.2,A4)') out_grid%n(1), grid%n(1), '.dat'
       endif
-      ! call write_file(out_freqs, lws_out, filename, out_grid%type)
      case("spf-def")
       call write_spf('spf-1b.dat', w_in%en, self_energy, freqs)
       call write_self("self-1b.dat", w_in%en, self_energy)
@@ -916,7 +881,7 @@ contains
     character(*), intent(in) :: filename_
     real(dp) :: lw(size(freqs_, 1))
     !
-    integer :: iq_, ibnd_
+    integer :: iq_
     !
     if(.not. ionode) return
     open(10, file=filename_)
@@ -981,7 +946,6 @@ contains
     integer :: i
     character(100) :: line
     !
-
     open(278, file=filename, status='old', action='read')
     !
     read(278, '(A)') line
@@ -994,6 +958,58 @@ contains
     lws = data(5+nbnd+1:5+nbnd*2, :)
     !
   end subroutine
+  !
+  subroutine check_self_causality(filename, en, grid, sigma)
+    use, intrinsic :: ieee_arithmetic, only : ieee_is_finite
+    character(*), intent(in) :: filename
+    real(dp), intent(in) :: en(:)
+    type(q_grid), intent(in) :: grid
+    complex(dp), intent(in) :: sigma(:,:,:,:)
+    integer :: n, iq, iw, unit, violations, nonfinite
+    real(dp) :: lambda_max, tolerance, largest, scale
+    real(dp) :: eigenvalues(size(sigma,1))
+    complex(dp) :: dissipative(size(sigma,1),size(sigma,2))
+    character(8) :: status
+    real(dp), parameter :: to_cm2 = RY_TO_CMM1**2
+
+    if (.not. ionode) return
+    n = size(sigma,1)
+    violations = 0
+    nonfinite = 0
+    largest = -huge(1._dp)
+    open(newunit=unit, file=filename, status='replace', action='write')
+    write(unit,'(A)') '# iw omega_cm^-1 iq q_cart(2pi/alat) lambda_max_cm^-2 tolerance_cm^-2 status'
+    do iw = 1, size(sigma,4)
+      do iq = 1, size(sigma,3)
+        associate (matrix => sigma(:,:,iq,iw))
+          dissipative = cmplx(0._dp,-0.5_dp,dp) * (matrix - conjg(transpose(matrix)))
+          if (.not. all(ieee_is_finite(real(dissipative,dp)) .and. ieee_is_finite(aimag(dissipative)))) then
+            nonfinite = nonfinite + 1
+            write(unit,'(I6,ES18.9,I8,3ES18.9,A)') iw, en(iw)*RY_TO_CMM1, iq, &
+              grid%xq(:,iq), '               NaN               NaN NONFINITE'
+            cycle
+          endif
+          scale = maxval(abs(matrix))
+        end associate
+        call mat2_diag(n, dissipative, eigenvalues)
+        lambda_max = eigenvalues(n) * to_cm2
+        tolerance = max(1.e-8_dp, 100 * n * epsilon(1._dp) * scale * to_cm2)
+        largest = max(largest, lambda_max)
+        status = 'OK'
+        if (lambda_max > tolerance) then
+          violations = violations + 1
+          status = 'POSITIVE'
+        endif
+        write(unit,'(I6,ES18.9,I8,5ES18.9,1X,A)') iw, en(iw)*RY_TO_CMM1, iq, &
+          grid%xq(:,iq), lambda_max, tolerance, trim(status)
+      enddo
+    enddo
+    close(unit)
+    write(*,'(A,A)') 'Self-energy causality report: ', trim(filename)
+    write(*,'(A,I0,A,I0,A,I0)') '  Positive dissipative eigenvalue at ', violations, &
+      ' of ', size(sigma,3)*size(sigma,4), ' points. Non-finite matrices: ', nonfinite
+    if (largest > -huge(1._dp)) write(*,'(A,ES14.6)') '  Largest dissipative eigenvalue (cm^-2): ', largest
+  end subroutine check_self_causality
   !
   subroutine write_self(filename, en, self_energy)
     character(*), intent(in) :: filename

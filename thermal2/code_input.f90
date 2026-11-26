@@ -110,6 +110,7 @@ MODULE code_input
 !
     LOGICAL :: restart
     integer, allocatable :: sites(:)
+    character(32) :: dca_mixing = "broyden", dca_interpolation = "fourier"
     integer :: dca_grid(3)
     integer :: n_samples
 !
@@ -167,6 +168,7 @@ CONTAINS
     REAL(DP)           :: xk0_in(3) = (/ DHUGE, DHUGE, DHUGE/)          ! grid shift as fraction of half grid step
     INTEGER            :: nk_in(3) = (/-1, -1, -1/)  ! inner integration grid, only for tk_sma
     integer            :: sc_grid(3) = (/-1, -1, -1/)         ! supercell grid
+    character(32)      :: dca_mixing = "broyden", dca_interpolation = "fourier"
     integer            :: dca_grid(3) = (/-1, -1, -1/)         ! supercell grid
     integer            :: n_samples = -1
     LOGICAL            :: exp_t_factor = .false.     ! add elastic peak of raman, only in spectre calculation
@@ -257,7 +259,7 @@ CONTAINS
     !
     NAMELIST /definput / &
       calculation, mode, file_mat2, file_mat3, outdir, prefix, asr2, asr3, sc_grid, e0, &
-      nk, n_omega, use_symm, delta_approx, conc, dca_grid, isotope_scattering, &
+      nk, n_omega, use_symm, delta_approx, conc, dca_grid, dca_mixing, dca_interpolation, isotope_scattering, &
       impurity_element, n_samples
     NAMELIST  / lwinput / &
       calculation, outdir, prefix, &
@@ -415,6 +417,12 @@ CONTAINS
     input%asr2                         =  asr2
     input%asr3                         =  asr3
     input%sc_grid                      =  sc_grid
+    if (dca_mixing /= 'broyden' .and. dca_mixing /= 'broyden-unsafe' .and. dca_mixing /= 'linear') &
+      call errore("read_input", "dca_mixing must be broyden, broyden-unsafe or linear", 1)
+    input%dca_mixing                   =  dca_mixing
+    if (dca_interpolation /= 'fourier' .and. dca_interpolation /= 'fejer') &
+      call errore("read_input", "dca_interpolation must be fourier or fejer", 1)
+    input%dca_interpolation            =  dca_interpolation
     input%dca_grid                     =  dca_grid
     input%n_samples                    =  n_samples
     input%delta_approx                 =  delta_approx
@@ -1029,6 +1037,8 @@ CONTAINS
       CALL mpi_broadcast(3,nk_in)
       call mpi_broadcast(3, sc_grid)
       call mpi_broadcast(3, dca_grid)
+      call mpi_broadcast(dca_mixing)
+      call mpi_broadcast(dca_interpolation)
       call mpi_broadcast(n_samples)
       CALL mpi_broadcast(nq)
       CALL mpi_broadcast(outdir)

@@ -1,5 +1,7 @@
 module dca
+  use, intrinsic :: ieee_arithmetic, only : ieee_is_finite
   use kinds, only: dp
+  use asr_def, only: impose_asr_def
   use symm_q_mat, only : apply_sym, get_symmetry_q_star, apply_sym_q_star
   use thtetra, only: tetra_init_sym, tetra_init, tetra_weights_green, &
     deallocate_tetra, tetra_output, set_wg, equiv_grid
@@ -12,14 +14,13 @@ module dca
     quter_cmplx, fftinterp_mat2_cmplx, quter_R
   use defect, only : tetra_from_self_cart, write_spf_ndiag, write_spf, &
     write_self, write_dos, tetra_from_self_diag, find_where, tetra_from_self, &
-    interpolate_self_on_shell, write_lw, write_self_matrix
+    interpolate_self_on_shell, write_lw, write_self_matrix, check_self_causality
   use input_fc, only: ph_system_info, allocate_fc2_grid
   use q_grids, only: q_grid, q_grid_copy, q_grid_symmetrize, setup_simple_grid
-  ! use mpi_thermal, only: mpi_bsum, ionode, num_procs, my_id, ierr
   use code_input, only: code_input_type
   use functions, only: invzmat
   use constants, only: tpi, pi
-  use quter_defect, only : forceconst2_sc, inside_ws, write_fc2_sc_RR
+  use quter_defect, only : forceconst2_sc, inside_ws
   use functions, only: f_gauss
   use fc3_interpolate, only: forceconst3, sparse, d3_mixed, sum_R3
   use merge_degenerate, only: merge_degen
@@ -64,7 +65,7 @@ contains
     sinc_3d = sk(1) * sk(2) * sk(3)
   end function
   !
-  subroutine find_where_real(R, list_of_R, idx) !res(idx)
+  subroutine find_where_real(R, list_of_R, idx)
     real(dp), intent(in) :: R(3)
     real(dp), intent(in) :: list_of_R(:,:)
     integer, intent(out) :: idx
@@ -115,38 +116,6 @@ contains
       " abs=", max_diff, " rel=", rel_diff
     deallocate(mat_sym)
   end subroutine check_apply_symmetry
-  !
-  subroutine flip_positive_imag_eigs(n, mat)
-    integer, intent(in) :: n
-    complex(dp), intent(inout) :: mat(n,n)
-    !
-    complex(dp) :: eig_l(n,n), eig_r(n,n), eig(n), overlap(n)
-    integer :: i, j, k
-    logical :: changed
-    !
-    eig_l = mat
-    call mat2_diag(n, eig_l, eig_r, eig)
-    changed = .false.
-    do i = 1, n
-      if(aimag(eig(i)) > 0._dp) then
-        eig(i) = cmplx(real(eig(i), dp), -aimag(eig(i)), kind=dp)
-        changed = .true.
-      endif
-    enddo
-    if(changed) then
-      do i = 1, n
-        overlap(i) = dot_product(eig_l(:,i), eig_r(:,i))
-      enddo
-      mat = 0._dp
-      do k = 1, n
-        do j = 1, n
-          do i = 1, n
-            mat(i,j) = mat(i,j) + eig(k) * conjg(eig_l(j,k)) * eig_r(i,k) / overlap(k)
-          enddo
-        enddo
-      enddo
-    endif
-  end subroutine
   !
   subroutine symmetrize_mat_cmplx(equiv, vec)
     integer, intent(in) :: equiv(:)
@@ -228,8 +197,6 @@ contains
     !! symmetric and scattered, normal order
     type(q_grid), intent(in) :: out_grid
     !! symmetric and not scattered, normal order
-    ! complex(dp), allocatable, intent(in) :: self_fb(:,:,:,:)
-    ! real(dp), allocatable, intent(in) :: xR_fb(:,:)
     type(tetra_output) :: wg, wg_out
     !
     complex(dp), allocatable, dimension(:) :: delta_in, delta_out
@@ -245,29 +212,44 @@ contains
     real(dp), allocatable, dimension(:,:) :: xq, R, f, out_freqs, site_mass_eps, scattering_rate
     real(dp), allocatable, dimension(:) :: host_isotope_mass, host_isotope_conc, &
       host_isotope_cdf, impurity_isotope_mass, impurity_isotope_conc, impurity_isotope_cdf
-    integer, allocatable, dimension(:) :: pos, c_equiv, iq_of, ind, equiv_full, equiv
+    integer, allocatable, dimension(:) :: pos, c_equiv, equiv
     integer, allocatable, dimension(:,:) :: kq
     integer :: Nc, idef, ipos, i, j, k, iq, jq, iw, n_eq_sites, &
-      it, NSAMPLES, NSAMPLES_LOCAL, MAXITER, sc_iter, MEMORY, NQ, kkq, na1, na2, j1, j2, &
-      cluster_mesh(3), iqp, N_ITER_TOT, iR, jR, Q_mesh(3), ntot, istar, nstar
-    real(dp) :: conc, ABS_TOLERANCE, REL_TOLERANCE, ALPHA_MIX, max_diff, max_diff_coarse
+      it, NSAMPLES, NSAMPLES_LOCAL, MAXITER, sc_iter, MEMORY, NQ, kkq, na1, na2, j1, &
+      cluster_mesh(3), iqp, N_ITER_TOT, iR, Q_mesh(3), ntot
+    real(dp) :: conc, ABS_TOLERANCE, REL_TOLERANCE, ALPHA_MIX, max_diff
     real(dp) :: dos(input%n_omega), shift(3), simulated_conc
-    logical :: conv, single_sample, check_symmetry, symmetrize_output
-    complex(dp) :: A(S%nat3,S%nat3), eigc(S%nat3)
+    logical :: single_sample, check_symmetry, symmetrize_output, trace_causality, linear_mixing
+    complex(dp) :: A(S%nat3,S%nat3)
     logical, allocatable :: impurity_site(:,:,:)
     integer :: host_atom, impurity_atom, host_type, na_def
-    real(dp) :: host_reference_mass, host_natural_mass, impurity_natural_mass, output_scale
+    real(dp) :: host_reference_mass
     character(len=2) :: host_element, impurity_element
     type(q_grid) :: c_grid, in_grid_full
-    type(q_star_cache_type), allocatable :: out_stars(:)
-    complex(dp), allocatable :: self_star(:,:,:)
+
     character(len=32) :: env_value
+    real(dp), parameter :: initial_eta = 1._dp ! cm^-2
+    real(dp) :: accepted_fraction
+    logical :: safeguarded_mixing, mixing_blocked
     !
     integer :: defect_idef(S%nat)
-    real(dp), allocatable :: img_xR(:,:,:,:), img_weight(:,:,:), xR(:,:)
-    integer :: img_nR(S%nat, S%nat), n_tot_sites
+    real(dp), allocatable :: img_xR(:,:,:,:), img_weight(:,:,:)
+    integer :: img_nR(S%nat, S%nat)
+    real(dp), allocatable :: fejer_weights(:,:)
+    logical :: use_fejer
     !
     if(input%calculation == "test") call init_random_seed()
+    call get_environment_variable("DCA_TRACE_CAUSALITY", env_value)
+    trace_causality = trim(env_value) == "1"
+    call mpi_broadcast(trace_causality)
+    use_fejer = input%dca_interpolation == 'fejer'
+    linear_mixing = input%dca_mixing == 'linear'
+    safeguarded_mixing = input%dca_mixing == 'broyden'
+    if (ionode) then
+      write(*,'(A,A)') 'DCA mixing: ', trim(input%dca_mixing)
+      write(*,'(A,A)') 'DCA interpolation: ', trim(input%dca_interpolation)
+      write(*,'(A,ES14.6)') 'DCA initial eta (cm^-2): ', initial_eta
+    endif
     call get_environment_variable("DCA_CHECK_SYM", env_value)
     check_symmetry = len_trim(env_value) > 0 .and. trim(env_value) /= "0"
     call get_environment_variable("DCA_OUTPUT_SYM", env_value)
@@ -299,14 +281,10 @@ contains
     NQ = product(input%nk_in) / Nc
     Q_mesh = input%nk_in / cluster_mesh
     xq = grid_vec_cart(cluster_mesh, S%bg, divide=.true.)
-    xR = grid_vec_cart(cluster_mesh, S%at)
     shift = xq(:,v2index([1,1,1],cluster_mesh))
     shift = cryst2cart(shift, S%at, -1)
     shift = shift * (Q_mesh-1) / 2 / Q_mesh
     shift = cryst2cart(shift, S%bg, 1)
-    ! do iq = 1, size(xq,2)
-    !   xq(:,iq) = xq(:,iq) + shift
-    ! enddo
     !
     call setup_simple_grid(S%bg, input%nk_in(1), input%nk_in(2), input%nk_in(3), in_grid_full, -shift)
     call q_grid_copy(in_grid_full, in_grid)
@@ -314,11 +292,6 @@ contains
     call equiv_grid(in_grid, S, equiv)
     if(num_procs > 1) call in_grid%scatter()
     if(num_procs > 1) call in_grid_full%scatter()
-    !if(num_procs > 1) call in_grid_full%scatter()
-    ! call in_grid_full%symmetrize(S)
-    ! call equiv_grid(in_grid_full, S, equiv_full)
-    ! call in_grid_full%destroy()
-    ! call setup_simple_grid(S%bg, in_grid%n(1), in_grid%n(2), in_grid%n(3), in_grid_full)
     !
     call setup_simple_grid(S%bg, cluster_mesh(1), cluster_mesh(2), cluster_mesh(3), c_grid)
     call c_grid%symmetrize(S)
@@ -377,19 +350,8 @@ contains
       call prepare_isotope_distribution(impurity_element, impurity_isotope_mass, &
         impurity_isotope_conc, impurity_isotope_cdf)
       host_reference_mass = S%amass(host_type) / MASS_DALTON_TO_RY
-      ! host_natural_mass = sum(host_isotope_mass * host_isotope_conc)
-      ! impurity_natural_mass = sum(impurity_isotope_mass * impurity_isotope_conc)
       if(ionode) then
         print*, "Explicit isotope scattering enabled"
-        ! print"(A,A,A,F12.6)", "Host ", trim(host_element), &
-        !   " reference mass (user average): ", host_reference_mass
-        ! call print_isotope_distribution("Host", host_element, host_isotope_mass, host_isotope_conc)
-        ! call print_isotope_distribution("Impurity", impurity_element, &
-        ! impurity_isotope_mass, impurity_isotope_conc)
-        ! if(abs(host_natural_mass-host_reference_mass) > 1.e-3_dp) &
-        !   print"(A,F12.6,A,F12.6)", "WARNING: NIST natural host average ", &
-        !     host_natural_mass, " differs from the user reference mass ", host_reference_mass
-        ! print"(A,F12.6)", "Impurity natural average mass: ", impurity_natural_mass
       endif
     endif
     !
@@ -435,7 +397,7 @@ contains
     delta_in = 0._dp
     delta_out = 0._dp
     !
-    call center_V(xq, S, S_sc, fc2_sc, Vqqs)
+    call center_V(xq, S, S_sc, fc2_sc, Vqqs, input%asr3)
     ! Explicit isotope disorder is present on every site, so it must always be
     ! configuration-averaged even when the impurity concentration is dilute.
     single_sample = Nc * n_eq_sites * conc < 1._dp
@@ -562,13 +524,13 @@ contains
       enddo
     enddo
     !
-    call quter_R(cluster_mesh, S%nat, S%tau, S%at, S%bg, img_xR, img_nR, img_weight)
-    !
-    call fourier_basis(c_out, out_grid)
-    !
-    !>
-    self_next = 0._dp
-    self_before = 0._dp
+    if (use_fejer) then
+      call build_fejer_weights(fejer_weights)
+    else
+      call quter_R(cluster_mesh, S%nat, S%tau, S%at, img_xR, img_nR, img_weight)
+      call fourier_basis(c_out, out_grid)
+      if (trace_causality .and. ionode) call trace_fourier_kernel()
+    endif
     !
     dos = 0._dp
     N_ITER_TOT = 0
@@ -578,6 +540,12 @@ contains
     if(ionode) print*, ""
     do iw = 1, input%n_omega
       if(fc2_sc%def_type == "inclusion" .and. iw == 1) cycle
+      ! Start each frequency from the same dissipative self-energy.
+      self_before = 0._dp
+      do i = 1, S%nat3
+        self_before(i,i,:) = cmplx(0._dp, -initial_eta / RY_TO_CMM1**2, dp)
+      enddo
+      delta_in = reshape(self_before, [S%nat3**2*Nc])
       if(.not. contain(input%mode, "mass") .and. .not. contain(input%mode, "fc")) then
         V = VK + VM * wg%en(iw)**2
       elseif(contain(input%mode, "mass")) then
@@ -588,6 +556,7 @@ contains
         call errore("dca_selfnrg", "invalid mode for DCA self-energy calculation", 1)
       endif
       !
+      if (trace_causality) call trace_potential(iw)
       Gi = 0._dp
       do iq = 1, in_grid_full%nq
         iqp = iq + in_grid_full%iq0
@@ -595,6 +564,7 @@ contains
           matmul(diag_cmplx(1/(wg%w(:,wg%e(iqp),iw)* Nc * NQ)), UT_fine(:,:,iqp)))
       enddo
       call mpi_bsum(S%nat3, S%nat3, in_grid_full%nqtot, Gi)
+      mixing_blocked = .false.
       do sc_iter = 1, MAXITER
         !
         if(ionode) print*, sc_iter
@@ -634,10 +604,8 @@ contains
           ! factor 1/Nc, so Nc*c_eff is required in the numerator to account
           ! for all translated defect positions.  The ATA overcounting
           ! correction, however, is local and must contain the probability
-          ! c_eff = conc*n_eq_sites that a primitive cell is defective, not
           ! the probability Nc*c_eff that the whole cluster contains a defect.
           !
-          ! Sigma = Nc*c_eff*V [1-(1-c_eff)*G0*V]^{-1}
           Gf_conf = matmul(Gf0, V(:,:,1))
           Gf_avg = id_mat(S%nat3*Nc) - (1._dp-conc*n_eq_sites) * Gf_conf
           call invzmat(S%nat3*Nc, Gf_avg)
@@ -648,7 +616,6 @@ contains
           Gf_avg = 0.0_dp
           do it = 1, NSAMPLES_LOCAL
             ! > construction of G_conf for a given configuration
-            ! Gi_conf = 0.0_dp
             !
             Gf_conf = Gf0i - V(:,:,it)
             call invzmat(S%nat3*Nc, Gf_conf)
@@ -664,7 +631,9 @@ contains
         do iq = 1, Nc
           G_avg(:,:,iq) = Gf_avg((iq-1)*S%nat3+1:iq*S%nat3,(iq-1)*S%nat3+1:iq*S%nat3)
         enddo
+        if (trace_causality .and. ionode) call trace_dyson('before apply_sym')
         call apply_sym(S, G_avg, c_equiv, xq, .true.)
+        if (trace_causality .and. ionode) call trace_dyson('after apply_sym')
         !
         do iq = 1, Nc
           call invzmat(S%nat3, G_avg(:,:,iq))
@@ -674,24 +643,40 @@ contains
             self_next(:,:,iq) = G0i_cluster(:,:,iq) - G_avg(:,:,iq)
           endif
         enddo
-        do iq = 1, Nc
-          call flip_positive_imag_eigs(S%nat3, self_next(:,:,iq))
-        enddo
-        !
-        ! self_before = self_next
-        ! exit
+        max_diff = maxval(abs(self_next - self_before))
+        if (safeguarded_mixing) then
+          ! Test the fixed-point residual at the last accepted iterate.
+          if (all(abs(real(self_before - self_next, dp)) < ABS_TOLERANCE + abs(real(self_next, dp)) * REL_TOLERANCE) .and. &
+              all(abs(aimag(self_before - self_next)) < ABS_TOLERANCE + abs(aimag(self_next)) * REL_TOLERANCE)) exit
+        endif
         delta_out = reshape(self_next, [S%nat3**2*Nc])
-        call mix_broyden_full(S%nat3**2*Nc, delta_out, delta_in, &
-          ALPHA_MIX, sc_iter, MEMORY, df, dv)
+        if (linear_mixing) then
+          delta_in = (1._dp - ALPHA_MIX) * delta_in + ALPHA_MIX * delta_out
+        else
+          call mix_broyden_full(S%nat3**2*Nc, delta_out, delta_in, &
+            ALPHA_MIX, sc_iter, MEMORY, df, dv)
+          if (trace_causality .and. ionode .and. sc_iter == 2) call trace_broyden_coefficient()
+          if (safeguarded_mixing) then
+            call safeguard_broyden_step(accepted_fraction, mixing_blocked)
+            if (mixing_blocked) exit
+            if (trace_causality .and. ionode) write(*,'(A,I0,A,I0,A,ES14.6)') 'DCA trace iw=', iw, &
+              ' iter=', sc_iter, ' accepted Broyden fraction = ', accepted_fraction
+          endif
+        endif
         self_before = reshape(delta_in, [S%nat3, S%nat3, Nc])
+        if (trace_causality .and. ionode) call trace_sigma('after mixing', self_before)
         !
-        !
-        if(all(abs(real(self_before - self_next, dp)) < ABS_TOLERANCE + abs(real(self_next, dp)) * REL_TOLERANCE) .and. &
+        if (.not. safeguarded_mixing) then
+          if(all(abs(real(self_before - self_next, dp)) < ABS_TOLERANCE + abs(real(self_next, dp)) * REL_TOLERANCE) .and. &
           all(abs(aimag(self_before - self_next)) < ABS_TOLERANCE + abs(aimag(self_next)) * REL_TOLERANCE)) exit
+        endif
         !
       enddo ! self-energy SC cycle
       N_ITER_TOT = N_ITER_TOT + sc_iter - 1
-      if(sc_iter - 1 /= MAXITER) then
+      if (mixing_blocked) then
+        if (ionode) write(*,'(A,I0,A,I0,A,ES14.6)') 'frequency ', iw, &
+          ' NOT converged: no admissible mixing step at iteration ', sc_iter, '. Max Dyson residual: ', max_diff
+      elseif(sc_iter - 1 /= MAXITER) then
         if(ionode) print"(A,I4,A,I4,A)", "frequency ", iw, " converged in ", sc_iter-1, " iterations."
       else
         if(ionode) print"(A,I4,A,I4,A,E15.3)", "frequency ", iw, &
@@ -700,18 +685,23 @@ contains
       !
       do iq = 1, out_grid%nqtot
         A = 0._dp
-        do jq = 1+my_id, Nc, num_procs
-          A = A + self_before(:,:,jq) * c_out(:,:,jq,iq)
-        enddo
+        if (use_fejer) then
+          do jq = 1+my_id, Nc, num_procs
+            A = A + self_before(:,:,jq) * fejer_weights(jq,iq)
+          enddo
+        else
+          do jq = 1+my_id, Nc, num_procs
+            A = A + self_before(:,:,jq) * c_out(:,:,jq,iq)
+          enddo
+        endif
         call mpi_bsum(S%nat3, S%nat3, A)
-        ! call invzmat(S%nat3, A)
-        ! A = A + ialpha
         self_out_grid(:,:,iq,iw) = matmul(UT_out(:,:,iq), matmul(A, U_out(:,:,iq)))
         do i = 1, S%nat3
           self_out_diag(i,iq,iw) = self_out_grid(i,i,iq,iw)
         enddo
       enddo
     enddo ! frequency loop
+    call check_self_causality('causality-dca.dat', wg%en, out_grid, self_out_grid)
     !
     if(ionode) print*, "Average number of iterations per frequency:", real(N_ITER_TOT,dp) / input%n_omega
     select case(input%calculation)
@@ -743,12 +733,151 @@ contains
       call write_spf_ndiag('spf-dca-ndiag-test.dat', wg%en, self_out_grid(:,:,:1,:), out_freqs(:,:1))
       call write_spf('spf-dca-test.dat', wg%en, self_out_diag(:,:1,:), out_freqs(:,:1))
       call write_self('self-dca-test.dat', wg%en, self_out_diag(:,:1,:))
+      if (trace_causality) call write_self_matrix('selfmat-dca-test.dat', wg%en, self_out_grid)
      case default
       if(ionode) print*, "WARNING: unknown DCA calculation type"
     end select
     !
   contains
     !
+    subroutine safeguard_broyden_step(fraction, blocked)
+      real(dp), intent(out) :: fraction
+      logical, intent(out) :: blocked
+      complex(dp) :: linear_candidate(size(delta_in)), correction(size(delta_in))
+      integer :: reduction
+
+      blocked = .false.
+      fraction = 1._dp
+      if (dissipative_step(delta_in)) return
+
+      linear_candidate = reshape((1._dp - ALPHA_MIX) * self_before + ALPHA_MIX * self_next, [size(delta_in)])
+      if (.not. dissipative_step(linear_candidate)) then
+        ! Keep the last admissible iterate and report failure to converge.
+        delta_in = reshape(self_before, [size(delta_in)])
+        blocked = .true.
+        return
+      endif
+
+      correction = delta_in - linear_candidate
+      do reduction = 1, 24
+        fraction = fraction * 0.5_dp
+        delta_in = linear_candidate + fraction * correction
+        if (dissipative_step(delta_in)) return
+      enddo
+      fraction = 0._dp
+      delta_in = linear_candidate
+    end subroutine safeguard_broyden_step
+
+    logical function dissipative_step(candidate)
+      complex(dp), intent(in) :: candidate(:)
+      complex(dp) :: matrix(S%nat3,S%nat3), test_matrix(S%nat3,S%nat3)
+      integer :: ik, mode, offset, info, n
+      real(dp) :: tolerance
+
+      dissipative_step = .false.
+      n = S%nat3
+      do ik = 1, Nc
+        offset = (ik-1) * n*n
+        matrix = reshape(candidate(offset+1:offset+n*n), [n,n])
+        if (.not. all(ieee_is_finite(real(matrix,dp)) .and. ieee_is_finite(aimag(matrix)))) return
+        tolerance = max(1.e-8_dp / RY_TO_CMM1**2, 100*n*epsilon(1._dp)*maxval(abs(matrix)))
+        test_matrix = cmplx(0._dp,0.5_dp,dp) * (matrix - conjg(transpose(matrix)))
+        do mode = 1, n
+          test_matrix(mode,mode) = test_matrix(mode,mode) + tolerance
+        enddo
+        call zpotrf('U', n, test_matrix, n, info)
+        if (info /= 0) return
+      enddo
+      dissipative_step = .true.
+    end function dissipative_step
+
+    subroutine trace_potential(iw)
+      integer, intent(in) :: iw
+      integer :: sample
+      real(dp) :: rank_norm(num_procs)
+
+      ! Each MPI rank owns only its local configurations.
+      rank_norm = 0._dp
+      do sample = 1, size(V,3)
+        rank_norm(my_id+1) = max(rank_norm(my_id+1), &
+          maxval(abs(V(:,:,sample) - conjg(transpose(V(:,:,sample))))))
+      enddo
+      call mpi_bsum(num_procs, rank_norm)
+      if (ionode) write(*,'(A,I0,A,ES14.6)') 'DCA trace iw=', iw, &
+        ': max |V-V^dagger| (cm^-2) = ', maxval(rank_norm) * RY_TO_CMM1**2
+    end subroutine trace_potential
+
+    subroutine trace_dyson(stage)
+      character(*), intent(in) :: stage
+      integer :: ik
+      complex(dp) :: inverse_g(S%nat3,S%nat3), sigma(S%nat3,S%nat3), h(S%nat3,S%nat3)
+      real(dp) :: bath_min, sigma_max, eig(S%nat3)
+
+      real(dp) :: min_bath, max_sigma
+
+      if (single_sample) return
+      min_bath = huge(1._dp)
+      max_sigma = -huge(1._dp)
+      do ik = 1, Nc
+        h = cmplx(0._dp,-0.5_dp,dp) * (G0i_cluster(:,:,ik) - conjg(transpose(G0i_cluster(:,:,ik))))
+        call mat2_diag(S%nat3, h, eig)
+        bath_min = eig(1)
+        inverse_g = G_avg(:,:,ik)
+        call invzmat(S%nat3, inverse_g)
+        sigma = G0i_cluster(:,:,ik) - inverse_g
+        h = cmplx(0._dp,-0.5_dp,dp) * (sigma - conjg(transpose(sigma)))
+        call mat2_diag(S%nat3, h, eig)
+        sigma_max = eig(S%nat3)
+        min_bath = min(min_bath, bath_min)
+        max_sigma = max(max_sigma, sigma_max)
+        if (sc_iter == 1) write(*,'(A,I0,A,I0,1X,A,A,2ES18.8)') 'DCA trace iw=', iw, ' K=', ik, trim(stage), &
+          ': bath min, Sigma max (cm^-2) = ', bath_min * RY_TO_CMM1**2, sigma_max * RY_TO_CMM1**2
+      enddo
+      write(*,'(A,I0,A,I0,1X,A,A,2ES18.8)') 'DCA trace iw=', iw, ' iter=', sc_iter, trim(stage), &
+        ': bath min, Sigma max (cm^-2) = ', min_bath * RY_TO_CMM1**2, max_sigma * RY_TO_CMM1**2
+    end subroutine trace_dyson
+
+    subroutine trace_broyden_coefficient()
+      complex(dp) :: linear_candidate(size(delta_in)), direction(size(delta_in)), coefficient
+      real(dp) :: norm_squared, real_coefficient
+      integer :: matrix_shape(3)
+
+      ! At iteration 2 the previous accepted iterate is the first linear
+      ! candidate. Broyden subtracts a multiple of their difference.
+      direction = ALPHA_MIX * reshape(self_next - self_before, [size(delta_in)])
+      linear_candidate = reshape(self_before, [size(delta_in)]) + direction
+      norm_squared = real(dot_product(direction, direction), dp)
+      if (norm_squared <= tiny(1._dp)) return
+      coefficient = dot_product(direction, linear_candidate - delta_in) / norm_squared
+      write(*,'(A,I0,A,2ES19.10)') 'DCA trace iw=', iw, ' iter=2 Broyden c (real, imag) = ', coefficient
+      write(*,'(A,ES14.6)') 'DCA trace coefficient reconstruction relative residual = ', &
+        norm2(abs(linear_candidate - delta_in - coefficient * direction)) / &
+        max(norm2(abs(linear_candidate - delta_in)), tiny(1._dp))
+      matrix_shape = shape(self_before)
+      real_coefficient = real(coefficient, dp)
+      call trace_sigma('linear candidate', reshape(linear_candidate, matrix_shape))
+      call trace_sigma('Broyden with real c', reshape(linear_candidate - real_coefficient * direction, matrix_shape))
+      real_coefficient = max(0._dp, min(1._dp, real_coefficient))
+      call trace_sigma('Broyden with c in [0,1]', reshape(linear_candidate - real_coefficient * direction, matrix_shape))
+    end subroutine trace_broyden_coefficient
+
+    subroutine trace_sigma(stage, sigma)
+      character(*), intent(in) :: stage
+      complex(dp), intent(in) :: sigma(:,:,:)
+      complex(dp) :: h(S%nat3,S%nat3)
+      real(dp) :: eig(S%nat3), max_sigma
+      integer :: ik
+
+      max_sigma = -huge(1._dp)
+      do ik = 1, Nc
+        h = cmplx(0._dp,-0.5_dp,dp) * (sigma(:,:,ik) - conjg(transpose(sigma(:,:,ik))))
+        call mat2_diag(S%nat3, h, eig)
+        max_sigma = max(max_sigma, eig(S%nat3))
+      enddo
+      write(*,'(A,I0,A,I0,1X,A,A,ES18.8)') 'DCA trace iw=', iw, ' iter=', sc_iter, trim(stage), &
+        ': Sigma max (cm^-2) = ', max_sigma * RY_TO_CMM1**2
+    end subroutine trace_sigma
+
     subroutine prepare_isotope_distribution(element_name, isotope_mass, isotope_conc, isotope_cdf)
       character(len=*), intent(in) :: element_name
       real(dp), allocatable, intent(out) :: isotope_mass(:), isotope_conc(:), isotope_cdf(:)
@@ -790,10 +919,75 @@ contains
       enddo
     end subroutine print_isotope_distribution
     !
+    subroutine build_fejer_weights(weights)
+      real(dp), allocatable, intent(out) :: weights(:,:)
+      integer :: iq, ik, axis, point, n
+      integer :: node(3,Nc)
+      real(dp) :: q(3), scaled_q, distance, numerator, axis_weight(maxval(cluster_mesh),3)
+
+      allocate(weights(Nc,out_grid%nqtot))
+      do ik = 1, Nc
+        node(:,ik) = index2v(ik, cluster_mesh) + 1
+      enddo
+      do iq = 1, out_grid%nqtot
+        q = cryst2cart(out_grid%xq(:,iq), S%at, -1)
+        do axis = 1, 3
+          n = cluster_mesh(axis)
+          scaled_q = modulo(q(axis), 1._dp) * n
+          ! At a grid node the one-dimensional weights are exactly cardinal.
+          if (abs(scaled_q - anint(scaled_q)) <= 8*n*epsilon(1._dp)) then
+            axis_weight(:n,axis) = 0._dp
+            axis_weight(modulo(nint(scaled_q),n)+1,axis) = 1._dp
+          else
+            numerator = sin(pi*scaled_q) / n
+            do point = 1, n
+              distance = (scaled_q - (point-1)) / n
+              axis_weight(point,axis) = (numerator / sin(pi*distance))**2
+            enddo
+          endif
+        enddo
+        do ik = 1, Nc
+          weights(ik,iq) = axis_weight(node(1,ik),1) * axis_weight(node(2,ik),2) * axis_weight(node(3,ik),3)
+        enddo
+        weights(:,iq) = weights(:,iq) / sum(weights(:,iq))
+      enddo
+    end subroutine build_fejer_weights
+    !
+    subroutine trace_fourier_kernel()
+      integer :: iq, ik, worst_q, worst_k, nonpositive, n
+      complex(dp) :: kernel(S%nat3,S%nat3)
+      real(dp) :: eig(S%nat3), exchange_error, minimum, tolerance
+
+      n = S%nat3
+      exchange_error = 0._dp
+      minimum = huge(1._dp)
+      nonpositive = 0
+      do iq = 1, out_grid%nqtot
+        do ik = 1, Nc
+          kernel = c_out(:,:,ik,iq)
+          exchange_error = max(exchange_error, maxval(abs(kernel - conjg(transpose(kernel)))))
+          tolerance = 100 * n * epsilon(1._dp) * max(1._dp, maxval(abs(kernel)))
+          kernel = 0.5_dp * (kernel + conjg(transpose(kernel)))
+          call mat2_diag(n, kernel, eig)
+          if (eig(1) < -tolerance) nonpositive = nonpositive + 1
+          if (eig(1) < minimum) then
+            minimum = eig(1)
+            worst_q = iq
+            worst_k = ik
+          endif
+        enddo
+      enddo
+      write(*,'(A,ES14.6)') 'DCA Fourier kernel max |C-C^dagger| = ', exchange_error
+      write(*,'(A,ES14.6,A,I0,A,I0)') 'DCA Fourier kernel minimum eigenvalue = ', minimum, &
+        ' at iq=', worst_q, ', K=', worst_k
+      write(*,'(A,I0,A,I0)') 'DCA Fourier kernels with a negative eigenvalue: ', nonpositive, ' of ', Nc*out_grid%nqtot
+    end subroutine trace_fourier_kernel
+    !
     subroutine fourier_basis(c_Qq, grid)
       complex(dp), allocatable, intent(out) :: c_Qq(:,:,:,:)
       type(q_grid), intent(in) :: grid
-      !
+      integer :: jq, iq, na1, na2, iR
+
       allocate(c_Qq(S%nat3, S%nat3, Nc, grid%nqtot))
       c_Qq = 0._dp
       do jq = 1, grid%nqtot
@@ -803,13 +997,13 @@ contains
               do iR = 1, img_nR(na1,na2)
                 c_Qq(3*(na1-1)+1:3*na1,3*(na2-1)+1:3*na2, iq, jq) = &
                   c_Qq(3*(na1-1)+1:3*na1,3*(na2-1)+1:3*na2, iq, jq) + &
-                  e_iqr(xq(:,iq)- grid%xq(:,jq), img_xR(:,iR,na1,na2)) * img_weight(iR,na1,na2) / Nc
+                  e_iqr(xq(:,iq)-grid%xq(:,jq), img_xR(:,iR,na1,na2)) * img_weight(iR,na1,na2) / Nc
               enddo
             enddo
           enddo
         enddo
       enddo
-    end subroutine
+    end subroutine fourier_basis
     !
     subroutine sample_fixed_concentration(c, defect_sites, n_selected)
       real(dp), intent(in) :: c
@@ -868,7 +1062,7 @@ contains
     !
   end subroutine
   !
-  SUBROUTINE center_V(xq, S, S_sc, fc2_sc, Vqqs)
+  SUBROUTINE center_V(xq, S, S_sc, fc2_sc, Vqqs, asr_method)
     !-----------------------------------------------------------------------
     ! Apply ONE symmetry that maps atom1 -> atom2 to center potential there
     !
@@ -881,6 +1075,8 @@ contains
     type(forceconst2_sc), INTENT(IN) :: fc2_sc
     complex(dp), allocatable, intent(out) :: Vqqs(:,:,:,:,:)
     !
+    character(*), intent(in), optional :: asr_method
+    character(8) :: method
     real(dp):: trans(3), shift_real(3)
     integer, dimension(3,3) :: SM, SMT, SM1, SMT1
     integer, dimension(3,S%nat) :: atom_shift
@@ -890,9 +1086,9 @@ contains
     real(dp), allocatable :: tens4(:,:,:,:,:,:)
     real(dp) :: tau_cryst(3,S%nat)
     REAL(DP), ALLOCATABLE :: work(:,:,:,:,:,:)
-    character(100) :: filename
     !
-    !
+    method = 'local'
+    if (present(asr_method)) method = asr_method
     Nq = size(xq,2)
     N = product(fc2_sc%nq)
     allocate(Vqqs(S%nat3,S%nat3,Nq,Nq,size(fc2_sc%defects,2)))
@@ -959,17 +1155,14 @@ contains
         fc_temp%taudef = S%tau(:,fc2_sc%defects(1,site))
       endif
       call fc_temp%center(fc2_sc%nq, S)
-      write(filename, "(A,I3.3,A)") "fc2_sc", site, ".dat"
-      call write_fc2_sc_RR(S, fc_temp, trim(filename))
+      call impose_asr_def(S, fc_temp, method)
       !
-      ! call translate_xR(fc_temp, trans)
       do iq = 1, Nq
         call fc_temp%r2q(xq(:,iq))
         do jq = 1, Nq
           call fc_temp%r2q(xq(:,jq), Vqqs(:,:,iq,jq,site))
         enddo
       enddo
-      ! call translate_xR(fc_temp, -trans)
       !
       call fc_temp%deallocate()
     enddo

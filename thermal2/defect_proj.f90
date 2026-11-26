@@ -7,7 +7,6 @@ module defect_proj
   use thutils
   use input_fc, only: ph_system_info, allocate_fc2_grid
   use q_grids, only: q_grid, q_grid_copy, q_grid_symmetrize
-  ! use mpi_thermal, only: mpi_bsum, ionode, num_procs, my_id, ierr
   use code_input, only: code_input_type
   use functions, only: invzmat
   use constants, only: tpi
@@ -63,7 +62,6 @@ contains
         Us(i+(na-1)*3,i,1) = 1 / sqrt(real(S%nat,dp))  ! set acoustic modes at Gamma to uniform translation
       end do
     end do
-    ! print*, dot_product(Us(:,1,1), Us(:,1,1))
     !
     call freq_phq_safe([0.0_dp, 0.0_dp, 0.0_dp], Sd, fc2d, F, U)
     do i = 1, 3
@@ -71,7 +69,6 @@ contains
         U(i+(na-1)*3,i) = 1 / sqrt(real(Sd%nat,dp))  ! set acoustic modes at Gamma to uniform translation
       end do
     end do
-    ! print*, dot_product(U(:,1), U(:,1))
     !
     do iq = 1, N
       do i = 1, S%nat3
@@ -84,34 +81,13 @@ contains
       enddo
     enddo
 
-    ! do i = 1, Sd%nat
-    !   v0(3*(i-1)+1:3*i) = Us(3*(i_map(i)-1)+1:3*i_map(i),4,1) / sqrt(real(N,dp))
-    ! enddo
-    !
     C = matmul(conjg(transpose(U)), U0)
-    ! print*, abs(C(24,4))**2
-    ! print*, abs(C(27,4))**2
-    ! print*, freqs(4,1)
-    ! print*, abs(dot_product(U(:,N*S%nat3-2), U0(:,4)))**2
-    ! print*, F(24)
-    ! print*, F(27)
-    ! do i = 1, S%nat3*N
-    !   print"(2E20.8)", real(U(i,N*S%nat3)), real(v0(i))
-    ! enddo
     !
     open(unit=99, file='defect_proj.dat', status='replace')
     do i = 1, size(C,2)
       write(99,*) abs(C(:,i))**2
     end do
     close(99)
-    !
-    !
-    ! open(unit=100, file='dos_uc_sc.dat', status='replace')
-    ! do iq = 1, N
-    !   do i = 1, S%nat3
-    !     write(100,"(2E20.8)") F(i + (iq-1)*S%nat3), freqs(i,iq)
-    !   enddo
-    ! enddo
     !
     close(100)
     deallocate(freqs, Us, xq, R, U, C, U0, F)

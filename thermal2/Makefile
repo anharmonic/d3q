@@ -62,6 +62,7 @@ print-%  : ; @echo $* = $($*)
 THERMALK2_OBJS = \
 mpi_thermal.o \
 asr2.o \
+asr_def.o \
 casimir.o \
 code_input.o \
 decompose_d2.o \
