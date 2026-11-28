@@ -6,6 +6,7 @@ module quter_defect
   implicit none
   !
   integer, parameter :: nfar = 2
+  private :: build_atom_map
   !
   type :: list1
     integer, pointer :: list(:,:)
@@ -72,39 +73,67 @@ contains
   !
   !> map_atm_sc(inat, iR) = inat_sc
   function map_uc2sc(S, S_sc, sc_grid)
-    use thutils, only : cryst2cart
-    TYPE(ph_system_info), intent(in) :: S, S_sc
+    type(ph_system_info), intent(in) :: S, S_sc
     integer, intent(in) :: sc_grid(3)
-    integer :: ndef
-    !
-    logical :: idef(S_sc%nat)
     integer, allocatable :: map_uc2sc(:,:)
-    integer :: i, isc, iR, n_add
-    real(dp) :: r_cryst(3)
-    !
-    allocate(map_uc2sc(S%nat, PRODUCT(sc_grid)))
-    map_uc2sc = -1
-    idef = .false.
-    ndef = 0
+
+    call build_atom_map(S, S_sc, sc_grid, map_uc2sc)
+  end function map_uc2sc
+
+  subroutine build_atom_map(S, S_sc, sc_grid, atom_map)
+    use thutils, only : cryst2cart
+    type(ph_system_info), intent(in) :: S, S_sc
+    integer, intent(in) :: sc_grid(3)
+    integer, allocatable, intent(out) :: atom_map(:,:)
+    real(dp), allocatable :: site_distance(:,:), atom_distance(:)
+    real(dp), allocatable :: tau_uc(:,:), tau_sc(:,:)
+    real(dp) :: r_cryst(3), distance, tolerance, conflict_distance
+    integer :: i, isc, iR, nR
+
+    nR = product(sc_grid)
+    allocate(atom_map(S%nat, nR), site_distance(S%nat, nR), atom_distance(S_sc%nat))
+    allocate(tau_uc(3, S%nat), tau_sc(3, S_sc%nat))
+    atom_map = -1
+    site_distance = huge(1._dp)
+    atom_distance = huge(1._dp)
+    conflict_distance = huge(1._dp)
+
+    do i = 1, S%nat
+      tau_uc(:,i) = cryst2cart(S%tau(:,i), S%bg, -1)
+    enddo
+    do isc = 1, S_sc%nat
+      tau_sc(:,isc) = cryst2cart(S_sc%tau(:,isc), S_sc%bg, -1) * sc_grid
+    enddo
+
     do i = 1, S%nat
       do isc = 1, S_sc%nat
-        r_cryst = cryst2cart(S_sc%tau(:,isc), S_sc%bg, -1)*sc_grid - &
-          cryst2cart(S%tau(:,i), S%bg, -1)
-        if (NORM2(r_cryst - NINT(r_cryst))<1e-1_dp) then
-          iR = v2index(NINT(r_cryst), sc_grid)
-          if (map_uc2sc(i, iR) > -1) CALL errore("map_uc2sc", "found same atom in same R", 1)
-          if (iR < 1 .or. iR > PRODUCT(sc_grid)) CALL errore("map_uc2sc", "R is out of bound", ABS(iR))
-          map_uc2sc(i, iR) = isc
+        r_cryst = tau_sc(:,isc) - tau_uc(:,i)
+        iR = iR_of(nint(r_cryst), sc_grid)
+        distance = norm2(r_cryst - nint(r_cryst))
+
+        ! A second candidate for either endpoint makes the tolerance ambiguous.
+        conflict_distance = min(conflict_distance, max(distance, site_distance(i,iR)), &
+                               max(distance, atom_distance(isc)))
+        if (distance < site_distance(i,iR)) then
+          site_distance(i,iR) = distance
+          atom_map(i,iR) = isc
         endif
+        atom_distance(isc) = min(atom_distance(isc), distance)
       enddo
     enddo
-    n_add = S_sc%nat - product(sc_grid)*S%nat
-    if (n_add < 0 .and. 0 /= n_add + count(map_uc2sc == -1)) then
-      print*, n_add, count(map_uc2sc == -1)
-      CALL errore("map_uc2sc", "some atoms are not mapped", 1)
-    endif
 
-  end function
+    ! The smallest inclusive tolerance must cover the side with fewer entries.
+    if (S_sc%nat <= size(atom_map)) then
+      tolerance = max(0._dp, maxval(atom_distance))
+    else
+      tolerance = max(0._dp, maxval(site_distance))
+    endif
+    if (tolerance >= conflict_distance) then
+      call errore("build_atom_map", "no distance tolerance gives a complete one-to-one atom mapping", 1)
+    endif
+    where (site_distance > tolerance) atom_map = -1
+  end subroutine build_atom_map
+
 !
   SUBROUTINE get_equiv_sites( nat, na0, equiv_list )
 
@@ -192,48 +221,25 @@ contains
   end subroutine
   !
   function map_sc2uc(S, S_sc, sc_grid, which)
-    TYPE(ph_system_info), intent(in) :: S, S_sc
+    type(ph_system_info), intent(in) :: S, S_sc
     integer, intent(in) :: sc_grid(3)
-    character(*) :: which
-    !
-    integer, allocatable :: map_sc2uc(:)
-    integer :: i, isc, iR, el
-    real(dp) :: r_cryst(3), tau(3), tau_sc(3)
-    !
+    character(*), intent(in) :: which
+    integer, allocatable :: map_sc2uc(:), atom_map(:,:)
+    integer :: i, isc, iR
+
+    if (which /= "R" .and. which /= "nat") call errore("map_sc2uc", "which is not R or nat", 1)
+
+    call build_atom_map(S, S_sc, sc_grid, atom_map)
     allocate(map_sc2uc(S_sc%nat))
     map_sc2uc = -1
-    do i = 1, S%nat
-      do isc = 1, S_sc%nat
-        tau_sc = S_sc%tau(:,isc)
-        call cryst_to_cart(1, tau_sc, S_sc%bg, -1)
-        tau = S%tau(:,i)
-        call cryst_to_cart(1, tau, S%bg, -1)
-        r_cryst = tau_sc*sc_grid - tau
-        if (NORM2(r_cryst - NINT(r_cryst))<1e-1) then
-          if (map_sc2uc(isc) /= -1) then
-            print*, "i, isc, r_cryst", i, isc, map_sc2uc(isc)
-            call errore("map_sc2uc", "We already have found this defect", isc)
-          endif
-          iR = v2index(NINT(r_cryst), sc_grid)
-          if (which == "R") then
-            el = iR
-          elseif (which == "nat") then
-            el = i
-          else
-            CALL errore("map_sc2uc", "which is not R or nat", 1)
-          endif
-          if (iR < 1 .or. iR > PRODUCT(sc_grid)) CALL errore("map_sc2uc", "R is out of bound", ABS(iR))
-          map_sc2uc(isc) = el
-        endif
-        !
+    do iR = 1, size(atom_map, 2)
+      do i = 1, S%nat
+        isc = atom_map(i,iR)
+        if (isc == -1) cycle
+        map_sc2uc(isc) = merge(iR, i, which == "R")
       enddo
     enddo
-    if (COUNT(map_sc2uc == -1) + S%nat * product(sc_grid) /= S_sc%nat) then
-      print*, "grid is", sc_grid
-      print*, map_sc2uc
-      CALL errore("map_sc2uc", "some atoms are not mapped", 1)
-    endif
-  end function
+  end function map_sc2uc
   !
   SUBROUTINE allocate_fc2_nodef(fc, S, grid)
     use thutils, only : grid_vec
