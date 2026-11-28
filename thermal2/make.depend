@@ -22,10 +22,8 @@ PROGRAM_sqom.o : mpi_thermal.o
 PROGRAM_tdph.o : mpi_thermal.o
 PROGRAM_test_fc2.o : mpi_thermal.o
 PROGRAM_test_gauge_fix.o : mpi_thermal.o
-PROGRAM_tetra.o : mpi_thermal.o
 PROGRAM_tk.o : mpi_thermal.o
 asr2.o : mpi_thermal.o
-asr2_test.o : mpi_thermal.o
 asr_def.o : mpi_thermal.o
 casimir.o : mpi_thermal.o
 code_input.o : mpi_thermal.o
@@ -69,7 +67,6 @@ rigid_d3.o : mpi_thermal.o
 simtet.o : mpi_thermal.o
 symm_q_mat.o : mpi_thermal.o
 test_print.o : mpi_thermal.o
-tetra_raja.o : mpi_thermal.o
 thfftw.o : mpi_thermal.o
 thtetra.o : mpi_thermal.o
 timers.o : mpi_thermal.o
@@ -262,14 +259,6 @@ PROGRAM_test_gauge_fix.o : ./fc2_interp.o
 PROGRAM_test_gauge_fix.o : ./functions.o
 PROGRAM_test_gauge_fix.o : ./test_print.o
 PROGRAM_test_gauge_fix.o : ./utils.o
-PROGRAM_tetra.o : ./code_input.o
-PROGRAM_tetra.o : ./defect.o
-PROGRAM_tetra.o : ./fc2_interp.o
-PROGRAM_tetra.o : ./fc3_interp.o
-PROGRAM_tetra.o : ./mpi_thermal.o
-PROGRAM_tetra.o : ./tetra_raja.o
-PROGRAM_tetra.o : ./thtetra.o
-PROGRAM_tetra.o : ./utils.o
 PROGRAM_tk.o : ./PROGRAM_tk.o
 PROGRAM_tk.o : ./casimir.o
 PROGRAM_tk.o : ./code_input.o
@@ -287,7 +276,6 @@ PROGRAM_tk.o : ./q_grids.o
 PROGRAM_tk.o : ./timers.o
 PROGRAM_tk.o : ./variational_tk.o
 asr2.o : ./input_fc.o
-asr2_test.o : ./input_fc.o
 asr_def.o : ./mpi_thermal.o
 asr_def.o : ./ph_system.o
 asr_def.o : ./quter_defect.o
@@ -485,7 +473,6 @@ simtet.o : ./q_grids.o
 simtet.o : ./thtetra.o
 symm_q_mat.o : ./input_fc.o
 symm_q_mat.o : ./utils.o
-tetra_raja.o : ./mpi_thermal.o
 thtetra.o : ./code_input.o
 thtetra.o : ./fc2_interp.o
 thtetra.o : ./input_fc.o
