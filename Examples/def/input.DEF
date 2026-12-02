@@ -1,0 +1,24 @@
+&definput
+  calculation = 'self'
+  mode = 'fb'
+  file_mat2 = 'mat2R-si'
+  file_mat3 = 'mat2D-P-sub'
+  asr3 = "local"
+  asr2 = "diff" 
+  nk = 20,20,20
+  sc_grid = 4,4,4
+  dca_grid = 5,5,5
+  dca_mixing = "broyden"
+  dca_interpolation = "fourier"
+  n_omega = 4
+  use_symm = .true.
+  conc = 0.1
+  n_samples = 100
+  isotope_scattering = .false.
+ /
+QPOINTS crystal
+2
+-0.1 0 0 1
+0.1 0 0 50
+
+

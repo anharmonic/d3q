@@ -63,15 +63,18 @@ CONTAINS
     grid%nqtot = 0
     grid%iq0 = 0
     grid%xq0 = 0._dp
+    grid%symmetrized = .false.
   END SUBROUTINE
 
   SUBROUTINE q_grid_copy(grid, copy)
     IMPLICIT NONE
-    CLASS(q_grid),INTENT(inout) :: grid, copy
+    CLASS(q_grid),INTENT(in) :: grid
+    type(q_grid),intent(out) :: copy
     IF(allocated(copy%xq)) DEALLOCATE(copy%xq)
     ALLOCATE(copy%xq(3,grid%nq))
     IF(allocated(copy%w)) DEALLOCATE(copy%w)
     ALLOCATE(copy%w(grid%nq))
+    copy%type = grid%type
     copy%n  = grid%n
     copy%scattered  = grid%scattered
     copy%shifted =   grid%shifted
@@ -79,40 +82,71 @@ CONTAINS
     copy%nqtot =  grid%nqtot
     copy%iq0 =  grid%iq0
     copy%xq0 =  grid%xq0
+    copy%xq = grid%xq
+    copy%symmetrized = grid%symmetrized
   END SUBROUTINE
-
+  !
+  subroutine symmetrize_system(S)
+    USE cell_base,        ONLY : at, bg
+    USE symm_base,        ONLY : set_sym, irt
+    USE ph_system,        ONLY : ph_system_info
+    use ions_base, only : atm
+    !
+    IMPLICIT NONE
+    TYPE(ph_system_info), INTENT(IN) :: S
+    REAL(DP), ALLOCATABLE :: m_loc(:,:), xq(:,:), wq(:)
+    ! at/bg/atm are needed as global variables by set_sym.
+    at = S%at
+    bg = S%bg
+    atm = S%atm
+    if (allocated(irt)) then
+      if (size(irt, 2) /= S%nat) deallocate(irt)
+    endif
+    ALLOCATE(m_loc(3,S%nat))
+    m_loc = 0._dp
+    !
+    CALL set_sym(S%nat, S%tau, S%ityp, 1, m_loc) ! 1 = nspin I think
+  end subroutine
+  !
   SUBROUTINE q_grid_symmetrize(grid, S)
     USE cell_base,        ONLY : at, bg
     USE symm_base,        ONLY : set_sym, nsym, s_symm_base => s, time_reversal, t_rev
     USE ph_system,        ONLY : ph_system_info
+    use constants,       ONLY : eps12
+    use ions_base, only : atm
 
     IMPLICIT NONE
-    CLASS(q_grid),INTENT(inout) :: grid
+    class(q_grid), INTENT(inout) :: grid
     TYPE(ph_system_info), INTENT(IN) :: S
-    REAL(DP), ALLOCATABLE :: m_loc(:,:), xq(:,:), wq(:)
+    REAL(DP), ALLOCATABLE :: xq(:,:), wq(:)
     INTEGER :: nxq
+    real(dp) :: xq0(3)
     EXTERNAL kpoint_grid
     ! at is needed as global variable by set_sym_bl
-    at = S%at
-    ! bg is needed as global variable by symmatrix (to resimmetrize)
-    bg = S%bg
-    IF(.not.allocated(m_loc))  THEN
-      ALLOCATE(m_loc(3,S%nat))
-      m_loc = 0._dp
-    ENDIF
+    call symmetrize_system(S)
+    if(grid%scattered) call errore("q_grid_symmetrize", "it's better to symmetrize before scattering", 1)
+    !
     IF(.not. allocated(xq)) ALLOCATE(xq(3,grid%nqtot))
     IF(.not. allocated(wq)) ALLOCATE(wq(grid%nqtot))
-
-    CALL set_sym(S%nat, S%tau, S%ityp, 1, m_loc) ! 1 = nspin I think
+    xq0 = grid%xq0
+    call cryst_to_cart(1, xq0, S%at, -1)
+    xq0 = xq0 * 2 * grid%n
+    if (any(ABS(NINT(xq0)-xq0) > eps12)) call errore("q_grid_symmetrize", &
+      "grid shift is not 0 or 1", 1)
     CALL kpoint_grid(nsym, time_reversal, .false., s_symm_base, t_rev, S%bg, grid%nqtot, &
-      0,0,0, grid%n(1),grid%n(2),grid%n(3), nxq, xq, wq)
-    grid%xq = xq(:,1:nxq)
-    grid%w = wq(1:nxq)
+      NINT(xq0(1)),NINT(xq0(2)),NINT(xq0(3)), grid%n(1),grid%n(2),grid%n(3), nxq, xq, wq)
+    deallocate(grid%xq)
+    deallocate(grid%w)
+    ALLOCATE(grid%xq(3,nxq))
+    ALLOCATE(grid%w(nxq))
+    grid%xq = xq(:,:nxq)
+    grid%w = wq(:nxq)
+    deallocate(wq)
+    deallocate(xq)
     grid%nq = nxq
     grid%nqtot = nxq
-    ioWRITE(*,*) "simple grid has", nxq, "irreducible q-points"
-    ioWRITE(*,*) " found", nsym, "symmetries"
     grid%symmetrized = .true.
+    ioWRITE(stdout, "(A,I4.3,A)") "Symmetrized grid now has ", nxq, " points"
   END SUBROUTINE
 
   SUBROUTINE q_grid_scatter(grid, quiet)
@@ -401,6 +435,44 @@ CONTAINS
     !
   END SUBROUTINE setup_bz_grid
   !
+  subroutine revert_grid(grid)
+    IMPLICIT NONE
+    TYPE(q_grid),INTENT(inout) :: grid
+    real(dp) :: temp(3,grid%nq)
+    INTEGER :: iq, iq_n
+    !
+    if (grid%scattered) &
+      call errore("revert_grid", "grid should not be scattered", 1)
+    DO iq = 1,grid%nq
+      iq_n = v2index_n(index2v(iq, grid%n), grid%n)
+      temp(:,iq_n) = grid%xq(:,iq)
+    ENDDO
+    !
+    grid%xq = temp
+    !
+  contains
+    pure subroutine int_div(num, denom, q, r)
+      integer, intent(in) :: num, denom
+      integer, intent(out) :: q, r
+      q = num/denom
+      r = mod(num, denom)
+    end subroutine int_div
+    !
+    pure function v2index_n(v, mesh)
+      integer, intent(in) :: v(3), mesh(3)
+      integer :: v2index_n
+      v2index_n = (v(3)*mesh(2) + v(2))*mesh(1) + v(1) + 1
+    end function
+    !
+    pure function index2v(i, mesh)
+      integer, intent(in) :: i, mesh(3)
+      integer :: index2v(3)
+      integer :: aux
+      call int_div(i - 1, mesh(3), aux, index2v(3))
+      call int_div(aux, mesh(2), index2v(1), index2v(2))
+    end function
+    !
+  END SUBROUTINE revert_grid
   ! \/o\________\\\_________________________________________/^>
   SUBROUTINE setup_simple_grid(bg, n1,n2,n3, grid, xq0)
     USE input_fc, ONLY : ph_system_info
@@ -417,7 +489,7 @@ CONTAINS
     grid%n(2) = n2
     grid%n(3) = n3
     grid%nq = n1*n2*n3
-        !
+    !
     IF(allocated(grid%xq)) CALL errore("setup_simple_grid", "grid is already allocated", 1)
     ALLOCATE(grid%xq(3,grid%nq))
     ALLOCATE(grid%w(grid%nq))
@@ -704,11 +776,11 @@ CONTAINS
     grid%xq = grid%xq*max_q/nshells
     IF(nshells>1)THEN
       DO j = order,1,-1
-      DO i = nshells,1,-1
-         !print*, ">>", i, (j-1)*nshells+i, grid%nq
-         grid%xq(:,(j-1)*nshells+i) = grid%xq(:,j) * i
-         grid%w((j-1)*nshells+i) = grid%w(j) * i ! this is "r dr" once renormalized
-      ENDDO
+        DO i = nshells,1,-1
+          !print*, ">>", i, (j-1)*nshells+i, grid%nq
+          grid%xq(:,(j-1)*nshells+i) = grid%xq(:,j) * i
+          grid%w((j-1)*nshells+i) = grid%w(j) * i ! this is "r dr" once renormalized
+        ENDDO
       ENDDO
       ! I only include Gamma once, with no weight
       grid%xq(:,grid%nq) = 0._dp
@@ -759,8 +831,10 @@ CONTAINS
       !RETURN
     ENDIF
     !
-    IF(nq_new>1 .and. path%nq==0) &
+    IF(nq_new>1 .and. path%nq==0) then
+      print*, nq_new, path%nq
       CALL errore('setup_path', 'cannot bootstrap the path', 1)
+    endif
     !
     IF(nq_new<-1) CALL errore("setup_path", "nq_new must be >= -1",1)
     !
@@ -1005,7 +1079,6 @@ CONTAINS
   END FUNCTION B_right_hand_side
 
 END MODULE q_grids
-
 
 
 

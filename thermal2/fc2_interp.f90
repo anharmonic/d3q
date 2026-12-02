@@ -37,6 +37,8 @@ MODULE fc2_interpolate
   INTERFACE mat2_diag
 !     MODULE PROCEDURE mat2_diag_save     ! temporary space is reused (save)
     MODULE PROCEDURE mat2_diag_pure       ! temporary space is reallocated every time
+    module procedure mat2_diag_cmplx
+    module procedure mat2_diag_cmplx_LR
 !     MODULE PROCEDURE mat2_diag_pure_dac ! same, using Divide & Conquer algorithm
   END INTERFACE
 
@@ -146,7 +148,7 @@ CONTAINS
     USE constants, ONLY : tpi
     IMPLICIT NONE
     !
-    REAL(DP),INTENT(in) :: xq(3)
+    REAL(DP),INTENT(in) :: xq(:)
     TYPE(ph_system_info),INTENT(in) :: S
     TYPE(forceconst2_grid),INTENT(in) :: fc
     COMPLEX(DP),INTENT(out) :: D(S%nat3, S%nat3)
@@ -184,7 +186,7 @@ CONTAINS
 !/!$OMP END DO
 !/!$OMP END PARALLEL
     !
-    IF(S%lrigid) CALL add_rgd_blk_d3(xq, S, D, xq_hat)
+    IF(S%lrigid .and. size(xq) == 3) CALL add_rgd_blk_d3(xq, S, D, xq_hat)
     !
   END SUBROUTINE fftinterp_mat2_flat_mkl
   !
@@ -378,6 +380,81 @@ CONTAINS
     !
   END SUBROUTINE mat2_diag_pure
   !
+  SUBROUTINE mat2_diag_cmplx_LR(n, VL, VR, w2)
+    IMPLICIT NONE
+    !
+    INTEGER, INTENT(in) :: n
+    COMPLEX(DP), INTENT(inout) :: VL(n, n)
+    COMPLEX(DP), INTENT(out) :: VR(n, n)
+    COMPLEX(DP), INTENT(out) :: w2(n)
+    !
+    INTEGER :: lwork, info
+    COMPLEX(DP), ALLOCATABLE :: work(:), D(:,:)
+    real(dp) :: rwork(2*n)
+    !
+    ! Workspace size query
+    COMPLEX(DP) :: work_query(1)
+    !
+    ! Query optimal workspace size
+    lwork = -1
+    ALLOCATE(D(n,n)) ! Right eigenvectors; you can remove if not needed
+    D = VL
+    CALL ZGEEV('V', 'V', n, D, n, w2, VL, n, VR, n, work_query(1), lwork, rwork, info)
+    lwork = INT(REAL(work_query(1), DP))
+    ALLOCATE(work(lwork))
+    !
+    ! Compute eigenvalues and right eigenvectors
+    CALL ZGEEV('V', 'V', n, D, n, w2, VL, n, VR, n, work, lwork, rwork, info)
+    if(ABS(info) /= 0) then
+      print*, D
+      CALL errore ('mat2_diag','ZHEEV info =/= 0',ABS(info))
+    endif
+    !
+    ! Eigenvalues are now in w2(:)
+    ! Right eigenvectors are in vr(:,i) if you need them
+    !
+    DEALLOCATE(work, D)
+    !
+  END SUBROUTINE
+  !
+  SUBROUTINE mat2_diag_cmplx(n, D, w2)
+    IMPLICIT NONE
+    !
+    INTEGER, INTENT(in) :: n
+    COMPLEX(DP), INTENT(inout) :: D(n, n)
+    COMPLEX(DP), INTENT(out) :: w2(n)
+    !
+    INTEGER :: lwork, info
+    COMPLEX(DP), ALLOCATABLE :: work(:), vr(:,:)
+    real(dp) :: rwork(2*n)
+    COMPLEX(DP) :: vl(1,1)  ! Dummy left eigenvector array
+    !
+    ! Workspace size query
+    COMPLEX(DP) :: work_query(1)
+    !
+    ! Query optimal workspace size
+    lwork = -1
+    ALLOCATE(vr(n,n)) ! Right eigenvectors; you can remove if not needed
+    CALL ZGEEV('N', 'V', n, D, n, w2, vl, n, vr, n, work_query(1), lwork, rwork, info)
+    lwork = INT(REAL(work_query(1), DP))
+    ALLOCATE(work(lwork))
+    !
+    ! Compute eigenvalues and right eigenvectors
+    CALL ZGEEV('N', 'V', n, D, n, w2, vl, n, vr, n, work, lwork, rwork, info)
+    if(ABS(info) /= 0) then
+      print*, D
+      CALL errore ('mat2_diag','ZHEEV info =/= 0',ABS(info))
+    endif
+    !
+    ! Eigenvalues are now in w2(:)
+    ! Right eigenvectors are in vr(:,i) if you need them
+    !
+    D = vr
+    DEALLOCATE(work)
+    DEALLOCATE(vr)
+    !
+  END SUBROUTINE
+  !
   ! IN PLACE diagonalization of D using divide and conquer,
   ! should be faster, but it'sactually slower for small number of atoms
   ! Cannot declare explicitly pure, because ILAENZ and ZHEEV aren't pure
@@ -444,7 +521,7 @@ CONTAINS
     gamma = ALL( ABS(cq-NINT(cq))<epsq)
     IF( gamma )THEN
       freq(1:3) = 0._dp
-      if(present(U)) U(:,1:3) = (0._dp, 0._dp)
+      !if(present(U)) U(:,1:3) = (0._dp, 0._dp)
     ENDIF
 
     chk(:) = cq(:)*fc2%nq(:)
@@ -554,11 +631,12 @@ CONTAINS
     TYPE(ph_system_info),INTENT(in)   :: S
     TYPE(forceconst2_grid),INTENT(in) :: fc2
     REAL(DP),INTENT(out)              :: freq(S%nat3)
-    COMPLEX(DP),INTENT(out)           :: U(S%nat3,S%nat3)
+    COMPLEX(DP), optional, INTENT(out)           :: U(S%nat3,S%nat3)
     REAL(DP),PARAMETER :: eps = 0._dp
+    complex(dp) :: U_(S%nat3, S%nat3)
     !
-    CALL fftinterp_mat2(xq, S, fc2, U)
-    CALL mat2_diag(S%nat3, U, freq)
+    CALL fftinterp_mat2(xq, S, fc2, U_)
+    CALL mat2_diag(S%nat3, U_, freq)
     !U = CONJG(U)
     WHERE    (freq >  eps)
       freq = DSQRT(freq)
@@ -568,6 +646,7 @@ CONTAINS
       freq = 0._dp
     ENDWHERE
     !
+    if(present(U)) U = U_
   END SUBROUTINE freq_phq
   !
   ! Interpolate dynamical matrice at q and diagonalize it
@@ -819,7 +898,7 @@ CONTAINS
     USE input_fc,    ONLY : ph_system_info, forceconst2_grid, write_fc2, multiply_mass_dyn, div_mass_fc2
     USE asr2_module,        ONLY : impose_asr2
     USE rigid_d3, ONLY : rgd_blk_d3
-  
+
     IMPLICIT NONE
     INTEGER :: nfar
     CHARACTER(len=256) :: filein, fileout
@@ -828,8 +907,8 @@ CONTAINS
     INTEGER :: i,j,k, nqi, nqj, nqk, nq, na,nb,a,b, nua,nub, numax
     REAL(DP),ALLOCATABLE :: gridq(:,:), w2ref(:), w2mld(:), w2in(:), w2out(:)
     COMPLEX(DP),ALLOCATABLE :: matq(:,:,:,:,:), &
-                               Din(:,:), Dref(:,:), Dmld(:,:), Dout(:,:), Dout2(:,:), &
-                               U(:,:), Uref(:,:), Umld(:,:), Umld0(:,:), WWout(:,:)
+      Din(:,:), Dref(:,:), Dmld(:,:), Dout(:,:), Dout2(:,:), &
+      U(:,:), Uref(:,:), Umld(:,:), Umld0(:,:), WWout(:,:)
     REAL(DP) :: xq(3), xqh(3), olap, maxolap
     LOGICAL :: lrigid_save
     !
@@ -841,46 +920,49 @@ CONTAINS
     ALLOCATE(Din(S%nat3,S%nat3))
     ALLOCATE(Dout(S%nat3,S%nat3))
     ALLOCATE(U(S%nat3,S%nat3))
-  
+
+    lrigid_save = S%lrigid
+    S%lrigid = .false.
     nq = 0
     DO i = 0,nqi-1
-    DO j = 0,nqj-1
-    DO k = 0,nqk-1
-      nq = nq+1
-      xq = s%bg(:,1)*i/DBLE(nqi) + s%bg(:,2)*j/DBLE(nqj) + s%bg(:,3)*k/DBLE(nqk)
-      gridq(:,nq) = xq
-      
-      IF(nq==1) THEN
-         xq(1) = 1.d-8
-      ENDIF
-  
-      CALL fftinterp_mat2(xq, S, fcin, Din)
-      !Din = multiply_mass_dyn(S, Din)
-  
-  
-      DO nb = 1,S%nat
-      DO na = 1,S%nat
-      DO b = 1,3
-       nub = (nb-1)*3+b
-       DO a = 1,3
-        nua = (na-1)*3+a
-        matq(a,b,na,nb, nq) = Din(nua,nub)
-       ENDDO
+      DO j = 0,nqj-1
+        DO k = 0,nqk-1
+          nq = nq+1
+          xq = s%bg(:,1)*i/DBLE(nqi) + s%bg(:,2)*j/DBLE(nqj) + s%bg(:,3)*k/DBLE(nqk)
+          gridq(:,nq) = xq
+
+          IF(nq==1) THEN
+            xq(1) = 1.d-8
+          ENDIF
+
+          CALL fftinterp_mat2(xq, S, fcin, Din)
+          !Din = multiply_mass_dyn(S, Din)
+
+
+          DO nb = 1,S%nat
+            DO na = 1,S%nat
+              DO b = 1,3
+                nub = (nb-1)*3+b
+                DO a = 1,3
+                  nua = (na-1)*3+a
+                  matq(a,b,na,nb, nq) = Din(nua,nub)
+                ENDDO
+              ENDDO
+            ENDDO
+          ENDDO
+          !CALL rgd_blk_d3 (nqi,nqj,nqk,S%nat,matq(:,:,:,:,nq),gridq(:,nq), &
+          !              S%tau,Smld%epsil,Smld%zeu,S%bg,S%omega,S%celldm(1), .false.,-1._dp)
+        ENDDO
       ENDDO
-      ENDDO
-      ENDDO
-      !CALL rgd_blk_d3 (nqi,nqj,nqk,S%nat,matq(:,:,:,:,nq),gridq(:,nq), &
-      !              S%tau,Smld%epsil,Smld%zeu,S%bg,S%omega,S%celldm(1), .false.,-1._dp)
     ENDDO
-    ENDDO
-    ENDDO
-  
+
     !S%lrigid    = .false.
     !S%zeu = 0._dp
     !S%epsil = 0._dp
-  
+
     CALL quter(nqi, nqj, nqk, S%nat,S%tau,S%at,S%bg, matq, gridq, fcout, far=nfar)
     !CALL write_fc2(fileout, S, fcout)
     !
+    S%lrigid = lrigid_save
   END SUBROUTINE
 END MODULE fc2_interpolate

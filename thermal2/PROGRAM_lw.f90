@@ -12,12 +12,12 @@
 !
 !
 MODULE linewidth_program
-   USE timers
-   !
-   USE kinds,       ONLY : DP
-   !USE mpi_thermal,      ONLY : ionode
+  USE timers
+  !
+  USE kinds,       ONLY : DP
+  !USE mpi_thermal,      ONLY : ionode
 #include "mpi_thermal.h"
-   !
+  !
 CONTAINS
    SUBROUTINE LW_QBZ_LINE(input, qpath, S, fc2, fc3)
       USE fc2_interpolate,    ONLY : fftinterp_mat2, mat2_diag, freq_phq_path
@@ -139,28 +139,28 @@ CONTAINS
          MODE_SELECTION : &
             IF (TRIM(input%mode) == "full") THEN
 
-            timer_CALL t_lwphph%start()
-            ls = selfnrg_q(qpath%xq(:,iq), input%nconf, input%T, sigma_ry, &
-               S, grid, fc2, fc3, w2, D)
-            timer_CALL t_lwphph%stop()
-            !
-            DO it = 1,input%nconf
-               ! Add isotopes and Casimir to the imaginary part of ls
-               lsx = ls(:,it) - CMPLX(0._dp, lw_isot(:,it)+lw_casimir(:),kind=DP)
-               !
-               IF(TRIM(input%sort_freq)=="shifted") THEN
-                  CALL resort_w_ls(S%nat3, w2, lsx)
-               ELSE
-                  lsx = lsx + w2
-               ENDIF
+        timer_CALL t_lwphph%start()
+        ls = selfnrg_q(qpath%xq(:,iq), input%nconf, input%T, sigma_ry, &
+          S, grid, fc2, fc3, w2, D)
+        timer_CALL t_lwphph%stop()
+        !
+        DO it = 1,input%nconf
+          ! Add isotopes and Casimir to the imaginary part of ls
+          lsx = ls(:,it) - CMPLX(0._dp, lw_isot(:,it)+lw_casimir(:),kind=DP)
+          !
+          IF(TRIM(input%sort_freq)=="shifted") THEN
+            CALL resort_w_ls(S%nat3, w2, lsx)
+          ELSE
+            lsx = lsx + w2
+          ENDIF
 
-               IF(qpath%w(iq)==0._dp .and. iq>1 .and. ionode) WRITE(1000+it, *)
-               ioWRITE(1000+it, '(i4,f12.6,2x,3f12.6,2x,'//f1//f2//f2//f2//f2//'x)') &
-                  iq,qpath%w(iq),qpath%xq(:,iq), w2(order%idx(:))*RY_TO_CMM1, &
-                  -DIMAG(lsx(order%idx(:)))*RY_TO_CMM1, &
-                  DBLE(lsx(order%idx(:)))*RY_TO_CMM1, &
-                  lw_isot(order%idx(:),it)*RY_TO_CMM1, &
-                  lw_casimir(order%idx(:))*RY_TO_CMM1
+          IF(qpath%w(iq)==0._dp .and. iq>1 .and. ionode) WRITE(1000+it, *)
+          ioWRITE(1000+it, '(i4,f12.6,2x,3f12.6,2x,'//f1//f2//f2//f2//f2//'x)') &
+            iq,qpath%w(iq),qpath%xq(:,iq), w2(order%idx(:))*RY_TO_CMM1, &
+            -DIMAG(lsx(order%idx(:)))*RY_TO_CMM1, &
+            DBLE(lsx(order%idx(:)))*RY_TO_CMM1, &
+            lw_isot(order%idx(:),it)*RY_TO_CMM1, &
+            lw_casimir(order%idx(:))*RY_TO_CMM1
 
                ioFLUSH(1000+it)
             ENDDO
@@ -466,124 +466,123 @@ CONTAINS
          "  mode:", input%nu_initial, &
          "  energy:", input%e_initial, "cm^-1"
 
-      !
-      fstate = input%de*final_state_q(input%q_initial, qpath, input%nconf, input%T, &
-         sigma_ry, S, grid, fc2, fc3, &
-         input%nu_initial, e_inital_ry, &
-         input%ne, ener, input%sigma_e/RY_TO_CMM1, &
-         input%q_resolved, input%q_summed, input%sigmaq, &
-         input%outdir, input%prefix, input%mode)
-      !
-      DO it = 1,input%nconf
-         DO ie = 1,input%ne
-            ioWRITE(1000+it, '(1f14.8,100e18.6e3)') &
-               ener(ie)*RY_TO_CMM1, SUM(fstate(ie,:,TOT,it)), SUM(fstate(ie,:,C,it)), SUM(fstate(ie,:,X,it)), &
-               fstate(ie,:,TOT,it),  fstate(ie,:,C,it), fstate(ie,:,X,it)
-            ioFLUSH(1000+it)
-         ENDDO
+    !
+    fstate = input%de*final_state_q(input%q_initial, qpath, input%nconf, input%T, &
+      sigma_ry, S, grid, fc2, fc3, &
+      input%nu_initial, e_inital_ry, &
+      input%ne, ener, input%sigma_e/RY_TO_CMM1, &
+      input%q_resolved, input%q_summed, input%sigmaq, &
+      input%outdir, input%prefix, input%mode)
+    !
+    DO it = 1,input%nconf
+      DO ie = 1,input%ne
+        ioWRITE(1000+it, '(1f14.8,100e18.6e3)') &
+          ener(ie)*RY_TO_CMM1, SUM(fstate(ie,:,TOT,it)), SUM(fstate(ie,:,C,it)), SUM(fstate(ie,:,X,it)), &
+          fstate(ie,:,TOT,it),  fstate(ie,:,C,it), fstate(ie,:,X,it)
+        ioFLUSH(1000+it)
       ENDDO
-      !
-      !ENDDO
-      !
-      !
-      IF(ionode)THEN
-         DO it = 1,input%nconf
-            CLOSE(unit=1000+it)
-         ENDDO
-      ENDIF
-      !
-      DEALLOCATE(fstate, ener)
-      !
-   END SUBROUTINE FINAL_STATE_LINE
-   !
+    ENDDO
+    !
+    !ENDDO
+    !
+    !
+    IF(ionode)THEN
+      DO it = 1,input%nconf
+        CLOSE(unit=1000+it)
+      ENDDO
+    ENDIF
+    !
+    DEALLOCATE(fstate, ener)
+    !
+  END SUBROUTINE FINAL_STATE_LINE
+  !
 END MODULE linewidth_program
 !-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!
 !               !               !               !               !               !               !
 !-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!
 PROGRAM linewidth
 
-   USE kinds,            ONLY : DP
-   USE linewidth_program
-   USE input_fc,         ONLY : forceconst2_grid, ph_system_info
-   USE q_grids,          ONLY : q_grid !, setup_grid
-   USE fc3_interpolate,  ONLY : forceconst3
-   USE code_input,       ONLY : READ_INPUT, code_input_type
-   USE mpi_thermal,      ONLY : start_mpi, stop_mpi, ionode
-   USE more_constants,   ONLY : print_citations_linewidth
-   USE mc_grids,         ONLY : print_optimized_stats
-   IMPLICIT NONE
-   !
-   TYPE(forceconst2_grid) :: fc2
-   CLASS(forceconst3),POINTER :: fc3
-   TYPE(ph_system_info)   :: S
-   TYPE(code_input_type)     :: lwinput
-   TYPE(q_grid)      :: qpath
+  USE kinds,            ONLY : DP
+  USE linewidth_program
+  USE input_fc,         ONLY : forceconst2_grid, ph_system_info
+  USE q_grids,          ONLY : q_grid !, setup_grid
+  USE fc3_interpolate,  ONLY : forceconst3
+  USE code_input,       ONLY : READ_INPUT, code_input_type
+  USE mpi_thermal,      ONLY : start_mpi, stop_mpi, ionode
+  USE more_constants,   ONLY : print_citations_linewidth
+  USE mc_grids,         ONLY : print_optimized_stats
+  IMPLICIT NONE
+  !
+  TYPE(forceconst2_grid) :: fc2
+  CLASS(forceconst3),POINTER :: fc3
+  TYPE(ph_system_info)   :: S
+  TYPE(code_input_type)     :: lwinput
+  TYPE(q_grid)      :: qpath
 
 !   CALL mp_world_start(world_comm)
 !   CALL environment_start('LW')
-   CALL start_mpi()
-   CALL init_nanoclock()
-   !
-   IF(ionode) CALL print_citations_linewidth()
+  CALL start_mpi()
+  CALL init_nanoclock()
+  !
+  IF(ionode) CALL print_citations_linewidth()
 
-   ! READ_INPUT also reads force constants from disk, using subroutine READ_DATA
-   CALL READ_INPUT("LW", lwinput, qpath, S, fc2, fc3)
-   !
-   IF(    TRIM(lwinput%calculation) == "lw"   &
-      .or. TRIM(lwinput%calculation) == "grid" &
-      ) THEN
-      !
-      CALL LW_QBZ_LINE(lwinput, qpath, S, fc2, fc3)
-      !
-   ELSE &
-      IF(TRIM(lwinput%calculation) == "spf" .or. &
-      TRIM(lwinput%calculation) == "eps" .or. &
-      TRIM(lwinput%calculation) == "refl" .or. &
-      TRIM(lwinput%calculation) == "selfnrg") THEN
-      !
-      CALL SPECTR_QBZ_LINE(lwinput, qpath, S, fc2, fc3)
-      !
+  ! READ_INPUT also reads force constants from disk, using subroutine READ_DATA
+  CALL READ_INPUT("LW", lwinput, qpath, S, fc2, fc3)
+  !
+  IF(    TRIM(lwinput%calculation) == "lw"   &
+    .or. TRIM(lwinput%calculation) == "grid" &
+    ) THEN
+    !
+    CALL LW_QBZ_LINE(lwinput, qpath, S, fc2, fc3)
+    !
+  ELSE &
+    IF(TRIM(lwinput%calculation) == "spf" .or. &
+    TRIM(lwinput%calculation) == "eps" .or. &
+    TRIM(lwinput%calculation) == "refl" .or. &
+    TRIM(lwinput%calculation) == "selfnrg") THEN
+    !
+    CALL SPECTR_QBZ_LINE(lwinput, qpath, S, fc2, fc3)
+    !
 !   ELSE &
 !   IF(TRIM(lwinput%calculation) == "grid") THEN
 !     !
 !     ! Compute the linewidth over the grid, will be reused later to do self-consistent linewidth
 !     CALL LW_QBZ_LINE(lwinput, qpath, S, fc2, fc3)
-   ELSE &
-      IF(TRIM(lwinput%calculation) == "final") THEN
-      !
-      CALL FINAL_STATE_LINE(lwinput, qpath, S, fc2, fc3)
-      !
-   ELSE
-      CALL errore("lw", "what else to do?", 1)
-   ENDIF
-   !
-   ioWRITE(stdout,'("   * WALL : ",f12.4," s")') get_wall()
-   CALL print_timers_header()
-   CALL t_lwisot%print()
-   CALL t_lwcasi%print()
-   CALL t_lwphph%print()
-   CALL t_iodata%print()
-   ioWRITE(*,'(a)') "*** * Contributions to ph-ph linewidth time:"
-   CALL t_freq%print()
-   CALL t_freqd%print()
-   CALL t_thtetra%print()
-   CALL t_bose%print()
-   CALL t_sum%print()
-   CALL t_fc3int%print()
-   CALL t_fc3m2%print()
-   CALL t_fc3rot%print()
-   CALL t_mpicom%print()
-   CALL t_merged%print()
-   CALL t_rigid%print()
-   IF(lwinput%optimize_grid)THEN
-      ioWRITE(*,'(a)') "*** * q-points grid optimization time:"
-      CALL t_optimize%print()
-      CALL print_optimized_stats()
-   ENDIF
+  ELSE &
+    IF(TRIM(lwinput%calculation) == "final") THEN
+    !
+    CALL FINAL_STATE_LINE(lwinput, qpath, S, fc2, fc3)
+    !
+  ELSE
+    CALL errore("lw", "what else to do?", 1)
+  ENDIF
+  !
+  ioWRITE(stdout,'("   * WALL : ",f12.4," s")') get_wall()
+  CALL print_timers_header()
+  CALL t_lwisot%print()
+  CALL t_lwcasi%print()
+  CALL t_lwphph%print()
+  CALL t_iodata%print()
+  ioWRITE(*,'(a)') "*** * Contributions to ph-ph linewidth time:"
+  CALL t_freq%print()
+  CALL t_freqd%print()
+  CALL t_thtetra%print()
+  CALL t_bose%print()
+  CALL t_sum%print()
+  CALL t_fc3int%print()
+  CALL t_fc3m2%print()
+  CALL t_fc3rot%print()
+  CALL t_mpicom%print()
+  CALL t_merged%print()
+  CALL t_rigid%print()
+  IF(lwinput%optimize_grid)THEN
+    ioWRITE(*,'(a)') "*** * q-points grid optimization time:"
+    CALL t_optimize%print()
+    CALL print_optimized_stats()
+  ENDIF
 
-   IF(ionode) CALL print_citations_linewidth()
-   CALL stop_mpi()
+  IF(ionode) CALL print_citations_linewidth()
+  CALL stop_mpi()
 
 END PROGRAM
 !-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!
-

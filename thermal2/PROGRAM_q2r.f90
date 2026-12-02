@@ -109,6 +109,8 @@ PROGRAM q2r
   IF(matches("1",trim(non_periodic))) nopbc(1) = .true.
   IF(matches("2",trim(non_periodic))) nopbc(2) = .true.
   IF(matches("3",trim(non_periodic))) nopbc(3) = .true.
+
+
      !
      ! check input
      !
@@ -256,7 +258,7 @@ PROGRAM q2r
      S%atm(1:ntyp)   = atm(1:ntyp)
      S%nat   = nat
      S%tau   = tau
-     
+
      !
      S%zeu   = zeu
      S%ityp  = ityp
@@ -270,7 +272,7 @@ PROGRAM q2r
      S%lrigid  = lrigid
      S%nopbc     = nopbc
 
-     
+
      CALL quter(nr1, nr2, nr3, nat,tau,at,bg, matq, gridq, fc, nfar)
      CALL write_fc2(flfrc, S, fc)
 
@@ -324,7 +326,7 @@ subroutine set_zasr ( zasr, nr1,nr2,nr3, nat, ibrav, tau, zeu)
   ! temporary vectors and parameters
 
   ! Initialization.
-  ! n is the number of sum rules to be considered (if zasr.ne.'simple')
+  ! n is the number of sum rules to be considesumered (if zasr.ne.'simple')
   ! and 'axis' is the rotation axis in the case of a 1D system
   ! (i.e. the rotation axis is (Ox) if axis='1', (Oy) if axis='2'
   ! and (Oz) if axis='3')

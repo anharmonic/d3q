@@ -41,6 +41,7 @@ MODULE code_input
     CHARACTER(256) :: file_mat2_minus
     CHARACTER(8)   :: asr2
     CHARACTER(256) :: file_dzeu
+    character(8)   :: asr3
 !
     INTEGER            :: skip_q
     INTEGER            :: nconf
@@ -55,7 +56,11 @@ MODULE code_input
     REAL(DP) :: q_initial(3)
     LOGICAL  :: q_resolved, q_summed
     REAL(DP) :: sigmaq
-    CHARACTER(len=5)   :: delta_approx
+    CHARACTER(10)   :: delta_approx
+    integer :: n_omega
+    real(dp) :: conc
+    logical :: isotope_scattering
+    character(2) :: impurity_element
     !! can be "tetra" or "gauss"
 
 !threshold to detect degeneracies between phonons, in cm-1
@@ -78,8 +83,9 @@ MODULE code_input
 !
     LOGICAL  :: use_symm
     !! if .TRUE., calculates tk in IRR-BZ using constant weights, then symmetrizes it
-    
+
     INTEGER :: nk(3), nk_in(3)
+    integer :: sc_grid(3)
     REAL(DP) :: xk0(3), xk0_in(3)
 !
 ! only for tk:
@@ -103,6 +109,10 @@ MODULE code_input
     REAL(DP) :: optimize_grid_thr
 !
     LOGICAL :: restart
+    integer, allocatable :: sites(:)
+    character(32) :: dca_mixing = "broyden", dca_interpolation = "fourier"
+    integer :: dca_grid(3)
+    integer :: n_samples
 !
   END TYPE code_input_type
 
@@ -133,17 +143,23 @@ CONTAINS
     !
     ! Input variable, and defaul values:
     CHARACTER(16)  :: calculation = "" ! "spf"
+    character(256) :: mode = ""
     CHARACTER(256) :: file_mat3  = INVALID ! no default
     CHARACTER(256) :: file_mat2  = INVALID ! no default
     CHARACTER(256) :: file_mat2_final  = INVALID ! default = file_mat2
     CHARACTER(256) :: file_mat2_plus  = INVALID ! default = file_mat2//'_p'
     CHARACTER(256) :: file_mat2_minus  = INVALID ! default = file_mat2//'_m'
-    CHARACTER(256) :: file_dzeu = INVALID 
+    CHARACTER(256) :: file_dzeu = INVALID
     CHARACTER(256) :: prefix     = INVALID ! default: calculation.mode
+    character(8)   :: asr3 = "local"               ! local or project ASR on phonon defect FCs
     !
     CHARACTER(256) :: outdir = './'              ! where to write output files
     CHARACTER(8)   :: asr2 = "no"                ! apply sum rule to phonon force constants
     CHARACTER(10)   :: delta_approx = 'tetra'     ! 'gauss': dirac_delta = gaussian, 'tetra' dirac_delta = scattering surface with optimized tetrahedra
+    integer :: n_omega = 1
+    real(dp) :: conc = 0._dp
+    logical :: isotope_scattering = .false.
+    character(2) :: impurity_element = ""
     INTEGER            :: nconf = -1                 ! number of smearing/temperature couples
     INTEGER            :: nq = -1                    ! number of q-point to read, only for lw
     INTEGER            :: skip_q = 0                 ! skip this many points when computing a BZ path
@@ -151,6 +167,10 @@ CONTAINS
     REAL(DP)           :: xk0(3) = 0._dp             ! grid shift as fraction of half grid step
     REAL(DP)           :: xk0_in(3) = (/ DHUGE, DHUGE, DHUGE/)          ! grid shift as fraction of half grid step
     INTEGER            :: nk_in(3) = (/-1, -1, -1/)  ! inner integration grid, only for tk_sma
+    integer            :: sc_grid(3) = (/-1, -1, -1/)         ! supercell grid
+    character(32)      :: dca_mixing = "broyden", dca_interpolation = "fourier"
+    integer            :: dca_grid(3) = (/-1, -1, -1/)         ! supercell grid
+    integer            :: n_samples = -1
     LOGICAL            :: exp_t_factor = .false.     ! add elastic peak of raman, only in spectre calculation
     CHARACTER(9)   :: sort_freq = "default"      ! how to sort frequencies (default, overlap, shifted, reference)
     REAL(DP)           :: xq_ref(3) = 0._dp          ! reference point when sorting by reference
@@ -165,10 +185,12 @@ CONTAINS
     LOGICAL            :: print_all = .true.      ! for tk-sma calculation, store the lw and velocity operator
     LOGICAL            :: workaround_print_v=.false.
     LOGICAL            :: use_symm = .true.
+    integer,allocatable :: temp(:)
+    integer :: n
     !
     ! The following variables are used for spectre and final state calculations
     INTEGER  :: ne = -1                 ! number of energies on which to sample the spectral decomposition
-    REAL(DP) :: de = 1._dp, e0 = 0._dp  ! energy step and minimum
+    REAL(DP) :: de = -1._dp, e0 = 0._dp ! energy step and minimum; de<0 means auto for spectral LW
     REAL(DP) :: sigma_e  = -1._dp       ! smearing used for delta of e in plots, like jdos, phdos and final state decomposition
     INTEGER  :: nu_initial = 0          ! initial mode for final state decomposition, set to
     ! zero to get the sum of all modes at e_initial
@@ -235,6 +257,10 @@ CONTAINS
       isotopes_ok=.false., &! true after reading ISOTOPES
       do_grid=.false.       ! is true, construct a regular grid of q-points
     !
+    NAMELIST /definput / &
+      calculation, mode, file_mat2, file_mat3, outdir, prefix, asr2, asr3, sc_grid, e0, &
+      nk, n_omega, use_symm, delta_approx, conc, dca_grid, dca_mixing, dca_interpolation, isotope_scattering, &
+      impurity_element, n_samples
     NAMELIST  / lwinput / &
       calculation, outdir, prefix, &
       file_mat2, file_mat3, asr2, &
@@ -247,11 +273,11 @@ CONTAINS
       isotopic_disorder, &
       casimir_scattering,  &
       sample_length_au, sample_length_mu, sample_length_mm, sample_dir,&
-      max_seconds, max_time
+      max_seconds, max_time, use_symm
 
     NAMELIST  / tkinput / &
       calculation, outdir, prefix, &
-      file_mat2, file_mat3, asr2, use_symm, delta_approx, &
+      file_mat2, file_mat3, asr2, use_symm, delta_approx, file_mat2_final, &
       thr_tk, niter_max, &
       nconf, nk, nk_in, grid_type, grid_type_in, xk0, xk0_in, &
       optimize_grid, optimize_grid_thr, &
@@ -262,7 +288,7 @@ CONTAINS
       casimir_scattering, mfp_cutoff, sample_dir, &
       sample_length_au, sample_length_mu, sample_length_mm, &
       volume_factor, &
-      max_seconds, max_time, restart
+      max_seconds, max_time, restart, n_omega
 
     NAMELIST  / dbinput / &
       calculation, outdir, prefix, &
@@ -346,6 +372,11 @@ CONTAINS
             IF(nq<=0) nq = 1
             qpoints_ok = .true.
           ENDIF
+        ELSE IF(code=="DEF") THEN
+          ! IF(PASS==1) calculation="def"
+          ! do_grid = .true.
+          READ(aux_unit, definput)
+          IF(PASS==2.and.ionode) WRITE(*, definput)
         ELSE
           CALL errore('READ_INPUT', 'Wrong code', 1)
         ENDIF
@@ -382,8 +413,23 @@ CONTAINS
     input%file_mat3                    =  file_mat3
     input%file_dzeu                    =  file_dzeu
     input%outdir                       =  TRIMCHECK(outdir)
+    input%mode                         =  mode
     input%asr2                         =  asr2
+    input%asr3                         =  asr3
+    input%sc_grid                      =  sc_grid
+    if (dca_mixing /= 'broyden' .and. dca_mixing /= 'broyden-unsafe' .and. dca_mixing /= 'linear') &
+      call errore("read_input", "dca_mixing must be broyden, broyden-unsafe or linear", 1)
+    input%dca_mixing                   =  dca_mixing
+    if (dca_interpolation /= 'fourier' .and. dca_interpolation /= 'fejer') &
+      call errore("read_input", "dca_interpolation must be fourier or fejer", 1)
+    input%dca_interpolation            =  dca_interpolation
+    input%dca_grid                     =  dca_grid
+    input%n_samples                    =  n_samples
     input%delta_approx                 =  delta_approx
+    input%n_omega                      =  n_omega
+    input%conc                         =  conc
+    input%isotope_scattering           =  isotope_scattering
+    input%impurity_element             =  impurity_element
     input%skip_q                       =  skip_q
     input%nconf                        =  nconf
     input%nk                           =  nk
@@ -457,11 +503,15 @@ CONTAINS
         volume_factor, s%Omega
     ENDIF
     !
-    READ(calculation,*,iostat=ios) input%calculation, input%mode
-    IF(ios/=0) THEN
-      input%calculation = calculation
-      input%mode = "full"
-    ENDIF
+    if(code == 'DEF') then
+      READ(calculation,*,iostat=ios) input%calculation
+    else
+      READ(calculation,*,iostat=ios) input%calculation, input%mode
+      IF(ios/=0) THEN
+        input%calculation = calculation
+        input%mode = "full"
+      ENDIF
+    endif
     ioWRITE(*,*) "calculation: ", input%calculation, input%mode
     !
 !     IF(nq<0.and.TRIM(input%calculation)/="grid".and.code=="LW") &
@@ -476,14 +526,25 @@ CONTAINS
       input%prefix = prefix
     ENDIF
     !
-    IF(TRIM(input%calculation) == 'spf' .and. ne < 0) &
-      CALL errore('READ_INPUT', 'Missing ne for spf calculation', 1)
+    IF((TRIM(input%calculation) == 'spf' .or. &
+      TRIM(input%calculation) == 'eps' .or. &
+      TRIM(input%calculation) == 'refl' .or. &
+      TRIM(input%calculation) == 'selfnrg') .and. ne < 0) &
+      CALL errore('READ_INPUT', 'Missing ne for spectral/self-energy calculation', 1)
+    IF(de < 0._dp .and. .not. (TRIM(input%calculation) == 'spf' .or. &
+      TRIM(input%calculation) == 'eps' .or. &
+      TRIM(input%calculation) == 'refl' .or. &
+      TRIM(input%calculation) == 'selfnrg')) de = 1._dp
 
     input%ne = ne
     input%de = de
     input%e0 = e0
     IF(sigma_e<0._dp)THEN
-      input%sigma_e = 5*de
+      IF(de > 0._dp) THEN
+        input%sigma_e = 5*de
+      ELSE
+        input%sigma_e = sigma_e
+      ENDIF
     ELSE
       input%sigma_e = sigma_e
     ENDIF
@@ -664,7 +725,8 @@ CONTAINS
           !
         ENDDO &
           QPOINT_LOOP ! .................................................................
-
+        qpts%nqtot = qpts%nq
+        !
         ioWRITE(*,"(2x,a,i4,a,i6,a)") "Read", nq," lines, set-up ",qpts%nq,&
           " q-points, "//TRIM(qpts%basis)//" coordinates"
         !
@@ -861,6 +923,16 @@ CONTAINS
         S%amass_variance(1:S%ntyp) = auxs(1:S%ntyp)
         DEALLOCATE(auxs, auxm)
         ! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       CASE ("SITES")
+        allocate(temp(S%nat))
+        temp = 0
+        read(input_unit,'(A)') line
+        read(line, *, iostat=ios) temp
+        n = count(temp /= 0.0)
+        allocate(input%sites(n))
+        input%sites = temp(:n)
+        deallocate(temp)
+        !
        CASE DEFAULT
         IF(TRIM(line) /= '') THEN
           ioWRITE(*,*) "Skip:", TRIM(line)
@@ -894,6 +966,7 @@ CONTAINS
         "x"//TRIM(int_to_char(nq2))// &
         "x"//TRIM(int_to_char(nq3))
       IF(LEN(TRIM(grid_type))==2) input%prefix=TRIM(input%prefix)//"@"//TRIM(grid_type)
+      if(input%use_symm) call qpts%symmetrize(S)
       !DO i = 1,qpts%nq
       !  WRITE(*,'(i3,3f12.6,f16.3)') i, qpts%xq(:,i), qpts%w(i)
       !ENDDO
@@ -931,7 +1004,9 @@ CONTAINS
       USE mpi_thermal, ONLY : mpi_broadcast
       IMPLICIT NONE
       CALL mpi_broadcast(asr2)
+      call mpi_broadcast(asr3)
       CALL mpi_broadcast(calculation)
+      call mpi_broadcast(mode)
       CALL mpi_broadcast(casimir_scattering)
       CALL mpi_broadcast(de)
       CALL mpi_broadcast(e0)
@@ -948,11 +1023,15 @@ CONTAINS
       CALL mpi_broadcast(grid_type)
       CALL mpi_broadcast(grid_type_in)
       CALL mpi_broadcast(delta_approx)
+      CALL mpi_broadcast(n_omega)
+      call mpi_broadcast(conc)
       CALL mpi_broadcast(use_symm)
       CALL mpi_broadcast(threshold_f_degeneracy_cmm1)
       CALL mpi_broadcast(intrinsic_scattering)
       CALL mpi_broadcast(debug_linewidth)
       CALL mpi_broadcast(isotopic_disorder)
+      CALL mpi_broadcast(isotope_scattering)
+      CALL mpi_broadcast(impurity_element)
       CALL mpi_broadcast(max_seconds)
       CALL mpi_broadcast(max_time)
       CALL mpi_broadcast(mfp_cutoff)
@@ -961,6 +1040,11 @@ CONTAINS
       CALL mpi_broadcast(niter_max)
       CALL mpi_broadcast(3,nk)
       CALL mpi_broadcast(3,nk_in)
+      call mpi_broadcast(3, sc_grid)
+      call mpi_broadcast(3, dca_grid)
+      call mpi_broadcast(dca_mixing)
+      call mpi_broadcast(dca_interpolation)
+      call mpi_broadcast(n_samples)
       CALL mpi_broadcast(nq)
       CALL mpi_broadcast(outdir)
       CALL mpi_broadcast(prefix)
@@ -997,7 +1081,7 @@ CONTAINS
   ! read everything from files mat2R and mat3R
   SUBROUTINE READ_DATA(input, s, fc2, fc3)
     USE input_fc,           ONLY : same_system, read_fc2, aux_system, &
-                                   forceconst2_grid, ph_system_info, read_dzeu
+      forceconst2_grid, ph_system_info, read_dzeu
     USE asr2_module,        ONLY : impose_asr2
     !USE io_global,          ONLY : stdout
     USE fc3_interpolate,    ONLY : read_fc3, forceconst3
