@@ -64,7 +64,6 @@ PROGRAM gen_sparse
     CHARACTER(len=256) :: filein, fileout
     INTEGER ::  ntest
     REAL(DP) :: thr, delta, deltasum, deltamax
-    logical :: def
     !
     !
     CHARACTER(len=:),ALLOCATABLE :: cmdline
@@ -73,7 +72,6 @@ PROGRAM gen_sparse
     fileout  = cmdline_param_char("o", TRIM(filein)//".sparse")
     thr      = cmdline_param_dble("t", 0.d0)
     ntest    = cmdline_param_int("n", -1)
-    def      = cmdline_param_logical("d")
 
     IF (cmdline_param_logical('h')) THEN
         WRITE(*,*) "Syntax: d3_sparse.x [-i FILEIN] [-o FILEOUT] [-t THRESH] [-n NTESTS]"
@@ -92,14 +90,14 @@ PROGRAM gen_sparse
     IF(TRIM(fileout)==TRIM(filein)) &
       CALL errore("gen_sparse","filein and fileout are the same, I refuse to do that",1)
 
-    CALL fc%read(filein, S, def)
+    CALL fc%read(filein, S)
     CALL aux_system(S)
     CALL memstat(kb)
     WRITE(stdout,*) "FC Memory used : ", kb/1000, "Mb"
 
     WRITE(stdout,*) "Cutting off FCs smaller than : ", thr, "Ry/bohr^3"
 
-    CALL fc3_grid_to_sparse(S%nat, fc, sfc, thr, def)
+    CALL fc3_grid_to_sparse(S%nat, fc, sfc, thr)
     WRITE(stdout,*) "FC+Sparse Memory used : ", kb/1000, "Mb"
     IF(fileout/="none") CALL sfc%write(fileout, S)
 
