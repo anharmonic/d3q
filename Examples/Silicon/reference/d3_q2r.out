@@ -1,5 +1,5 @@
 
-     Program D3_Q2R v.7.5 starts on 22Aug2025 at  9:10: 3 
+     Program D3_Q2R v.7.5 starts on  8Dec2026 at 10:50:26 
 
      This program is part of the open-source Quantum ESPRESSO suite
      for quantum simulation of materials; please cite
@@ -13,24 +13,25 @@
      Parallel version (MPI), running on     1 processors
 
      MPI processes distributed on     1 nodes
-     1234 MiB available memory on the printing compute node when the environment starts
-
+     1040 MiB available memory on the printing compute node when the environment starts
+ 
+ Use d3_q2r.x -h to get the full help
 
      reading grid info from file dyn0
   reading force constants from file dyn1
  macroscopic fields = T
-  24.59017   0.00000  -0.00000
+  24.59017   0.00000   0.00000
    0.00000  24.59017   0.00000
-  -0.00000  -0.00000  24.59017
+   0.00000   0.00000  24.59017
   na=            1
-  -1.22722  -0.00000   0.00000
-  -0.00000  -1.22722   0.00000
-  -0.00000   0.00000  -1.22722
+  -1.22722   0.00000   0.00000
+   0.00000  -1.22722   0.00000
+   0.00000   0.00000  -1.22722
   na=            2
-  -1.22722  -0.00000   0.00000
-  -0.00000  -1.22722   0.00000
-  -0.00000   0.00000  -1.22722
-Norm of the difference between old and new effective charges:    3.00605972170416180234
+  -1.22722   0.00000   0.00000
+   0.00000  -1.22722   0.00000
+   0.00000   0.00000  -1.22722
+Norm of the difference between old and new effective charges:    3.00605972140042476681
   nqs=            1
          0.000000    0.000000    0.000000
   reading force constants from file dyn2
@@ -112,11 +113,11 @@ Norm of the difference between old and new effective charges:    3.0060597217041
          0.000000   -0.500000   -1.000000
 
       q-space grid ok, #points =   64
+ 
+     D3_Q2R       :      0.02s CPU      0.03s WALL
 
-     D3_Q2R       :      0.01s CPU      0.01s WALL
-
-
-   This run was terminated on:   9:10: 3  22Aug2025            
+ 
+   This run was terminated on:  10:50:26   8Dec2026            
 
 =------------------------------------------------------------------------------=
    JOB DONE.

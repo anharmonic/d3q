@@ -1,5 +1,5 @@
 
-     Program D3_toten v.7.5 starts on  8Jun2026 at 10:16:30 
+     Program D3_toten v.7.5 starts on 17Dec2026 at  9:34:45 
 
      This program is part of the open-source Quantum ESPRESSO suite
      for quantum simulation of materials; please cite
@@ -15,8 +15,8 @@
      MPI processes distributed on     1 nodes
      K-points division:     npool     =       2
      R & G space division:  proc/nbgrp/npool/nimage =       2
-     339 MiB available memory on the printing compute node when the environment starts
-
+     445 MiB available memory on the printing compute node when the environment starts
+ 
       ___  ____   __    ____  ____  ____  _  _  ___    ____  ___  
      / __)(_  _) /__\  (  _ \(_  _)(_  _)( \( )/ __)  (  _ \(__ ) 
      \__ \  )(  /(__)\  )   /  )(   _)(_  )  (( (_-.   )(_) )(_ \ 
@@ -25,40 +25,58 @@
      Waiting for input...
   merging with command line arguments
      _____________ input start _____________
-&INPUTD3Q
- ETHR_PH=  1.0000000000000001E-009,
- AMASS= 10*0.0000000000000000       ,
- PREFIX="gene                                                                                                                                                                                                                                                            ",
- OUTDIR="/home/lorenzo/espresso/D3Q/Examples/Graphene/TMP                                                                                                                                                                                                                ",
- FILDRHO_DIR="/home/lorenzo/espresso/D3Q/Examples/Graphene/FILDRHO                                                                                                                                                                                                            ",
- D3DIR="/home/lorenzo/espresso/D3Q/Examples/Graphene/TMP3                                                                                                                                                                                                               ",
- FILD3DYN="FILD3DYN/anh                                                    ",
- FILDRHO="drho_rot                                                                                                                                                                                                                                                        ",
- FILD1RHO="                                                                                                                                                                                                                                                                ",
- FILD2RHO="                                                                                                                                                                                                                                                                ",
- FILD3RHO="                                                                                                                                                                                                                                                                ",
- ISTOP=0          ,
- MODE="full                                                                                                                                                                                                                                                            ",
- IVERBOSITY=0          ,
- ONLY=-1         ,
- FIRST=-1         ,
- LAST=-1         ,
- STEP=1          ,
- OFFSET=0          ,
- SAFE_IO=F,
- RESTART=F,
- MAX_TIME= -1.0000000000000000     ,
- MAX_SECONDS=-1         ,
- PRINT_STAR=T,
- PRINT_PERM=T,
- PRINT_TREV=T,
- D3_NK1=-1         ,
- D3_NK2=-1         ,
- D3_NK3=-1         ,
- D3_K1=-1         ,
- D3_K2=-1         ,
- D3_K3=-1         ,
- D3_DEGAUSS= -1.0000000000000000     ,
+ &INPUTD3Q
+ ETHR_PH =  1.000000000000000E-009,
+ AMASS   = 10*0.000000000000000E+000  ,
+ PREFIX  = gene                                                                                                                      
+                                                                                                                                     
+   ,
+ OUTDIR  = /home/lorenzo/espresso/D3Q/Examples/Graphene/TMP                                                                          
+                                                                                                                                     
+   ,
+ FILDRHO_DIR     = /home/lorenzo/espresso/D3Q/Examples/Graphene/FILDRHO                                                              
+                                                                                                                                     
+           ,
+ D3DIR   = /home/lorenzo/espresso/D3Q/Examples/Graphene/TMP3                                                                         
+                                                                                                                                     
+   ,
+ FILD3DYN        = FILD3DYN/anh                                                    ,
+ FILDRHO = drho_rot                                                                                                                  
+                                                                                                                                     
+   ,
+ FILD1RHO        =                                                                                                                   
+                                                                                                                                     
+           ,
+ FILD2RHO        =                                                                                                                   
+                                                                                                                                     
+           ,
+ FILD3RHO        =                                                                                                                   
+                                                                                                                                     
+           ,
+ ISTOP   =           0,
+ MODE    = full                                                                                                                      
+                                                                                                                                     
+   ,
+ IVERBOSITY      =           0,
+ ONLY    =          -1,
+ FIRST   =          -1,
+ LAST    =          -1,
+ STEP    =           1,
+ OFFSET  =           0,
+ SAFE_IO = F,
+ RESTART = F,
+ MAX_TIME        =  -1.00000000000000     ,
+ MAX_SECONDS     =          -1,
+ PRINT_STAR      = T,
+ PRINT_PERM      = F,
+ PRINT_TREV      = T,
+ NK1     =          -1,
+ NK2     =          -1,
+ NK3     =          -1,
+ K1      =          -1,
+ K2      =          -1,
+ K3      =          -1,
+ DEGAUSS =  -1.00000000000000     
  /
      _____________  input end  _____________
      Doing grid dispersion calculation
@@ -76,23 +94,23 @@
      Any further DFT definition will be discarded
      Please, verify this is what you really want
 
-
+ 
      Parallelization info
      --------------------
      sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
      Min         210     210     60                10060    10060    1678
      Max         211     211     61                10065    10065    1687
      Sum         421     421    121                20125    20125    3365
-
+ 
      Using Slab Decomposition
-
+ 
      Reading collected, re-writing distributed wavefunctions
      Message from routine kpoint_grid:
      ATTENTION: skip check of k-points equivalence
      Looking for irreducible triplets out of        8 possibilities:
-           1:   (  0.0000  0.0000  0.0000 )   (  0.0000  0.0000  0.0000 )   ( -0.0000 -0.0000 -0.0000 )   -->_Q1.0_0_0_Q2.0_0_0_Q3.0_0_0
-           2:   (  0.0000  0.0000  0.0000 )   (  0.0000 -0.5774  0.0000 )   ( -0.0000  0.5774 -0.0000 )   -->_Q1.0_0_0_Q2.0_-1o2_0_Q3.0_1o2_0
-           3:   (  0.0000 -0.5774  0.0000 )   ( -0.5000 -0.2887  0.0000 )   (  0.5000  0.8660 -0.0000 )   -->_Q1.0_-1o2_0_Q2.-1o2_0_0_Q3.1o2_1o2_0
+           1:   (  0.0000  0.0000  0.0000 )   (  0.0000  0.0000  0.0000 )   (  0.0000  0.0000  0.0000 )   -->_Q1.0_0_0_Q2.0_0_0_Q3.0_0_0
+           2:   (  0.0000  0.0000  0.0000 )   (  0.0000 -0.5774  0.0000 )   (  0.0000  0.5774  0.0000 )   -->_Q1.0_0_0_Q2.0_-1o2_0_Q3.0_1o2_0
+           3:   (  0.0000 -0.5774  0.0000 )   ( -0.5000 -0.2887  0.0000 )   (  0.5000  0.8660  0.0000 )   -->_Q1.0_-1o2_0_Q2.-1o2_0_0_Q3.1o2_1o2_0
      IRREDUCIBLE NUMBER OF TRIPLETS TO COMPUTE:   3
      Setting up GGA 2nd derivative
 
@@ -103,7 +121,7 @@
      ===================================================
      =    q1 = (    0.000000   0.000000   0.000000 )   =
      =    q2 = (    0.000000   0.000000   0.000000 )   =
-     =    q3 = (   -0.000000  -0.000000  -0.000000 )   =
+     =    q3 = (    0.000000   0.000000   0.000000 )   =
      ===================================================
      Temporary directory set to:
        /home/lorenzo/espresso/D3Q/Examples/Graphene/TMP3//D3_Q1.0_0_0_Q2.0_0_0_Q3.0_0_0/
@@ -125,7 +143,7 @@
              TTTTTTTTTTTTTTTTTTTTTTTTFFFFFFFFFFFFFFFFFFFFFFFF
          -->24 symmetry operation(s) have been found
  REMARK: q -> -q symmetry yet unsupported in d3q.x
-         individual q --> -q operations: FFF
+         individual q --> -q operations:  F F F
        Reading patterns and q-point for q1
        Reading patterns and q-point for q2
        Reading patterns and q-point for q3
@@ -198,13 +216,13 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
      1 inequivalent permutations were found
 
      ========== d3_check_permutations done
-     D3_toten     :      0.59s CPU      0.64s WALL
+     D3_toten     :      0.35s CPU      0.38s WALL
 
 
      ================== add core start
 
      Adding derivative of core charge
-     d3_add_rho_core   cpu time:     0.64 sec    Total time:        0.64 sec
+     d3_add_rho_core   cpu time:     0.38 sec    Total time:        0.38 sec
 
      ================== add core done
 
@@ -214,15 +232,15 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
 
      Computing P_c^q1 |d^q1 psi_k>
            --> E_f shift (prt: Ry/eV) =  1:        0.0000   0.000 /        0.0000   0.000
-         pert=    1     time taken/total=      0.3/      0.9 secs     av.it.  16.5
+         pert=    1     time taken/total=      0.2/      0.6 secs     av.it.  16.6
            --> E_f shift (prt: Ry/eV) =  1:        0.0000   0.000 /        0.0000   0.000
-                                         2:       -0.0000   0.000 /       -0.0000   0.000
-         pert=    2     time taken/total=      0.7/      1.6 secs     av.it.  18.6
-           --> E_f shift (prt: Ry/eV) =  1:        0.0000   0.000 /        0.0000   0.000
-         pert=    3     time taken/total=      0.3/      2.0 secs     av.it.  16.7
+                                         2:        0.0000   0.000 /        0.0000   0.000
+         pert=    2     time taken/total=      0.4/      1.0 secs     av.it.  18.6
            --> E_f shift (prt: Ry/eV) =  1:       -0.0000   0.000 /       -0.0000   0.000
+         pert=    3     time taken/total=      0.2/      1.2 secs     av.it.  16.7
+           --> E_f shift (prt: Ry/eV) =  1:        0.0000   0.000 /        0.0000   0.000
                                          2:       -0.0000   0.000 /       -0.0000   0.000
-         pert=    4     time taken/total=      0.7/      2.7 secs     av.it.  18.4
+         pert=    4     time taken/total=      0.5/      1.7 secs     av.it.  18.6
        Gamma-Gamma perturbation and for metal: E_Fermi shift has been computed.
 
      Skipping P_c^G |d^q1 psi_k-q1>
@@ -277,7 +295,7 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
        --> already done as <psi_k+q1 |d^q1V| psi_k+q1>
 
 
-     generate_dwfc   cpu time:     2.02 sec    Total time:        2.65 sec
+     generate_dwfc   cpu time:     1.31 sec    Total time:        1.69 sec
 
      ================== nscf dpsi done =================
 
@@ -310,7 +328,7 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
          --> already done as < Pc d^-q1 psi_k+q1| dq1 V | psi_k-q1 >
        Additional term to precompute for valence contribution:
          none necessary for Gamma-only
-     gen_dpsi1dv2psi     cpu time:     0.32 sec    Total time:        2.97 sec
+     gen_dpsi1dv2psi     cpu time:     0.19 sec    Total time:        1.88 sec
 
      ================== precomp done
 
@@ -318,7 +336,7 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
 
      Calculating the matrix elements <dpsi |dH |dpsi>
        <d^-q3 psi_k|d^q2  V|d^q1  psi_k>
-     dpsi1dv2dpsi3 cpu time:     1.58 sec    Total time:        4.55 sec
+     dpsi1dv2dpsi3 cpu time:     0.91 sec    Total time:        2.79 sec
 
      ================== dpdvdp done
 
@@ -326,7 +344,7 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
 
      Calculating the matrix elements <dpsi|dpsi>< psi|dH|psi> 
        <d_-q3 psi_k+q3| d_q1 psi_k-q1> <psi_k-q1|d_q2 H|psi_k+q3>
-     dpsi1dpsi2dv3 cpu time:     0.02 sec    Total time:        4.57 sec
+     dpsi1dpsi2dv3 cpu time:     0.01 sec    Total time:        2.80 sec
 
      ================== dpdpdv done
 
@@ -335,7 +353,7 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
      Calculating the matrix elements <psi |d^2 v |dpsi>
        <d_q1 psi_k| d^2_(q2,q3) V|psi_k>
           -> skipping null Efermi_shift correction for |d^G psi_k>
-     drhod2v       cpu time:     0.55 sec    Total time:        5.12 sec
+     drhod2v       cpu time:     0.19 sec    Total time:        3.00 sec
 
      ================== dpd2v done
 
@@ -343,7 +361,7 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
 
 
      Calculating the matrix elements <psi |d^3v |psi>
-     d3vrho        cpu time:     0.26 sec    Total time:        5.38 sec
+     d3vrho        cpu time:     0.08 sec    Total time:        3.07 sec
 
      =================== rho d3v done ==================
 
@@ -353,7 +371,7 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
      Calculating the Ewald contribution
 
      Alpha used in Ewald sum =   2.61
-     d3ionq        cpu time:     0.08 sec    Total time:        5.46 sec
+     d3ionq        cpu time:     0.10 sec    Total time:        3.17 sec
 
      ================== ewald done
 
@@ -363,7 +381,7 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
      Computing 3-terms valence contribution   1  2  3
      Doing d3_valence_ij:  1 2 3
        Computing Gamma-only terms
-     d3_valence    cpu time:     0.00 sec    Total time:        5.46 sec
+     d3_valence    cpu time:     0.01 sec    Total time:        3.17 sec
 
      ================== valence done
 
@@ -371,7 +389,7 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
 
      Calculating the exchange-correlation contribution with GGA
        q1 q2 q3 
-     d3_exc        cpu time:     0.18 sec    Total time:        5.64 sec
+     d3_exc        cpu time:     0.19 sec    Total time:        3.36 sec
 
      ================ exc contrib done
 
@@ -386,28 +404,28 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
        * symmetrizing with 24 sym.ops.
        point #  1  : star #  1  perm #  1 ( 1 2 3 )
       -->FILD3DYN/anh_Q1.0_0_0_Q2.0_0_0_Q3.0_0_0
-     d3matrix      cpu time:     0.00 sec    Total time:        5.64 sec
+     d3matrix      cpu time:     0.00 sec    Total time:        3.36 sec
 
      =============== computing D3 done
 
      ================== cleanup start
-
-     D3TOTEN      :      5.43s CPU      5.63s WALL (       1 calls)
+ 
+     D3TOTEN      :      3.22s CPU      3.36s WALL (       1 calls)
      --> wfc and dwfc
-     nscf         :      0.38s CPU      0.40s WALL (       1 calls)
-     generate_dwf :      1.94s CPU      2.02s WALL (       1 calls)
+     nscf         :      0.25s CPU      0.27s WALL (       1 calls)
+     generate_dwf :      1.26s CPU      1.31s WALL (       1 calls)
      --> matrix elements
-     dpsi1dv2dpsi :      1.54s CPU      1.58s WALL (       1 calls)
-     dpsi1dpsi2dv :      0.02s CPU      0.02s WALL (       1 calls)
-     dq1rhodq23v  :      0.54s CPU      0.55s WALL (       1 calls)
-     rhodq123v    :      0.26s CPU      0.26s WALL (       1 calls)
-     d3ionq       :      0.08s CPU      0.08s WALL (       1 calls)
-     d3_smr_ijk   :      0.00s CPU      0.00s WALL (       1 calls)
-     d3_smr_ij    :      0.15s CPU      0.18s WALL (       1 calls)
+     dpsi1dv2dpsi :      0.89s CPU      0.91s WALL (       1 calls)
+     dpsi1dpsi2dv :      0.01s CPU      0.01s WALL (       1 calls)
+     dq1rhodq23v  :      0.19s CPU      0.19s WALL (       1 calls)
+     rhodq123v    :      0.07s CPU      0.08s WALL (       1 calls)
+     d3ionq       :      0.09s CPU      0.10s WALL (       1 calls)
+     d3_smr_ijk   :      0.01s CPU      0.01s WALL (       1 calls)
+     d3_smr_ij    :      0.16s CPU      0.19s WALL (       1 calls)
      d3_smr_gamma :      0.00s CPU      0.00s WALL (       1 calls)
      d3matrix     :      0.00s CPU      0.00s WALL (       1 calls)
      --> total I/O
-     davcio       :      0.03s CPU      0.04s WALL (    3747 calls)
+     davcio       :      0.04s CPU      0.05s WALL (    3747 calls)
 
      ================== cleanup done
 
@@ -418,7 +436,7 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
      ===================================================
      =    q1 = (    0.000000   0.000000   0.000000 )   =
      =    q2 = (    0.000000  -0.577350   0.000000 )   =
-     =    q3 = (   -0.000000   0.577350  -0.000000 )   =
+     =    q3 = (    0.000000   0.577350   0.000000 )   =
      ===================================================
      Temporary directory set to:
        /home/lorenzo/espresso/D3Q/Examples/Graphene/TMP3//D3_Q1.0_0_0_Q2.0_-1o2_0_Q3.0_1o2_0/
@@ -440,7 +458,7 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
              TTTTFFFFFFFFTTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
          --> 8 symmetry operation(s) have been found
  REMARK: q -> -q symmetry yet unsupported in d3q.x
-         individual q --> -q operations: FFF
+         individual q --> -q operations:  F F F
        Reading patterns and q-point for q1
        Reading patterns and q-point for q2
        Reading patterns and q-point for q3
@@ -543,12 +561,14 @@ Possibly too few bands at point   25   0.00000   0.86603   0.00000
 
 Possibly too few bands at point   26   0.00000   1.01036   0.00000
 
-Possibly too few bands at point   27   0.00000   0.00000   0.00000
+Possibly too few bands at point   27   0.00000  -0.00000   0.00000
 
 Possibly too few bands at point   30   0.12500   1.08253   0.00000
 
 Possibly too few bands at point   31   0.25000   1.01036   0.00000
      alpha_pv:      2.1350
+     Message from routine init_vloc:
+     Interpolation table for Vloc re-allocated
 
      ================= d3_init done
 
@@ -563,13 +583,13 @@ Possibly too few bands at point   31   0.25000   1.01036   0.00000
      3 inequivalent permutations were found
 
      ========== d3_check_permutations done
-     D3_toten     :      7.82s CPU      8.14s WALL
+     D3_toten     :      4.70s CPU      4.90s WALL
 
 
      ================== add core start
 
      Adding derivative of core charge
-     d3_add_rho_core   cpu time:     2.50 sec    Total time:        8.14 sec
+     d3_add_rho_core   cpu time:     1.53 sec    Total time:        4.90 sec
 
      ================== add core done
 
@@ -579,15 +599,15 @@ Possibly too few bands at point   31   0.25000   1.01036   0.00000
 
      Computing P_c^q1 |d^q1 psi_k>
            --> E_f shift (prt: Ry/eV) =  1:        0.0000   0.000 /        0.0000   0.000
-         pert=    1     time taken/total=      0.7/      8.8 secs     av.it.  16.9
+         pert=    1     time taken/total=      0.5/      5.4 secs     av.it.  16.9
            --> E_f shift (prt: Ry/eV) =  1:       -0.0000   0.000 /       -0.0004   0.000
                                          2:        0.0000   0.000 /        0.0000   0.000
-         pert=    2     time taken/total=      1.6/     10.4 secs     av.it.  19.1
+         pert=    2     time taken/total=      1.0/      6.3 secs     av.it.  19.0
            --> E_f shift (prt: Ry/eV) =  1:        0.0000   0.000 /        0.0000   0.000
-         pert=    3     time taken/total=      0.7/     11.1 secs     av.it.  17.1
-           --> E_f shift (prt: Ry/eV) =  1:       -0.0000   0.000 /       -0.0000   0.000
-                                         2:        0.0000   0.000 /        0.0000   0.000
-         pert=    4     time taken/total=      1.6/     12.7 secs     av.it.  19.0
+         pert=    3     time taken/total=      0.5/      6.9 secs     av.it.  17.1
+           --> E_f shift (prt: Ry/eV) =  1:        0.0000   0.000 /        0.0000   0.000
+                                         2:       -0.0000   0.000 /       -0.0000   0.000
+         pert=    4     time taken/total=      1.0/      7.9 secs     av.it.  19.1
        Gamma-Gamma perturbation and for metal: E_Fermi shift has been computed.
 
      Skipping P_c^G |d^q1 psi_k-q1>
@@ -600,20 +620,20 @@ Possibly too few bands at point   31   0.25000   1.01036   0.00000
        --> already done as P_c^q1 |d^q1 psi_k+q1>
 
      Computing P_c^q2 |d^q2 psi_k>
-         pert=    1     time taken/total=      0.7/     13.4 secs     av.it.  18.6
-         pert=    2     time taken/total=      0.7/     14.1 secs     av.it.  17.7
-         pert=    3     time taken/total=      0.7/     14.7 secs     av.it.  17.5
-         pert=    4     time taken/total=      0.7/     15.4 secs     av.it.  17.6
-         pert=    5     time taken/total=      0.7/     16.2 secs     av.it.  18.7
-         pert=    6     time taken/total=      0.7/     16.8 secs     av.it.  17.9
+         pert=    1     time taken/total=      0.5/      8.3 secs     av.it.  18.6
+         pert=    2     time taken/total=      0.4/      8.8 secs     av.it.  17.6
+         pert=    3     time taken/total=      0.4/      9.2 secs     av.it.  17.4
+         pert=    4     time taken/total=      0.5/      9.7 secs     av.it.  17.5
+         pert=    5     time taken/total=      0.4/     10.1 secs     av.it.  17.9
+         pert=    6     time taken/total=      0.5/     10.6 secs     av.it.  18.6
 
      Computing P_c^G |d^q2 psi_k-q2>
-         pert=    1     time taken/total=      0.7/     17.6 secs     av.it.  18.6
-         pert=    2     time taken/total=      0.7/     18.2 secs     av.it.  17.6
-         pert=    3     time taken/total=      0.7/     19.0 secs     av.it.  17.4
-         pert=    4     time taken/total=      0.7/     19.7 secs     av.it.  17.5
-         pert=    5     time taken/total=      0.7/     20.4 secs     av.it.  18.6
-         pert=    6     time taken/total=      0.7/     21.1 secs     av.it.  17.9
+         pert=    1     time taken/total=      0.5/     11.1 secs     av.it.  18.6
+         pert=    2     time taken/total=      0.4/     11.5 secs     av.it.  17.6
+         pert=    3     time taken/total=      0.5/     12.0 secs     av.it.  17.4
+         pert=    4     time taken/total=      0.5/     12.4 secs     av.it.  17.5
+         pert=    5     time taken/total=      0.4/     12.9 secs     av.it.  17.9
+         pert=    6     time taken/total=      0.5/     13.4 secs     av.it.  18.6
 
      Computing <psi_k-q2 |d^-q2V| psi_k>
 
@@ -648,7 +668,7 @@ Possibly too few bands at point   31   0.25000   1.01036   0.00000
        --> already done as <psi_k+q1 |d^q3V| psi_k+q2>
 
 
-     generate_dwfc   cpu time:    15.61 sec    Total time:       23.75 sec
+     generate_dwfc   cpu time:    10.11 sec    Total time:       15.01 sec
 
      ================== nscf dpsi done =================
 
@@ -678,7 +698,7 @@ Possibly too few bands at point   31   0.25000   1.01036   0.00000
          --> already done as < Pc d^-q2 psi_k+q2| dq2 V | psi_k-q2 >
        Additional term to precompute for valence contribution:
        < Pc dpsi_k/du(-q2)| dH/du(q2) | psi_k >
-     gen_dpsi1dv2psi     cpu time:     3.40 sec    Total time:       27.15 sec
+     gen_dpsi1dv2psi     cpu time:     1.89 sec    Total time:       16.90 sec
 
      ================== precomp done
 
@@ -688,7 +708,7 @@ Possibly too few bands at point   31   0.25000   1.01036   0.00000
        <d^-q3 psi_k|d^q2  V|d^q1  psi_k>
        <d^-q3 psi_k|d^q1  V|d^q2  psi_k>
        <d^-q1 psi_k|d^q3  V|d^q2  psi_k>
-     dpsi1dv2dpsi3 cpu time:    10.57 sec    Total time:       37.72 sec
+     dpsi1dv2dpsi3 cpu time:     6.24 sec    Total time:       23.14 sec
 
      ================== dpdvdp done
 
@@ -698,7 +718,7 @@ Possibly too few bands at point   31   0.25000   1.01036   0.00000
        <d_-q3 psi_k+q3| d_q1 psi_k-q1> <psi_k-q1|d_q2 H|psi_k+q3>
        <d_-q3 psi_k+q3| d_q2 psi_k-q2> <psi_k-q2|d_q1 H|psi_k+q3>
        <d_-q1 psi_k+q1| d_q2 psi_k-q2> <psi_k-q2|d_q3 H|psi_k+q1>
-     dpsi1dpsi2dv3 cpu time:     0.12 sec    Total time:       37.85 sec
+     dpsi1dpsi2dv3 cpu time:     0.07 sec    Total time:       23.21 sec
 
      ================== dpdpdv done
 
@@ -708,7 +728,7 @@ Possibly too few bands at point   31   0.25000   1.01036   0.00000
        <d_q1 psi_k| d^2_(q2,q3) V|psi_k>
           -> skipping null Efermi_shift correction for |d^G psi_k>
        <d_q2 psi_k| d^2_(q1,q3) V|psi_k>
-     drhod2v       cpu time:     2.43 sec    Total time:       40.28 sec
+     drhod2v       cpu time:     0.86 sec    Total time:       24.08 sec
 
      ================== dpd2v done
 
@@ -716,7 +736,7 @@ Possibly too few bands at point   31   0.25000   1.01036   0.00000
 
 
      Calculating the matrix elements <psi |d^3v |psi>
-     d3vrho        cpu time:     0.51 sec    Total time:       40.79 sec
+     d3vrho        cpu time:     0.17 sec    Total time:       24.25 sec
 
      =================== rho d3v done ==================
 
@@ -726,7 +746,7 @@ Possibly too few bands at point   31   0.25000   1.01036   0.00000
      Calculating the Ewald contribution
 
      Alpha used in Ewald sum =   2.61
-     d3ionq        cpu time:     0.08 sec    Total time:       40.87 sec
+     d3ionq        cpu time:     0.09 sec    Total time:       24.33 sec
 
      ================== ewald done
 
@@ -737,7 +757,7 @@ Possibly too few bands at point   31   0.25000   1.01036   0.00000
      Computing 3-terms valence contribution   2  1  3
      Computing 3-terms valence contribution   2  3  1
      Doing d3_valence_ij:  1 2 3
-     d3_valence    cpu time:     0.03 sec    Total time:       40.90 sec
+     d3_valence    cpu time:     0.05 sec    Total time:       24.38 sec
 
      ================== valence done
 
@@ -747,7 +767,7 @@ Possibly too few bands at point   31   0.25000   1.01036   0.00000
        q1 q2 q3 
        q2 q1 q3 
        q2 q3 q1 
-     d3_exc        cpu time:     0.54 sec    Total time:       41.44 sec
+     d3_exc        cpu time:     0.57 sec    Total time:       24.96 sec
 
      ================ exc contrib done
 
@@ -760,44 +780,32 @@ Possibly too few bands at point   31   0.25000   1.01036   0.00000
        * symmetrizing with  8 sym.ops.
        point #  1  : star #  1  perm #  1 ( 1 2 3 )
       -->FILD3DYN/anh_Q1.0_0_0_Q2.0_-1o2_0_Q3.0_1o2_0
-       point #  2  : star #  1  perm #  2 ( 2 1 3 )
-      -->FILD3DYN/anh_Q1.0_-1o2_0_Q2.0_0_0_Q3.0_1o2_0
-       point #  3  : star #  1  perm #  3 ( 2 3 1 )
-      -->FILD3DYN/anh_Q1.0_-1o2_0_Q2.0_1o2_0_Q3.0_0_0
-       point #  4  : star #  2  perm #  1 ( 1 2 3 )
+       point #  2  : star #  2  perm #  1 ( 1 2 3 )
       -->FILD3DYN/anh_Q1.0_0_0_Q2.1o2_0_0_Q3.-1o2_0_0
-       point #  5  : star #  2  perm #  2 ( 2 1 3 )
-      -->FILD3DYN/anh_Q1.1o2_0_0_Q2.0_0_0_Q3.-1o2_0_0
-       point #  6  : star #  2  perm #  3 ( 2 3 1 )
-      -->FILD3DYN/anh_Q1.1o2_0_0_Q2.-1o2_0_0_Q3.0_0_0
-       point #  7  : star #  3  perm #  1 ( 1 2 3 )
+       point #  3  : star #  3  perm #  1 ( 1 2 3 )
       -->FILD3DYN/anh_Q1.0_0_0_Q2.-1o2_1o2_0_Q3.1o2_-1o2_0
-       point #  8  : star #  3  perm #  2 ( 2 1 3 )
-      -->FILD3DYN/anh_Q1.-1o2_1o2_0_Q2.0_0_0_Q3.1o2_-1o2_0
-       point #  9  : star #  3  perm #  3 ( 2 3 1 )
-      -->FILD3DYN/anh_Q1.-1o2_1o2_0_Q2.1o2_-1o2_0_Q3.0_0_0
-     d3matrix      cpu time:     0.00 sec    Total time:       41.44 sec
+     d3matrix      cpu time:     0.00 sec    Total time:       24.96 sec
 
      =============== computing D3 done
 
      ================== cleanup start
-
-     D3TOTEN      :     39.90s CPU     41.43s WALL (       2 calls)
+ 
+     D3TOTEN      :     24.25s CPU     24.96s WALL (       2 calls)
      --> wfc and dwfc
-     nscf         :      2.74s CPU      2.84s WALL (       2 calls)
-     generate_dwf :     16.87s CPU     17.63s WALL (       2 calls)
+     nscf         :      1.73s CPU      1.80s WALL (       2 calls)
+     generate_dwf :     11.13s CPU     11.42s WALL (       2 calls)
      --> matrix elements
-     dpsi1dv2dpsi :     11.87s CPU     12.16s WALL (       4 calls)
-     dpsi1dpsi2dv :      0.13s CPU      0.14s WALL (       4 calls)
-     dq1rhodq23v  :      2.95s CPU      2.98s WALL (       3 calls)
-     rhodq123v    :      0.77s CPU      0.77s WALL (       2 calls)
-     d3ionq       :      0.16s CPU      0.16s WALL (       2 calls)
-     d3_smr_ijk   :      0.03s CPU      0.03s WALL (       4 calls)
-     d3_smr_ij    :     34.18s CPU     35.44s WALL (       2 calls)
+     dpsi1dv2dpsi :      7.06s CPU      7.15s WALL (       4 calls)
+     dpsi1dpsi2dv :      0.06s CPU      0.08s WALL (       4 calls)
+     dq1rhodq23v  :      1.04s CPU      1.05s WALL (       3 calls)
+     rhodq123v    :      0.24s CPU      0.24s WALL (       2 calls)
+     d3ionq       :      0.18s CPU      0.18s WALL (       2 calls)
+     d3_smr_ijk   :      0.04s CPU      0.05s WALL (       4 calls)
+     d3_smr_ij    :     20.70s CPU     21.21s WALL (       2 calls)
      d3_smr_gamma :      0.00s CPU      0.00s WALL (       1 calls)
      d3matrix     :      0.00s CPU      0.00s WALL (       2 calls)
      --> total I/O
-     davcio       :      0.21s CPU      0.26s WALL (   30231 calls)
+     davcio       :      0.23s CPU      0.29s WALL (   30231 calls)
 
      ================== cleanup done
 
@@ -808,7 +816,7 @@ Possibly too few bands at point   31   0.25000   1.01036   0.00000
      ===================================================
      =    q1 = (    0.000000  -0.577350   0.000000 )   =
      =    q2 = (   -0.500000  -0.288675   0.000000 )   =
-     =    q3 = (    0.500000   0.866025  -0.000000 )   =
+     =    q3 = (    0.500000   0.866025   0.000000 )   =
      ===================================================
      Temporary directory set to:
        /home/lorenzo/espresso/D3Q/Examples/Graphene/TMP3//D3_Q1.0_-1o2_0_Q2.-1o2_0_0_Q3.1o2_1o2_0/
@@ -830,12 +838,12 @@ Possibly too few bands at point   31   0.25000   1.01036   0.00000
              TTFFTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
          --> 4 symmetry operation(s) have been found
  REMARK: q -> -q symmetry yet unsupported in d3q.x
-         individual q --> -q operations: FFF
+         individual q --> -q operations:  F F F
        Reading patterns and q-point for q1
        Reading patterns and q-point for q2
          --> drho of q2 ( -0.5000 -0.2887  0.0000) was computed by ph.x for (  0.5000  0.2887  0.0000)
        Reading patterns and q-point for q3
-         --> drho of q3 (  0.5000  0.8660 -0.0000) was computed by ph.x for ( -0.5000  0.2887  0.0000)
+         --> drho of q3 (  0.5000  0.8660  0.0000) was computed by ph.x for ( -0.5000  0.2887  0.0000)
 
      Symmetry analysis done
      =================== setup done ====================
@@ -868,7 +876,7 @@ Possibly too few bands at point   31   0.25000   1.01036   0.00000
      Opening files of charge density derivative.
        Translating drho from xq=(  0.5000  0.2887  0.0000) to xq=(  -0.50000  -0.28868   0.00000) for point q2
          --> new drho stored to 'drho_rot.1o2_0_0_newq2'
-       Translating drho from xq=( -0.5000  0.2887  0.0000) to xq=(   0.50000   0.86603  -0.00000) for point q3
+       Translating drho from xq=( -0.5000  0.2887  0.0000) to xq=(   0.50000   0.86603   0.00000) for point q3
          --> new drho stored to 'drho_rot.-1o2_1o2_0_newq3'
          q1 --> opening: drho_rot.0_-1o2_0
          q2 --> just opened: drho_rot.1o2_0_0_newq2
@@ -1076,7 +1084,7 @@ Possibly too few bands at point   71   0.00000   0.86603   0.00000
 
 Possibly too few bands at point   72   0.00000   1.01036   0.00000
 
-Possibly too few bands at point   73   0.00000   0.00000   0.00000
+Possibly too few bands at point   73   0.00000  -0.00000   0.00000
 
 Possibly too few bands at point   76   0.12500   1.08253   0.00000
 
@@ -1108,13 +1116,13 @@ Possibly too few bands at point  118  -0.12500  -1.08253   0.00000
      6 inequivalent permutations were found
 
      ========== d3_check_permutations done
-     D3_toten     :     48.46s CPU     50.39s WALL
+     D3_toten     :     29.59s CPU     30.49s WALL
 
 
      ================== add core start
 
      Adding derivative of core charge
-     d3_add_rho_core   cpu time:     8.95 sec    Total time:       50.39 sec
+     d3_add_rho_core   cpu time:     5.53 sec    Total time:       30.49 sec
 
      ================== add core done
 
@@ -1123,100 +1131,100 @@ Possibly too few bands at point  118  -0.12500  -1.08253   0.00000
      ===================================================
 
      Computing P_c^q1 |d^q1 psi_k>
-         pert=    1     time taken/total=      1.2/     51.5 secs     av.it.  19.1
-         pert=    2     time taken/total=      1.1/     52.6 secs     av.it.  18.5
-         pert=    3     time taken/total=      1.1/     53.7 secs     av.it.  17.9
-         pert=    4     time taken/total=      1.1/     54.8 secs     av.it.  17.9
-         pert=    5     time taken/total=      1.2/     56.0 secs     av.it.  19.1
-         pert=    6     time taken/total=      1.1/     57.1 secs     av.it.  18.7
+         pert=    1     time taken/total=      0.8/     31.2 secs     av.it.  19.0
+         pert=    2     time taken/total=      0.7/     32.0 secs     av.it.  18.4
+         pert=    3     time taken/total=      0.7/     32.7 secs     av.it.  17.9
+         pert=    4     time taken/total=      0.7/     33.4 secs     av.it.  17.9
+         pert=    5     time taken/total=      0.7/     34.1 secs     av.it.  18.6
+         pert=    6     time taken/total=      0.7/     34.8 secs     av.it.  19.0
 
      Computing P_c^G |d^q1 psi_k-q1>
-         pert=    1     time taken/total=      1.1/     58.2 secs     av.it.  19.0
-         pert=    2     time taken/total=      1.1/     59.3 secs     av.it.  18.4
-         pert=    3     time taken/total=      1.1/     60.4 secs     av.it.  17.8
-         pert=    4     time taken/total=      1.1/     61.5 secs     av.it.  17.9
-         pert=    5     time taken/total=      1.1/     62.6 secs     av.it.  19.0
-         pert=    6     time taken/total=      1.1/     63.7 secs     av.it.  18.7
+         pert=    1     time taken/total=      0.7/     35.6 secs     av.it.  19.0
+         pert=    2     time taken/total=      0.7/     36.2 secs     av.it.  18.4
+         pert=    3     time taken/total=      0.7/     36.9 secs     av.it.  17.9
+         pert=    4     time taken/total=      0.7/     37.6 secs     av.it.  17.9
+         pert=    5     time taken/total=      0.7/     38.3 secs     av.it.  18.6
+         pert=    6     time taken/total=      0.7/     39.0 secs     av.it.  19.0
 
      Computing P_c^-q1 |d^-q1 psi_k>
-         pert=    1     time taken/total=      1.2/     64.9 secs     av.it.  19.1
-         pert=    2     time taken/total=      1.1/     66.0 secs     av.it.  18.5
-         pert=    3     time taken/total=      1.1/     67.1 secs     av.it.  17.9
-         pert=    4     time taken/total=      1.1/     68.2 secs     av.it.  18.0
-         pert=    5     time taken/total=      1.2/     69.4 secs     av.it.  19.1
-         pert=    6     time taken/total=      1.1/     70.5 secs     av.it.  18.7
+         pert=    1     time taken/total=      0.8/     39.8 secs     av.it.  19.0
+         pert=    2     time taken/total=      0.7/     40.5 secs     av.it.  18.4
+         pert=    3     time taken/total=      0.7/     41.2 secs     av.it.  17.9
+         pert=    4     time taken/total=      0.7/     42.0 secs     av.it.  17.9
+         pert=    5     time taken/total=      0.8/     42.8 secs     av.it.  18.7
+         pert=    6     time taken/total=      0.8/     43.6 secs     av.it.  19.0
 
      Computing P_c^G |d^-q1 psi_k+q1>
-         pert=    1     time taken/total=      1.1/     71.7 secs     av.it.  19.0
-         pert=    2     time taken/total=      1.1/     72.7 secs     av.it.  18.4
-         pert=    3     time taken/total=      1.1/     73.8 secs     av.it.  17.8
-         pert=    4     time taken/total=      1.1/     74.9 secs     av.it.  17.9
-         pert=    5     time taken/total=      1.2/     76.1 secs     av.it.  19.0
-         pert=    6     time taken/total=      1.1/     77.2 secs     av.it.  18.7
+         pert=    1     time taken/total=      0.8/     44.3 secs     av.it.  19.0
+         pert=    2     time taken/total=      0.7/     45.0 secs     av.it.  18.4
+         pert=    3     time taken/total=      0.7/     45.7 secs     av.it.  17.9
+         pert=    4     time taken/total=      0.7/     46.4 secs     av.it.  17.9
+         pert=    5     time taken/total=      0.7/     47.1 secs     av.it.  18.7
+         pert=    6     time taken/total=      0.7/     47.9 secs     av.it.  19.0
 
      Computing P_c^q2 |d^q2 psi_k>
-         pert=    1     time taken/total=      1.2/     78.4 secs     av.it.  19.5
-         pert=    2     time taken/total=      1.2/     79.5 secs     av.it.  19.1
-         pert=    3     time taken/total=      1.1/     80.7 secs     av.it.  18.3
-         pert=    4     time taken/total=      1.1/     81.8 secs     av.it.  18.4
-         pert=    5     time taken/total=      1.2/     83.0 secs     av.it.  19.4
-         pert=    6     time taken/total=      1.2/     84.2 secs     av.it.  19.3
+         pert=    1     time taken/total=      0.8/     48.7 secs     av.it.  19.4
+         pert=    2     time taken/total=      0.8/     49.4 secs     av.it.  19.1
+         pert=    3     time taken/total=      0.7/     50.2 secs     av.it.  18.2
+         pert=    4     time taken/total=      0.7/     50.9 secs     av.it.  18.2
+         pert=    5     time taken/total=      0.8/     51.7 secs     av.it.  19.2
+         pert=    6     time taken/total=      0.8/     52.4 secs     av.it.  19.4
 
      Computing P_c^G |d^q2 psi_k-q2>
-         pert=    1     time taken/total=      1.1/     85.3 secs     av.it.  19.5
-         pert=    2     time taken/total=      1.1/     86.5 secs     av.it.  19.1
-         pert=    3     time taken/total=      1.1/     87.5 secs     av.it.  18.2
-         pert=    4     time taken/total=      1.1/     88.6 secs     av.it.  18.2
-         pert=    5     time taken/total=      1.1/     89.7 secs     av.it.  19.4
-         pert=    6     time taken/total=      1.1/     90.8 secs     av.it.  19.3
+         pert=    1     time taken/total=      0.7/     53.2 secs     av.it.  19.4
+         pert=    2     time taken/total=      0.7/     53.9 secs     av.it.  19.1
+         pert=    3     time taken/total=      0.7/     54.6 secs     av.it.  18.2
+         pert=    4     time taken/total=      0.7/     55.3 secs     av.it.  18.2
+         pert=    5     time taken/total=      0.7/     56.0 secs     av.it.  19.3
+         pert=    6     time taken/total=      0.7/     56.7 secs     av.it.  19.4
 
      Computing P_c^-q2 |d^-q2 psi_k>
-         pert=    1     time taken/total=      1.2/     92.0 secs     av.it.  19.5
-         pert=    2     time taken/total=      1.2/     93.2 secs     av.it.  19.1
-         pert=    3     time taken/total=      1.1/     94.3 secs     av.it.  18.2
-         pert=    4     time taken/total=      1.1/     95.4 secs     av.it.  18.2
-         pert=    5     time taken/total=      1.2/     96.6 secs     av.it.  19.4
-         pert=    6     time taken/total=      1.2/     97.8 secs     av.it.  19.3
+         pert=    1     time taken/total=      0.8/     57.5 secs     av.it.  19.4
+         pert=    2     time taken/total=      0.8/     58.3 secs     av.it.  19.1
+         pert=    3     time taken/total=      0.7/     59.0 secs     av.it.  18.2
+         pert=    4     time taken/total=      0.7/     59.7 secs     av.it.  18.2
+         pert=    5     time taken/total=      0.8/     60.5 secs     av.it.  19.2
+         pert=    6     time taken/total=      0.8/     61.3 secs     av.it.  19.4
 
      Computing P_c^G |d^-q2 psi_k+q2>
-         pert=    1     time taken/total=      1.1/     98.9 secs     av.it.  19.5
-         pert=    2     time taken/total=      1.1/    100.1 secs     av.it.  19.1
-         pert=    3     time taken/total=      1.1/    101.1 secs     av.it.  18.2
-         pert=    4     time taken/total=      1.1/    102.2 secs     av.it.  18.2
-         pert=    5     time taken/total=      1.2/    103.4 secs     av.it.  19.4
-         pert=    6     time taken/total=      1.1/    104.5 secs     av.it.  19.3
+         pert=    1     time taken/total=      0.7/     62.0 secs     av.it.  19.4
+         pert=    2     time taken/total=      0.7/     62.7 secs     av.it.  19.1
+         pert=    3     time taken/total=      0.7/     63.4 secs     av.it.  18.2
+         pert=    4     time taken/total=      0.7/     64.1 secs     av.it.  18.2
+         pert=    5     time taken/total=      0.7/     64.9 secs     av.it.  19.3
+         pert=    6     time taken/total=      0.7/     65.6 secs     av.it.  19.4
 
      Computing P_c^q3 |d^q3 psi_k>
-         pert=    1     time taken/total=      1.2/    105.7 secs     av.it.  19.5
-         pert=    2     time taken/total=      1.2/    106.8 secs     av.it.  19.2
-         pert=    3     time taken/total=      1.1/    107.9 secs     av.it.  18.2
-         pert=    4     time taken/total=      1.1/    109.1 secs     av.it.  18.3
-         pert=    5     time taken/total=      1.2/    110.3 secs     av.it.  19.5
-         pert=    6     time taken/total=      1.2/    111.4 secs     av.it.  19.4
+         pert=    1     time taken/total=      0.8/     66.4 secs     av.it.  19.5
+         pert=    2     time taken/total=      0.8/     67.2 secs     av.it.  19.1
+         pert=    3     time taken/total=      0.7/     67.9 secs     av.it.  18.2
+         pert=    4     time taken/total=      0.7/     68.6 secs     av.it.  18.2
+         pert=    5     time taken/total=      0.8/     69.4 secs     av.it.  19.3
+         pert=    6     time taken/total=      0.8/     70.1 secs     av.it.  19.4
 
      Computing P_c^G |d^q3 psi_k-q3>
-         pert=    1     time taken/total=      1.2/    112.6 secs     av.it.  19.4
-         pert=    2     time taken/total=      1.2/    113.9 secs     av.it.  19.1
-         pert=    3     time taken/total=      1.2/    115.1 secs     av.it.  18.2
-         pert=    4     time taken/total=      1.2/    116.2 secs     av.it.  18.2
-         pert=    5     time taken/total=      1.2/    117.4 secs     av.it.  19.4
-         pert=    6     time taken/total=      1.2/    118.7 secs     av.it.  19.3
+         pert=    1     time taken/total=      0.7/     70.9 secs     av.it.  19.5
+         pert=    2     time taken/total=      0.7/     71.6 secs     av.it.  19.1
+         pert=    3     time taken/total=      0.7/     72.3 secs     av.it.  18.2
+         pert=    4     time taken/total=      0.7/     73.0 secs     av.it.  18.2
+         pert=    5     time taken/total=      0.7/     73.8 secs     av.it.  19.3
+         pert=    6     time taken/total=      0.7/     74.5 secs     av.it.  19.4
 
      Computing P_c^-q3 |d^-q3 psi_k>
-         pert=    1     time taken/total=      1.2/    119.8 secs     av.it.  19.6
-         pert=    2     time taken/total=      1.2/    121.0 secs     av.it.  19.3
-         pert=    3     time taken/total=      1.1/    122.1 secs     av.it.  18.4
-         pert=    4     time taken/total=      1.1/    123.2 secs     av.it.  18.4
-         pert=    5     time taken/total=      1.2/    124.4 secs     av.it.  19.5
-         pert=    6     time taken/total=      1.2/    125.6 secs     av.it.  19.5
+         pert=    1     time taken/total=      0.8/     75.3 secs     av.it.  19.5
+         pert=    2     time taken/total=      0.7/     76.0 secs     av.it.  19.1
+         pert=    3     time taken/total=      0.7/     76.7 secs     av.it.  18.2
+         pert=    4     time taken/total=      0.7/     77.4 secs     av.it.  18.2
+         pert=    5     time taken/total=      0.7/     78.2 secs     av.it.  19.3
+         pert=    6     time taken/total=      0.8/     78.9 secs     av.it.  19.4
 
      Computing P_c^G |d^-q3 psi_k+q3>
-         pert=    1     time taken/total=      1.2/    126.8 secs     av.it.  19.4
-         pert=    2     time taken/total=      1.2/    128.0 secs     av.it.  19.1
-         pert=    3     time taken/total=      1.2/    129.2 secs     av.it.  18.2
-         pert=    4     time taken/total=      1.2/    130.3 secs     av.it.  18.2
-         pert=    5     time taken/total=      1.2/    131.6 secs     av.it.  19.4
-         pert=    6     time taken/total=      1.2/    132.8 secs     av.it.  19.3
+         pert=    1     time taken/total=      0.8/     79.7 secs     av.it.  19.5
+         pert=    2     time taken/total=      0.7/     80.5 secs     av.it.  19.1
+         pert=    3     time taken/total=      0.7/     81.2 secs     av.it.  18.2
+         pert=    4     time taken/total=      0.7/     81.9 secs     av.it.  18.2
+         pert=    5     time taken/total=      0.8/     82.7 secs     av.it.  19.3
+         pert=    6     time taken/total=      0.8/     83.4 secs     av.it.  19.4
 
      Computing <psi_k-q3 |d^q1V| psi_k+q2>
 
@@ -1231,7 +1239,7 @@ Possibly too few bands at point  118  -0.12500  -1.08253   0.00000
      Computing <psi_k-q1 |d^q3V| psi_k+q2>
 
 
-     generate_dwfc   cpu time:    88.32 sec    Total time:      138.71 sec
+     generate_dwfc   cpu time:    56.69 sec    Total time:       87.17 sec
 
      ================== nscf dpsi done =================
 
@@ -1252,7 +1260,7 @@ Possibly too few bands at point  118  -0.12500  -1.08253   0.00000
        < Pc d^q3 psi_k-q3| dq1 V | psi_k-q1 >
        < Pc d^q3 psi_k-q3| dq2 V | psi_k-q2 >
        Additional term to precompute for valence contribution:
-     gen_dpsi1dv2psi     cpu time:    12.20 sec    Total time:      150.91 sec
+     gen_dpsi1dv2psi     cpu time:     7.15 sec    Total time:       94.32 sec
 
      ================== precomp done
 
@@ -1265,7 +1273,7 @@ Possibly too few bands at point  118  -0.12500  -1.08253   0.00000
        <d^-q1 psi_k|d^q3  V|d^q2  psi_k>
        <d^-q2 psi_k|d^q1  V|d^q3  psi_k>
        <d^-q1 psi_k|d^q2  V|d^q3  psi_k>
-     dpsi1dv2dpsi3 cpu time:    32.91 sec    Total time:      183.82 sec
+     dpsi1dv2dpsi3 cpu time:    19.33 sec    Total time:      113.66 sec
 
      ================== dpdvdp done
 
@@ -1278,7 +1286,7 @@ Possibly too few bands at point  118  -0.12500  -1.08253   0.00000
        <d_-q1 psi_k+q1| d_q2 psi_k-q2> <psi_k-q2|d_q3 H|psi_k+q1>
        <d_-q2 psi_k+q2| d_q3 psi_k-q3> <psi_k-q3|d_q1 H|psi_k+q2>
        <d_-q1 psi_k+q1| d_q3 psi_k-q3> <psi_k-q3|d_q2 H|psi_k+q1>
-     dpsi1dpsi2dv3 cpu time:     0.39 sec    Total time:      184.20 sec
+     dpsi1dpsi2dv3 cpu time:     0.22 sec    Total time:      113.88 sec
 
      ================== dpdpdv done
 
@@ -1288,7 +1296,7 @@ Possibly too few bands at point  118  -0.12500  -1.08253   0.00000
        <d_q1 psi_k| d^2_(q2,q3) V|psi_k>
        <d_q2 psi_k| d^2_(q1,q3) V|psi_k>
        <d_q3 psi_k| d^2_(q1,q2) V|psi_k>
-     drhod2v       cpu time:     5.52 sec    Total time:      189.72 sec
+     drhod2v       cpu time:     2.05 sec    Total time:      115.92 sec
 
      ================== dpd2v done
 
@@ -1296,7 +1304,7 @@ Possibly too few bands at point  118  -0.12500  -1.08253   0.00000
 
 
      Calculating the matrix elements <psi |d^3v |psi>
-     d3vrho        cpu time:     0.80 sec    Total time:      190.52 sec
+     d3vrho        cpu time:     0.27 sec    Total time:      116.19 sec
 
      =================== rho d3v done ==================
 
@@ -1306,7 +1314,7 @@ Possibly too few bands at point  118  -0.12500  -1.08253   0.00000
      Calculating the Ewald contribution
 
      Alpha used in Ewald sum =   2.61
-     d3ionq        cpu time:     0.08 sec    Total time:      190.61 sec
+     d3ionq        cpu time:     0.09 sec    Total time:      116.28 sec
 
      ================== ewald done
 
@@ -1319,7 +1327,7 @@ Possibly too few bands at point  118  -0.12500  -1.08253   0.00000
      Computing 3-terms valence contribution   2  3  1
      Computing 3-terms valence contribution   3  1  2
      Computing 3-terms valence contribution   3  2  1
-     d3_valence    cpu time:     0.09 sec    Total time:      190.70 sec
+     d3_valence    cpu time:     0.14 sec    Total time:      116.42 sec
 
      ================== valence done
 
@@ -1332,7 +1340,7 @@ Possibly too few bands at point  118  -0.12500  -1.08253   0.00000
        q2 q3 q1 
        q3 q1 q2 
        q3 q2 q1 
-     d3_exc        cpu time:     1.05 sec    Total time:      191.75 sec
+     d3_exc        cpu time:     1.12 sec    Total time:      117.55 sec
 
      ================ exc contrib done
 
@@ -1344,133 +1352,73 @@ Possibly too few bands at point  118  -0.12500  -1.08253   0.00000
        * symmetrizing with  4 sym.ops.
        point #  1  : star #  1  perm #  1 ( 1 2 3 )
       -->FILD3DYN/anh_Q1.0_-1o2_0_Q2.-1o2_0_0_Q3.1o2_1o2_0
-       point #  2  : star #  1  perm #  2 ( 1 3 2 )
-      -->FILD3DYN/anh_Q1.0_-1o2_0_Q2.1o2_1o2_0_Q3.-1o2_0_0
-       point #  3  : star #  1  perm #  3 ( 2 1 3 )
-      -->FILD3DYN/anh_Q1.-1o2_0_0_Q2.0_-1o2_0_Q3.1o2_1o2_0
-       point #  4  : star #  1  perm #  4 ( 2 3 1 )
-      -->FILD3DYN/anh_Q1.-1o2_0_0_Q2.1o2_1o2_0_Q3.0_-1o2_0
-       point #  5  : star #  1  perm #  5 ( 3 1 2 )
-      -->FILD3DYN/anh_Q1.1o2_1o2_0_Q2.0_-1o2_0_Q3.-1o2_0_0
-       point #  6  : star #  1  perm #  6 ( 3 2 1 )
-      -->FILD3DYN/anh_Q1.1o2_1o2_0_Q2.-1o2_0_0_Q3.0_-1o2_0
-       point #  7  : star #  2  perm #  1 ( 1 2 3 )
+       point #  2  : star #  2  perm #  1 ( 1 2 3 )
       -->FILD3DYN/anh_Q1.0_-1o2_0_Q2.1o2_-1o2_0_Q3.-1o2_1_0
-       point #  8  : star #  2  perm #  2 ( 1 3 2 )
-      -->FILD3DYN/anh_Q1.0_-1o2_0_Q2.-1o2_1_0_Q3.1o2_-1o2_0
-       point #  9  : star #  2  perm #  3 ( 2 1 3 )
-      -->FILD3DYN/anh_Q1.1o2_-1o2_0_Q2.0_-1o2_0_Q3.-1o2_1_0
-       point # 10  : star #  2  perm #  4 ( 2 3 1 )
-      -->FILD3DYN/anh_Q1.1o2_-1o2_0_Q2.-1o2_1_0_Q3.0_-1o2_0
-       point # 11  : star #  2  perm #  5 ( 3 1 2 )
-      -->FILD3DYN/anh_Q1.-1o2_1_0_Q2.0_-1o2_0_Q3.1o2_-1o2_0
-       point # 12  : star #  2  perm #  6 ( 3 2 1 )
-      -->FILD3DYN/anh_Q1.-1o2_1_0_Q2.1o2_-1o2_0_Q3.0_-1o2_0
-       point # 13  : star #  3  perm #  1 ( 1 2 3 )
+       point #  3  : star #  3  perm #  1 ( 1 2 3 )
       -->FILD3DYN/anh_Q1.1o2_0_0_Q2.0_1o2_0_Q3.-1o2_-1o2_0
-       point # 14  : star #  3  perm #  2 ( 1 3 2 )
-      -->FILD3DYN/anh_Q1.1o2_0_0_Q2.-1o2_-1o2_0_Q3.0_1o2_0
-       point # 15  : star #  3  perm #  3 ( 2 1 3 )
-      -->FILD3DYN/anh_Q1.0_1o2_0_Q2.1o2_0_0_Q3.-1o2_-1o2_0
-       point # 16  : star #  3  perm #  4 ( 2 3 1 )
-      -->FILD3DYN/anh_Q1.0_1o2_0_Q2.-1o2_-1o2_0_Q3.1o2_0_0
-       point # 17  : star #  3  perm #  5 ( 3 1 2 )
-      -->FILD3DYN/anh_Q1.-1o2_-1o2_0_Q2.1o2_0_0_Q3.0_1o2_0
-       point # 18  : star #  3  perm #  6 ( 3 2 1 )
-      -->FILD3DYN/anh_Q1.-1o2_-1o2_0_Q2.0_1o2_0_Q3.1o2_0_0
-       point # 19  : star #  4  perm #  1 ( 1 2 3 )
+       point #  4  : star #  4  perm #  1 ( 1 2 3 )
       -->FILD3DYN/anh_Q1.-1o2_1o2_0_Q2.-1o2_0_0_Q3.1_-1o2_0
-       point # 20  : star #  4  perm #  2 ( 1 3 2 )
-      -->FILD3DYN/anh_Q1.-1o2_1o2_0_Q2.1_-1o2_0_Q3.-1o2_0_0
-       point # 21  : star #  4  perm #  3 ( 2 1 3 )
-      -->FILD3DYN/anh_Q1.-1o2_0_0_Q2.-1o2_1o2_0_Q3.1_-1o2_0
-       point # 22  : star #  4  perm #  4 ( 2 3 1 )
-      -->FILD3DYN/anh_Q1.-1o2_0_0_Q2.1_-1o2_0_Q3.-1o2_1o2_0
-       point # 23  : star #  4  perm #  5 ( 3 1 2 )
-      -->FILD3DYN/anh_Q1.1_-1o2_0_Q2.-1o2_1o2_0_Q3.-1o2_0_0
-       point # 24  : star #  4  perm #  6 ( 3 2 1 )
-      -->FILD3DYN/anh_Q1.1_-1o2_0_Q2.-1o2_0_0_Q3.-1o2_1o2_0
-       point # 25  : star #  5  perm #  1 ( 1 2 3 )
+       point #  5  : star #  5  perm #  1 ( 1 2 3 )
       -->FILD3DYN/anh_Q1.1o2_-1o2_0_Q2.0_-1o2_0_Q3.-1o2_1_0
-       point # 26  : star #  5  perm #  2 ( 1 3 2 )
-      -->FILD3DYN/anh_Q1.1o2_-1o2_0_Q2.-1o2_1_0_Q3.0_-1o2_0
-       point # 27  : star #  5  perm #  3 ( 2 1 3 )
-      -->FILD3DYN/anh_Q1.0_-1o2_0_Q2.1o2_-1o2_0_Q3.-1o2_1_0
-       point # 28  : star #  5  perm #  4 ( 2 3 1 )
-      -->FILD3DYN/anh_Q1.0_-1o2_0_Q2.-1o2_1_0_Q3.1o2_-1o2_0
-       point # 29  : star #  5  perm #  5 ( 3 1 2 )
-      -->FILD3DYN/anh_Q1.-1o2_1_0_Q2.1o2_-1o2_0_Q3.0_-1o2_0
-       point # 30  : star #  5  perm #  6 ( 3 2 1 )
-      -->FILD3DYN/anh_Q1.-1o2_1_0_Q2.0_-1o2_0_Q3.1o2_-1o2_0
-       point # 31  : star #  6  perm #  1 ( 1 2 3 )
+       point #  6  : star #  6  perm #  1 ( 1 2 3 )
       -->FILD3DYN/anh_Q1.-1o2_0_0_Q2.-1o2_1o2_0_Q3.1_-1o2_0
-       point # 32  : star #  6  perm #  2 ( 1 3 2 )
-      -->FILD3DYN/anh_Q1.-1o2_0_0_Q2.1_-1o2_0_Q3.-1o2_1o2_0
-       point # 33  : star #  6  perm #  3 ( 2 1 3 )
-      -->FILD3DYN/anh_Q1.-1o2_1o2_0_Q2.-1o2_0_0_Q3.1_-1o2_0
-       point # 34  : star #  6  perm #  4 ( 2 3 1 )
-      -->FILD3DYN/anh_Q1.-1o2_1o2_0_Q2.1_-1o2_0_Q3.-1o2_0_0
-       point # 35  : star #  6  perm #  5 ( 3 1 2 )
-      -->FILD3DYN/anh_Q1.1_-1o2_0_Q2.-1o2_0_0_Q3.-1o2_1o2_0
-       point # 36  : star #  6  perm #  6 ( 3 2 1 )
-      -->FILD3DYN/anh_Q1.1_-1o2_0_Q2.-1o2_1o2_0_Q3.-1o2_0_0
-     d3matrix      cpu time:     0.01 sec    Total time:      191.76 sec
+     d3matrix      cpu time:     0.01 sec    Total time:      117.55 sec
 
      =============== computing D3 done
 
      ================== cleanup start
 
      ================== cleanup done
-
-     D3TOTEN      :    184.64s CPU    191.77s WALL (       3 calls)
-
+ 
+     D3TOTEN      :    114.53s CPU    117.57s WALL (       3 calls)
+ 
       NSCF calculation of ground-state wfcs
-     init_run     :      0.15s CPU      0.16s WALL (       3 calls)
-     electrons    :     10.99s CPU     11.42s WALL (       3 calls)
-     c_bands      :     10.99s CPU     11.42s WALL (       3 calls)
-     cegterg      :      8.34s CPU      8.65s WALL (     175 calls)
-
+     init_run     :      0.13s CPU      0.13s WALL (       3 calls)
+     electrons    :      6.90s CPU      7.04s WALL (       3 calls)
+     c_bands      :      6.90s CPU      7.04s WALL (       3 calls)
+     cegterg      :      5.02s CPU      5.12s WALL (     175 calls)
+ 
       NSCF calculation of perturbed wfcs
-     generate_dwf :    101.46s CPU    105.94s WALL (       3 calls)
-     solve_linter :    101.46s CPU    105.94s WALL (     148 calls)
-     ortho        :      0.20s CPU      0.20s WALL (    1452 calls)
-     cgsolve      :     76.32s CPU     79.67s WALL (    1452 calls)
-     incdrhoscf   :      0.24s CPU      0.27s WALL (      96 calls)
+     generate_dwf :     66.45s CPU     68.10s WALL (       3 calls)
+     solve_linter :     66.44s CPU     68.09s WALL (     148 calls)
+     ortho        :      0.11s CPU      0.11s WALL (    1452 calls)
+     cgsolve      :     51.13s CPU     52.28s WALL (    1452 calls)
+     incdrhoscf   :      0.20s CPU      0.21s WALL (      96 calls)
+                                        0.00s GPU  (      96 calls)
      set_efsh     :      0.00s CPU      0.00s WALL (       8 calls)
-
-     ch_psi       :     74.31s CPU     77.59s WALL (   36195 calls)
-     h_psiq       :     63.59s CPU     66.46s WALL (   36195 calls)
-
-     firstfft     :     22.05s CPU     23.08s WALL (  186782 calls)
-     secondfft    :     28.62s CPU     29.98s WALL (  186782 calls)
-
+ 
+     ch_psi       :     49.28s CPU     50.38s WALL (   36099 calls)
+     h_psi        :     51.64s CPU     52.78s WALL (   39293 calls)
+     last         :      2.26s CPU      2.32s WALL (   36099 calls)
+ 
+ 
       D3 setup and pre-calculations
      d3_setup     :      0.00s CPU      0.00s WALL (       3 calls)
      d3_setup_noq :      0.00s CPU      0.00s WALL (       1 calls)
-     d3_init      :      0.16s CPU      0.17s WALL (       3 calls)
-     gen_dpsi1dv2 :     15.23s CPU     15.91s WALL (       3 calls)
-     dpsi1dv2psi  :     14.59s CPU     15.24s WALL (      17 calls)
-
+     d3_init      :      0.00s CPU      0.01s WALL (       3 calls)
+     gen_dpsi1dv2 :      8.91s CPU      9.24s WALL (       3 calls)
+     dpsi1dv2psi  :      8.55s CPU      8.86s WALL (      17 calls)
+ 
       D3 matrix elements
-     dpsi1dv2dpsi :     44.07s CPU     45.07s WALL (      10 calls)
-     dpsi1dpsi2dv :      0.49s CPU      0.53s WALL (      10 calls)
-     dq1rhodq23v  :      8.41s CPU      8.49s WALL (       6 calls)
-     rhodq123v    :      1.57s CPU      1.58s WALL (       3 calls)
-     d3ionq       :      0.24s CPU      0.24s WALL (       3 calls)
-     d3_smr_ijk   :      0.11s CPU      0.13s WALL (      10 calls)
-     d3_smr_ij    :     34.18s CPU     35.44s WALL (       2 calls)
+     dpsi1dv2dpsi :     26.16s CPU     26.49s WALL (      10 calls)
+     dpsi1dpsi2dv :      0.22s CPU      0.30s WALL (      10 calls)
+     dq1rhodq23v  :      3.05s CPU      3.10s WALL (       6 calls)
+     rhodq123v    :      0.51s CPU      0.51s WALL (       3 calls)
+     d3ionq       :      0.27s CPU      0.27s WALL (       3 calls)
+     d3_smr_ijk   :      0.16s CPU      0.19s WALL (      10 calls)
+     d3_smr_ij    :     20.70s CPU     21.21s WALL (       2 calls)
      d3_smr_gamma :      0.00s CPU      0.00s WALL (       1 calls)
-     d3_exc_gc    :      1.50s CPU      1.77s WALL (      10 calls)
-     d3matrix     :      0.01s CPU      0.02s WALL (       3 calls)
-
+     d3_exc_gc    :      1.63s CPU      1.88s WALL (      10 calls)
+     d3matrix     :      0.00s CPU      0.01s WALL (       3 calls)
+ 
       Input/output
      drho_add_pha :      0.00s CPU      0.00s WALL (      12 calls)
      drho_change_ :      0.00s CPU      0.01s WALL (       2 calls)
-     read_drho    :      0.42s CPU      0.65s WALL (    2940 calls)
-     davcio       :      0.78s CPU      0.95s WALL (  113280 calls)
-
+     read_drho    :      0.51s CPU      0.70s WALL (    2940 calls)
+     davcio       :      0.92s CPU      1.14s WALL (  113280 calls)
+ 
       General routines
-     calbec       :     11.03s CPU     11.35s WALL (   75584 calls)
-
+     calbec       :      1.80s CPU      1.84s WALL (   39293 calls)
+ 
       Parallel routines
-     fft_scatter  :     34.14s CPU     36.21s WALL (  567695 calls)
+     fft_scatter  :     13.04s CPU     13.41s WALL (  567185 calls)

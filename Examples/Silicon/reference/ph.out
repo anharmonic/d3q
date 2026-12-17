@@ -1,5 +1,5 @@
 
-     Program PHONON v.7.5 starts on 22Aug2025 at  9: 8:33 
+     Program PHONON v.7.5 starts on  8Dec2026 at 10:49:20 
 
      This program is part of the open-source Quantum ESPRESSO suite
      for quantum simulation of materials; please cite
@@ -13,14 +13,14 @@
      Parallel version (MPI), running on     1 processors
 
      MPI processes distributed on     1 nodes
-     1490 MiB available memory on the printing compute node when the environment starts
-
+     1285 MiB available memory on the printing compute node when the environment starts
+ 
      Reading input from ph.in
 
      Reading xml data from directory:
 
      ./tmp/silicon.save/
-
+ 
      Subspace diagonalization in iterative solution of the eigenvalue problem:
      a serial algorithm will be used
 
@@ -31,14 +31,14 @@
      Any further DFT definition will be discarded
      Please, verify this is what you really want
 
-
+ 
      G-vector sticks info
      --------------------
      sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
      Sum         349     349    109                 4279     4279     749
-
+ 
      Using Slab Decomposition
-
+ 
      Reading collected, re-writing distributed wavefunctions in ./tmp/
 
 
@@ -115,7 +115,7 @@
 
      Computing dynamical matrix for 
                     q = (   0.0000000   0.0000000   0.0000000 )
-
+ 
      49 Sym.Ops. (with q -> -q+G )
 
 
@@ -149,62 +149,62 @@
 
 
      Alpha used in Ewald sum =   1.0000
-     PHONON       :      0.18s CPU      0.19s WALL
+     PHONON       :      0.04s CPU      0.05s WALL
 
 
      Electric Fields Calculation
 
-      iter #   1 total cpu time :     0.6 secs   av.it.:   5.7
+      iter #   1 total cpu time :     0.3 secs   av.it.:   5.7
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  5.773E-07
 
-      iter #   2 total cpu time :     0.7 secs   av.it.:   8.9
+      iter #   2 total cpu time :     0.5 secs   av.it.:   8.9
       thresh= 7.598E-05 alpha_mix =  0.700 |ddv_scf|^2 =  2.533E-08
 
-      iter #   3 total cpu time :     0.9 secs   av.it.:   9.0
-      thresh= 1.592E-05 alpha_mix =  0.700 |ddv_scf|^2 =  4.459E-10
+      iter #   3 total cpu time :     0.7 secs   av.it.:   9.0
+      thresh= 1.591E-05 alpha_mix =  0.700 |ddv_scf|^2 =  4.459E-10
 
-      iter #   4 total cpu time :     1.0 secs   av.it.:   9.2
+      iter #   4 total cpu time :     0.8 secs   av.it.:   9.2
       thresh= 2.112E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.296E-12
 
-      iter #   5 total cpu time :     1.2 secs   av.it.:   8.9
-      thresh= 1.515E-07 alpha_mix =  0.700 |ddv_scf|^2 =  9.575E-16
+      iter #   5 total cpu time :     1.0 secs   av.it.:   8.9
+      thresh= 1.515E-07 alpha_mix =  0.700 |ddv_scf|^2 =  9.609E-16
 
-      iter #   6 total cpu time :     1.3 secs   av.it.:   9.0
-      thresh= 3.094E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.374E-17
+      iter #   6 total cpu time :     1.2 secs   av.it.:   9.0
+      thresh= 3.100E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.374E-17
 
      End of electric fields calculation
 
           Dielectric constant in cartesian axis 
 
-          (      24.590174619       0.000000000      -0.000000000 )
-          (       0.000000000      24.590174619      -0.000000000 )
-          (      -0.000000000       0.000000000      24.590174619 )
+          (      24.590174619       0.000000000       0.000000000 )
+          (       0.000000000      24.590174619       0.000000000 )
+          (       0.000000000       0.000000000      24.590174619 )
 
           Effective charges (d Force / dE) in cartesian axis without acoustic sum rule applied (asr)
 
            atom    1  Si    Mean Z*:       -1.22722
-      Ex  (       -1.22722       -0.00000        0.00000 )
+      Ex  (       -1.22722       -0.00000       -0.00000 )
       Ey  (       -0.00000       -1.22722        0.00000 )
-      Ez  (       -0.00000        0.00000       -1.22722 )
+      Ez  (       -0.00000       -0.00000       -1.22722 )
            atom    2  Si    Mean Z*:       -1.22722
-      Ex  (       -1.22722       -0.00000        0.00000 )
+      Ex  (       -1.22722        0.00000       -0.00000 )
       Ey  (       -0.00000       -1.22722        0.00000 )
-      Ez  (       -0.00000        0.00000       -1.22722 )
+      Ez  (        0.00000        0.00000       -1.22722 )
 
           Effective charges Sum: Mean:       -2.45444
              -2.45444       -0.00000       -0.00000
              -0.00000       -2.45444        0.00000
-              0.00000        0.00000       -2.45444
+             -0.00000        0.00000       -2.45444
 
           Effective charges (d Force / dE) in cartesian axis with asr applied: 
            atom    1  Si    Mean Z*:       -0.00000
-      E*x (       -0.00000       -0.00000        0.00000 )
-      E*y (       -0.00000       -0.00000        0.00000 )
-      E*z (       -0.00000        0.00000       -0.00000 )
+      E*x (        0.00000       -0.00000       -0.00000 )
+      E*y (       -0.00000       -0.00000       -0.00000 )
+      E*z (       -0.00000       -0.00000       -0.00000 )
            atom    2  Si    Mean Z*:        0.00000
-      E*x (        0.00000        0.00000        0.00000 )
-      E*y (        0.00000        0.00000       -0.00000 )
-      E*z (        0.00000       -0.00000        0.00000 )
+      E*x (       -0.00000        0.00000        0.00000 )
+      E*y (        0.00000        0.00000        0.00000 )
+      E*z (        0.00000        0.00000        0.00000 )
 
      Calling punch_plot_e
      Writing on file  drho                                                                                                                                                                                                                                                            
@@ -214,23 +214,23 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :     1.4 secs   av.it.:   4.8
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.089E-07
+      iter #   1 total cpu time :     1.4 secs   av.it.:   4.9
+      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.090E-07
 
-      iter #   2 total cpu time :     1.6 secs   av.it.:   8.8
-      thresh= 3.300E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.822E-09
+      iter #   2 total cpu time :     1.5 secs   av.it.:   8.8
+      thresh= 3.301E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.837E-09
 
       iter #   3 total cpu time :     1.7 secs   av.it.:   8.8
-      thresh= 4.269E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.625E-11
+      thresh= 4.286E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.628E-11
 
-      iter #   4 total cpu time :     1.8 secs   av.it.:   8.2
-      thresh= 5.123E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.957E-14
+      iter #   4 total cpu time :     1.9 secs   av.it.:   8.2
+      thresh= 5.127E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.862E-14
 
-      iter #   5 total cpu time :     2.0 secs   av.it.:   9.1
-      thresh= 1.399E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.640E-16
+      iter #   5 total cpu time :     2.0 secs   av.it.:   9.0
+      thresh= 1.364E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.368E-16
 
-      iter #   6 total cpu time :     2.1 secs   av.it.:   8.8
-      thresh= 1.281E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.940E-18
+      iter #   6 total cpu time :     2.2 secs   av.it.:   8.9
+      thresh= 1.170E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.006E-18
 
      End of self-consistent calculation
 
@@ -241,69 +241,69 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :     2.2 secs   av.it.:   5.1
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  8.080E-08
+      iter #   1 total cpu time :     2.4 secs   av.it.:   5.0
+      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  8.110E-08
 
-      iter #   2 total cpu time :     2.4 secs   av.it.:   9.2
-      thresh= 2.842E-05 alpha_mix =  0.700 |ddv_scf|^2 =  3.317E-09
+      iter #   2 total cpu time :     2.5 secs   av.it.:   9.1
+      thresh= 2.848E-05 alpha_mix =  0.700 |ddv_scf|^2 =  3.391E-09
 
-      iter #   3 total cpu time :     2.5 secs   av.it.:   9.4
-      thresh= 5.759E-06 alpha_mix =  0.700 |ddv_scf|^2 =  3.520E-11
+      iter #   3 total cpu time :     2.7 secs   av.it.:   9.1
+      thresh= 5.824E-06 alpha_mix =  0.700 |ddv_scf|^2 =  3.513E-11
 
-      iter #   4 total cpu time :     2.6 secs   av.it.:   9.2
-      thresh= 5.933E-07 alpha_mix =  0.700 |ddv_scf|^2 =  7.920E-14
+      iter #   4 total cpu time :     2.9 secs   av.it.:   9.0
+      thresh= 5.927E-07 alpha_mix =  0.700 |ddv_scf|^2 =  6.544E-14
 
-      iter #   5 total cpu time :     2.8 secs   av.it.:   9.5
-      thresh= 2.814E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.347E-15
+      iter #   5 total cpu time :     3.0 secs   av.it.:   9.4
+      thresh= 2.558E-08 alpha_mix =  0.700 |ddv_scf|^2 =  7.155E-16
 
-      iter #   6 total cpu time :     2.9 secs   av.it.:   9.5
-      thresh= 3.670E-09 alpha_mix =  0.700 |ddv_scf|^2 =  5.845E-19
+      iter #   6 total cpu time :     3.2 secs   av.it.:   9.1
+      thresh= 2.675E-09 alpha_mix =  0.700 |ddv_scf|^2 =  5.987E-19
 
      End of self-consistent calculation
 
      Convergence has been achieved 
-
+ 
      Number of q in the star =    1
      List of q in the star:
           1   0.000000000   0.000000000   0.000000000
 
           Dielectric constant in cartesian axis 
 
-          (      24.590174619       0.000000000      -0.000000000 )
-          (       0.000000000      24.590174619      -0.000000000 )
-          (      -0.000000000       0.000000000      24.590174619 )
+          (      24.590174619       0.000000000       0.000000000 )
+          (       0.000000000      24.590174619       0.000000000 )
+          (       0.000000000       0.000000000      24.590174619 )
 
           Effective charges (d Force / dE) in cartesian axis without acoustic sum rule applied (asr)
 
            atom    1  Si    Mean Z*:       -1.22722
-      Ex  (       -1.22722       -0.00000        0.00000 )
+      Ex  (       -1.22722       -0.00000       -0.00000 )
       Ey  (       -0.00000       -1.22722        0.00000 )
-      Ez  (       -0.00000        0.00000       -1.22722 )
+      Ez  (       -0.00000       -0.00000       -1.22722 )
            atom    2  Si    Mean Z*:       -1.22722
-      Ex  (       -1.22722       -0.00000        0.00000 )
+      Ex  (       -1.22722        0.00000       -0.00000 )
       Ey  (       -0.00000       -1.22722        0.00000 )
-      Ez  (       -0.00000        0.00000       -1.22722 )
+      Ez  (        0.00000        0.00000       -1.22722 )
 
           Effective charges Sum: Mean:       -2.45444
              -2.45444       -0.00000       -0.00000
              -0.00000       -2.45444        0.00000
-              0.00000        0.00000       -2.45444
+             -0.00000        0.00000       -2.45444
 
           Effective charges (d Force / dE) in cartesian axis with asr applied: 
            atom    1  Si    Mean Z*:       -0.00000
-      E*x (       -0.00000       -0.00000        0.00000 )
-      E*y (       -0.00000       -0.00000        0.00000 )
-      E*z (       -0.00000        0.00000       -0.00000 )
+      E*x (        0.00000       -0.00000       -0.00000 )
+      E*y (       -0.00000       -0.00000       -0.00000 )
+      E*z (       -0.00000       -0.00000       -0.00000 )
            atom    2  Si    Mean Z*:        0.00000
-      E*x (        0.00000        0.00000        0.00000 )
-      E*y (        0.00000        0.00000       -0.00000 )
-      E*z (        0.00000       -0.00000        0.00000 )
+      E*x (       -0.00000        0.00000        0.00000 )
+      E*y (        0.00000        0.00000        0.00000 )
+      E*z (        0.00000        0.00000        0.00000 )
 
           Effective charges (d P / du) in cartesian axis 
 
            atom      1Si    
-      Px  (       -1.22722        0.00000        0.00000 )
-      Py  (        0.00000       -1.22722        0.00000 )
+      Px  (       -1.22722       -0.00000        0.00000 )
+      Py  (       -0.00000       -1.22722        0.00000 )
       Pz  (        0.00000        0.00000       -1.22722 )
            atom      2Si    
       Px  (       -1.22722        0.00000        0.00000 )
@@ -315,33 +315,33 @@
      q = (    0.000000000   0.000000000   0.000000000 ) 
 
  **************************************************************************
-     freq (    1) =       0.127266 [THz] =       4.245148 [cm-1]
-     freq (    2) =       0.127266 [THz] =       4.245148 [cm-1]
-     freq (    3) =       0.127266 [THz] =       4.245148 [cm-1]
-     freq (    4) =      15.524743 [THz] =     517.849676 [cm-1]
-     freq (    5) =      15.524743 [THz] =     517.849676 [cm-1]
-     freq (    6) =      15.524743 [THz] =     517.849676 [cm-1]
+     freq (    1) =       0.126991 [THz] =       4.235969 [cm-1]
+     freq (    2) =       0.126991 [THz] =       4.235969 [cm-1]
+     freq (    3) =       0.126991 [THz] =       4.235969 [cm-1]
+     freq (    4) =      15.524740 [THz] =     517.849597 [cm-1]
+     freq (    5) =      15.524740 [THz] =     517.849597 [cm-1]
+     freq (    6) =      15.524740 [THz] =     517.849597 [cm-1]
  **************************************************************************
 
      Mode symmetry, O_h (m-3m)  point group:
 
      freq (   1-   3) =          4.2  [cm-1]   --> T_1u G_15  G_4- I  
      freq (   4-   6) =        517.8  [cm-1]   --> T_2g G_25' G_5+ R  
-
+ 
      Number of q in the star =    1
      List of q in the star:
           1   0.000000000   0.000000000   0.000000000
        Writing drho for q = (  0.000000  0.000000  0.000000) on file "drho.0_0_0"
 
      Calculation of q =   -0.2500000   0.2500000  -0.2500000
-
+ 
      G-vector sticks info
      --------------------
      sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
      Sum         349     349    121                 4279     4279     893
-
+ 
      Using Slab Decomposition
-
+ 
 
      Title: 
      Ph                                                                         
@@ -452,7 +452,7 @@
 
      ethr =  1.25E-10,  avg # of iterations =  9.8
 
-     total cpu time spent up to now is        0.3 secs
+     total cpu time spent up to now is        0.2 secs
 
      End of band structure calculation
 
@@ -661,7 +661,7 @@
 
      Computing dynamical matrix for 
                     q = (  -0.2500000   0.2500000  -0.2500000 )
-
+ 
       6 Sym.Ops. (no q -> -q+G )
 
 
@@ -696,7 +696,7 @@
      Interpolation table for Vloc re-allocated
 
      Alpha used in Ewald sum =   1.0000
-     PHONON       :      3.09s CPU      3.21s WALL
+     PHONON       :      3.19s CPU      3.43s WALL
 
 
 
@@ -704,38 +704,38 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :     3.3 secs   av.it.:   5.9
+      iter #   1 total cpu time :     3.5 secs   av.it.:   5.9
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.456E-03
 
-      iter #   2 total cpu time :     3.4 secs   av.it.:   7.8
+      iter #   2 total cpu time :     3.6 secs   av.it.:   7.7
       thresh= 3.815E-03 alpha_mix =  0.700 |ddv_scf|^2 =  2.086E-02
 
-      iter #   3 total cpu time :     3.5 secs   av.it.:   6.5
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.058E-06
+      iter #   3 total cpu time :     3.6 secs   av.it.:   7.2
+      thresh= 3.815E-03 alpha_mix =  0.700 |ddv_scf|^2 =  1.002E-06
 
-      iter #   4 total cpu time :     3.6 secs   av.it.:   8.1
-      thresh= 1.029E-04 alpha_mix =  0.700 |ddv_scf|^2 =  9.394E-08
+      iter #   4 total cpu time :     3.7 secs   av.it.:   8.0
+      thresh= 1.001E-04 alpha_mix =  0.700 |ddv_scf|^2 =  8.333E-08
 
-      iter #   5 total cpu time :     3.7 secs   av.it.:   7.7
-      thresh= 3.065E-05 alpha_mix =  0.700 |ddv_scf|^2 =  7.652E-10
+      iter #   5 total cpu time :     3.8 secs   av.it.:   7.7
+      thresh= 2.887E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.468E-10
 
-      iter #   6 total cpu time :     3.7 secs   av.it.:   7.6
-      thresh= 2.766E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.131E-09
+      iter #   6 total cpu time :     3.9 secs   av.it.:   8.3
+      thresh= 1.212E-06 alpha_mix =  0.700 |ddv_scf|^2 =  3.810E-10
 
-      iter #   7 total cpu time :     3.8 secs   av.it.:   6.6
-      thresh= 3.363E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.136E-11
+      iter #   7 total cpu time :     3.9 secs   av.it.:   7.0
+      thresh= 1.212E-06 alpha_mix =  0.700 |ddv_scf|^2 =  4.860E-11
 
-      iter #   8 total cpu time :     3.9 secs   av.it.:   7.8
-      thresh= 4.622E-07 alpha_mix =  0.700 |ddv_scf|^2 =  4.438E-13
+      iter #   8 total cpu time :     4.0 secs   av.it.:   7.6
+      thresh= 6.972E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.449E-13
 
-      iter #   9 total cpu time :     4.0 secs   av.it.:   7.3
-      thresh= 6.662E-08 alpha_mix =  0.700 |ddv_scf|^2 =  5.581E-15
+      iter #   9 total cpu time :     4.1 secs   av.it.:   6.7
+      thresh= 4.949E-08 alpha_mix =  0.700 |ddv_scf|^2 =  7.074E-15
 
-      iter #  10 total cpu time :     4.1 secs   av.it.:   8.2
-      thresh= 7.470E-09 alpha_mix =  0.700 |ddv_scf|^2 =  6.448E-15
+      iter #  10 total cpu time :     4.2 secs   av.it.:   8.0
+      thresh= 8.411E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.485E-15
 
       iter #  11 total cpu time :     4.2 secs   av.it.:   7.4
-      thresh= 8.030E-09 alpha_mix =  0.700 |ddv_scf|^2 =  5.527E-17
+      thresh= 4.985E-09 alpha_mix =  0.700 |ddv_scf|^2 =  8.160E-17
 
      End of self-consistent calculation
 
@@ -746,38 +746,38 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :     4.2 secs   av.it.:   5.9
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.456E-03
+      iter #   1 total cpu time :     4.3 secs   av.it.:   5.8
+      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.455E-03
 
-      iter #   2 total cpu time :     4.3 secs   av.it.:   7.8
+      iter #   2 total cpu time :     4.4 secs   av.it.:   7.6
       thresh= 3.815E-03 alpha_mix =  0.700 |ddv_scf|^2 =  2.086E-02
 
-      iter #   3 total cpu time :     4.4 secs   av.it.:   6.5
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.058E-06
+      iter #   3 total cpu time :     4.4 secs   av.it.:   7.2
+      thresh= 3.815E-03 alpha_mix =  0.700 |ddv_scf|^2 =  9.993E-07
 
-      iter #   4 total cpu time :     4.5 secs   av.it.:   8.1
-      thresh= 1.029E-04 alpha_mix =  0.700 |ddv_scf|^2 =  9.305E-08
+      iter #   4 total cpu time :     4.5 secs   av.it.:   8.0
+      thresh= 9.996E-05 alpha_mix =  0.700 |ddv_scf|^2 =  8.503E-08
 
       iter #   5 total cpu time :     4.6 secs   av.it.:   7.7
-      thresh= 3.050E-05 alpha_mix =  0.700 |ddv_scf|^2 =  5.486E-10
+      thresh= 2.916E-05 alpha_mix =  0.700 |ddv_scf|^2 =  8.615E-10
 
-      iter #   6 total cpu time :     4.7 secs   av.it.:   7.7
-      thresh= 2.342E-06 alpha_mix =  0.700 |ddv_scf|^2 =  5.462E-10
+      iter #   6 total cpu time :     4.7 secs   av.it.:   7.5
+      thresh= 2.935E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.275E-09
 
-      iter #   7 total cpu time :     4.8 secs   av.it.:   6.7
-      thresh= 2.337E-06 alpha_mix =  0.700 |ddv_scf|^2 =  4.547E-11
+      iter #   7 total cpu time :     4.7 secs   av.it.:   7.3
+      thresh= 2.935E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.454E-11
 
-      iter #   8 total cpu time :     4.9 secs   av.it.:   7.5
-      thresh= 6.743E-07 alpha_mix =  0.700 |ddv_scf|^2 =  4.554E-13
+      iter #   8 total cpu time :     4.8 secs   av.it.:   8.0
+      thresh= 3.814E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.267E-13
 
-      iter #   9 total cpu time :     5.0 secs   av.it.:   7.3
-      thresh= 6.748E-08 alpha_mix =  0.700 |ddv_scf|^2 =  5.586E-15
+      iter #   9 total cpu time :     4.9 secs   av.it.:   7.0
+      thresh= 4.762E-08 alpha_mix =  0.700 |ddv_scf|^2 =  9.557E-15
 
-      iter #  10 total cpu time :     5.0 secs   av.it.:   8.2
-      thresh= 7.474E-09 alpha_mix =  0.700 |ddv_scf|^2 =  6.012E-15
+      iter #  10 total cpu time :     4.9 secs   av.it.:   8.0
+      thresh= 9.776E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.586E-15
 
-      iter #  11 total cpu time :     5.1 secs   av.it.:   7.3
-      thresh= 7.754E-09 alpha_mix =  0.700 |ddv_scf|^2 =  6.278E-17
+      iter #  11 total cpu time :     5.0 secs   av.it.:   7.3
+      thresh= 5.085E-09 alpha_mix =  0.700 |ddv_scf|^2 =  7.732E-17
 
      End of self-consistent calculation
 
@@ -788,26 +788,26 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :     5.3 secs   av.it.:   5.3
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  3.066E-07
+      iter #   1 total cpu time :     5.1 secs   av.it.:   5.3
+      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  3.063E-07
 
-      iter #   2 total cpu time :     5.5 secs   av.it.:   9.6
-      thresh= 5.537E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.833E-08
+      iter #   2 total cpu time :     5.3 secs   av.it.:   9.6
+      thresh= 5.535E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.825E-08
 
-      iter #   3 total cpu time :     5.7 secs   av.it.:   9.4
-      thresh= 1.354E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.004E-10
+      iter #   3 total cpu time :     5.5 secs   av.it.:   9.3
+      thresh= 1.351E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.005E-10
 
-      iter #   4 total cpu time :     5.9 secs   av.it.:   9.3
-      thresh= 1.002E-06 alpha_mix =  0.700 |ddv_scf|^2 =  6.101E-12
+      iter #   4 total cpu time :     5.6 secs   av.it.:   9.3
+      thresh= 1.002E-06 alpha_mix =  0.700 |ddv_scf|^2 =  6.084E-12
 
-      iter #   5 total cpu time :     6.1 secs   av.it.:   9.2
-      thresh= 2.470E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.105E-14
+      iter #   5 total cpu time :     5.8 secs   av.it.:   9.2
+      thresh= 2.467E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.127E-14
 
-      iter #   6 total cpu time :     6.3 secs   av.it.:   9.6
-      thresh= 1.051E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.833E-16
+      iter #   6 total cpu time :     6.0 secs   av.it.:   9.6
+      thresh= 1.061E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.817E-16
 
-      iter #   7 total cpu time :     6.5 secs   av.it.:   9.8
-      thresh= 1.354E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.065E-18
+      iter #   7 total cpu time :     6.1 secs   av.it.:   9.8
+      thresh= 1.348E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.105E-18
 
      End of self-consistent calculation
 
@@ -818,31 +818,31 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :     6.7 secs   av.it.:   5.3
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  3.064E-07
+      iter #   1 total cpu time :     6.2 secs   av.it.:   5.3
+      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  3.061E-07
 
-      iter #   2 total cpu time :     6.9 secs   av.it.:   9.5
-      thresh= 5.536E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.827E-08
+      iter #   2 total cpu time :     6.4 secs   av.it.:   9.6
+      thresh= 5.532E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.816E-08
 
-      iter #   3 total cpu time :     7.1 secs   av.it.:   9.3
-      thresh= 1.352E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.004E-10
+      iter #   3 total cpu time :     6.6 secs   av.it.:   9.3
+      thresh= 1.348E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.006E-10
 
-      iter #   4 total cpu time :     7.3 secs   av.it.:   9.2
-      thresh= 1.002E-06 alpha_mix =  0.700 |ddv_scf|^2 =  6.093E-12
+      iter #   4 total cpu time :     6.8 secs   av.it.:   9.3
+      thresh= 1.003E-06 alpha_mix =  0.700 |ddv_scf|^2 =  6.075E-12
 
-      iter #   5 total cpu time :     7.5 secs   av.it.:   9.2
-      thresh= 2.468E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.097E-14
+      iter #   5 total cpu time :     6.9 secs   av.it.:   9.2
+      thresh= 2.465E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.126E-14
 
-      iter #   6 total cpu time :     7.7 secs   av.it.:   9.6
-      thresh= 1.047E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.830E-16
+      iter #   6 total cpu time :     7.1 secs   av.it.:   9.6
+      thresh= 1.061E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.824E-16
 
-      iter #   7 total cpu time :     7.9 secs   av.it.:   9.7
-      thresh= 1.353E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.011E-18
+      iter #   7 total cpu time :     7.2 secs   av.it.:   9.8
+      thresh= 1.351E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.063E-18
 
      End of self-consistent calculation
 
      Convergence has been achieved 
-
+ 
      Number of q in the star =    8
      List of q in the star:
           1  -0.250000000   0.250000000  -0.250000000
@@ -859,12 +859,12 @@
      q = (   -0.250000000   0.250000000  -0.250000000 ) 
 
  **************************************************************************
-     freq (    1) =       2.780935 [THz] =      92.762002 [cm-1]
-     freq (    2) =       2.780935 [THz] =      92.762002 [cm-1]
-     freq (    3) =       6.848889 [THz] =     228.454358 [cm-1]
-     freq (    4) =      14.655973 [THz] =     488.870624 [cm-1]
-     freq (    5) =      14.865618 [THz] =     495.863645 [cm-1]
-     freq (    6) =      14.865618 [THz] =     495.863645 [cm-1]
+     freq (    1) =       2.780938 [THz] =      92.762118 [cm-1]
+     freq (    2) =       2.780938 [THz] =      92.762118 [cm-1]
+     freq (    3) =       6.848878 [THz] =     228.453970 [cm-1]
+     freq (    4) =      14.655925 [THz] =     488.869030 [cm-1]
+     freq (    5) =      14.865618 [THz] =     495.863649 [cm-1]
+     freq (    6) =      14.865618 [THz] =     495.863649 [cm-1]
  **************************************************************************
 
      Mode symmetry, C_3v (3m)   point group:
@@ -873,7 +873,7 @@
      freq (   3-   3) =        228.5  [cm-1]   --> A_1  L_1           
      freq (   4-   4) =        488.9  [cm-1]   --> A_1  L_1           
      freq (   5-   6) =        495.9  [cm-1]   --> E    L_3           
-
+ 
      Number of q in the star =    8
      List of q in the star:
           1  -0.250000000   0.250000000  -0.250000000
@@ -894,14 +894,14 @@
        Writing drho for q = (  0.250000  0.250000 -0.250000) on file "drho.-1o4_0_0"
 
      Calculation of q =    0.5000000  -0.5000000   0.5000000
-
+ 
      G-vector sticks info
      --------------------
      sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
      Sum         349     349    127                 4279     4279     965
-
+ 
      Using Slab Decomposition
-
+ 
 
      Title: 
      Ph                                                                         
@@ -998,7 +998,7 @@
 
      ethr =  1.25E-10,  avg # of iterations =  9.5
 
-     total cpu time spent up to now is        0.4 secs
+     total cpu time spent up to now is        0.3 secs
 
      End of band structure calculation
 
@@ -1151,7 +1151,7 @@
 
      Computing dynamical matrix for 
                     q = (   0.5000000  -0.5000000   0.5000000 )
-
+ 
      13 Sym.Ops. (with q -> -q+G )
 
 
@@ -1182,7 +1182,7 @@
 
 
      Alpha used in Ewald sum =   1.0000
-     PHONON       :      7.77s CPU      8.12s WALL
+     PHONON       :      6.89s CPU      7.41s WALL
 
 
 
@@ -1190,26 +1190,26 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :     8.2 secs   av.it.:   4.8
+      iter #   1 total cpu time :     7.5 secs   av.it.:   4.8
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.331E-05
 
-      iter #   2 total cpu time :     8.2 secs   av.it.:   7.7
-      thresh= 3.648E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.060E-05
+      iter #   2 total cpu time :     7.5 secs   av.it.:   7.5
+      thresh= 3.648E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.061E-05
 
-      iter #   3 total cpu time :     8.3 secs   av.it.:   7.1
-      thresh= 3.256E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.457E-09
+      iter #   3 total cpu time :     7.6 secs   av.it.:   7.0
+      thresh= 3.257E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.444E-09
 
-      iter #   4 total cpu time :     8.3 secs   av.it.:   7.3
-      thresh= 3.816E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.312E-11
+      iter #   4 total cpu time :     7.6 secs   av.it.:   7.3
+      thresh= 3.800E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.318E-11
 
-      iter #   5 total cpu time :     8.4 secs   av.it.:   7.2
-      thresh= 4.808E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.541E-13
+      iter #   5 total cpu time :     7.7 secs   av.it.:   7.0
+      thresh= 4.815E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.322E-13
 
-      iter #   6 total cpu time :     8.5 secs   av.it.:   7.4
-      thresh= 3.926E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.281E-15
+      iter #   6 total cpu time :     7.7 secs   av.it.:   7.2
+      thresh= 3.636E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.434E-15
 
-      iter #   7 total cpu time :     8.5 secs   av.it.:   7.5
-      thresh= 4.776E-09 alpha_mix =  0.700 |ddv_scf|^2 =  6.626E-18
+      iter #   7 total cpu time :     7.8 secs   av.it.:   7.4
+      thresh= 4.933E-09 alpha_mix =  0.700 |ddv_scf|^2 =  6.909E-18
 
      End of self-consistent calculation
 
@@ -1220,32 +1220,32 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :     8.6 secs   av.it.:   5.9
+      iter #   1 total cpu time :     7.8 secs   av.it.:   5.7
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  2.408E-04
 
-      iter #   2 total cpu time :     8.6 secs   av.it.:   7.9
-      thresh= 1.552E-03 alpha_mix =  0.700 |ddv_scf|^2 =  8.230E-04
+      iter #   2 total cpu time :     7.9 secs   av.it.:   7.8
+      thresh= 1.552E-03 alpha_mix =  0.700 |ddv_scf|^2 =  8.229E-04
 
-      iter #   3 total cpu time :     8.7 secs   av.it.:   7.2
-      thresh= 2.869E-03 alpha_mix =  0.700 |ddv_scf|^2 =  1.995E-08
+      iter #   3 total cpu time :     7.9 secs   av.it.:   7.5
+      thresh= 1.552E-03 alpha_mix =  0.700 |ddv_scf|^2 =  2.015E-08
 
-      iter #   4 total cpu time :     8.7 secs   av.it.:   8.3
-      thresh= 1.412E-05 alpha_mix =  0.700 |ddv_scf|^2 =  6.397E-10
+      iter #   4 total cpu time :     8.0 secs   av.it.:   8.2
+      thresh= 1.420E-05 alpha_mix =  0.700 |ddv_scf|^2 =  6.571E-10
 
-      iter #   5 total cpu time :     8.8 secs   av.it.:   8.2
-      thresh= 2.529E-06 alpha_mix =  0.700 |ddv_scf|^2 =  5.110E-11
+      iter #   5 total cpu time :     8.1 secs   av.it.:   8.3
+      thresh= 2.563E-06 alpha_mix =  0.700 |ddv_scf|^2 =  5.055E-11
 
-      iter #   6 total cpu time :     8.9 secs   av.it.:   7.5
-      thresh= 7.148E-07 alpha_mix =  0.700 |ddv_scf|^2 =  3.249E-14
+      iter #   6 total cpu time :     8.1 secs   av.it.:   7.5
+      thresh= 7.110E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.141E-14
 
-      iter #   7 total cpu time :     8.9 secs   av.it.:   7.5
-      thresh= 1.802E-08 alpha_mix =  0.700 |ddv_scf|^2 =  3.210E-15
+      iter #   7 total cpu time :     8.2 secs   av.it.:   7.7
+      thresh= 1.463E-08 alpha_mix =  0.700 |ddv_scf|^2 =  3.119E-15
 
-      iter #   8 total cpu time :     9.0 secs   av.it.:   7.7
-      thresh= 5.665E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.535E-16
+      iter #   8 total cpu time :     8.2 secs   av.it.:   7.5
+      thresh= 5.585E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.551E-16
 
-      iter #   9 total cpu time :     9.1 secs   av.it.:   7.5
-      thresh= 1.239E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.314E-19
+      iter #   9 total cpu time :     8.3 secs   av.it.:   7.3
+      thresh= 1.245E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.459E-19
 
      End of self-consistent calculation
 
@@ -1256,23 +1256,23 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :     9.2 secs   av.it.:   5.0
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  6.958E-07
+      iter #   1 total cpu time :     8.4 secs   av.it.:   5.0
+      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  6.956E-07
 
-      iter #   2 total cpu time :     9.3 secs   av.it.:   8.8
-      thresh= 8.341E-05 alpha_mix =  0.700 |ddv_scf|^2 =  6.390E-08
+      iter #   2 total cpu time :     8.5 secs   av.it.:   8.9
+      thresh= 8.340E-05 alpha_mix =  0.700 |ddv_scf|^2 =  6.384E-08
 
-      iter #   3 total cpu time :     9.4 secs   av.it.:   8.8
-      thresh= 2.528E-05 alpha_mix =  0.700 |ddv_scf|^2 =  9.073E-11
+      iter #   3 total cpu time :     8.6 secs   av.it.:   8.7
+      thresh= 2.527E-05 alpha_mix =  0.700 |ddv_scf|^2 =  9.075E-11
 
-      iter #   4 total cpu time :     9.6 secs   av.it.:   8.3
-      thresh= 9.525E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.747E-13
+      iter #   4 total cpu time :     8.7 secs   av.it.:   8.3
+      thresh= 9.526E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.766E-13
 
-      iter #   5 total cpu time :     9.7 secs   av.it.:   8.7
-      thresh= 5.242E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.001E-15
+      iter #   5 total cpu time :     8.8 secs   av.it.:   8.8
+      thresh= 5.259E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.038E-15
 
-      iter #   6 total cpu time :     9.8 secs   av.it.:   8.8
-      thresh= 3.163E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.204E-17
+      iter #   6 total cpu time :     8.9 secs   av.it.:   8.8
+      thresh= 3.223E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.209E-17
 
      End of self-consistent calculation
 
@@ -1283,28 +1283,28 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :     9.9 secs   av.it.:   4.7
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  8.140E-08
+      iter #   1 total cpu time :     9.0 secs   av.it.:   4.7
+      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  8.137E-08
 
-      iter #   2 total cpu time :    10.1 secs   av.it.:   9.2
-      thresh= 2.853E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.887E-09
+      iter #   2 total cpu time :     9.1 secs   av.it.:   8.8
+      thresh= 2.853E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.881E-09
 
-      iter #   3 total cpu time :    10.2 secs   av.it.:   8.9
-      thresh= 4.344E-06 alpha_mix =  0.700 |ddv_scf|^2 =  6.409E-11
+      iter #   3 total cpu time :     9.2 secs   av.it.:   8.7
+      thresh= 4.337E-06 alpha_mix =  0.700 |ddv_scf|^2 =  6.402E-11
 
-      iter #   4 total cpu time :    10.3 secs   av.it.:   8.9
-      thresh= 8.006E-07 alpha_mix =  0.700 |ddv_scf|^2 =  9.409E-14
+      iter #   4 total cpu time :     9.3 secs   av.it.:   8.6
+      thresh= 8.001E-07 alpha_mix =  0.700 |ddv_scf|^2 =  9.337E-14
 
-      iter #   5 total cpu time :    10.5 secs   av.it.:   9.2
-      thresh= 3.067E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.220E-15
+      iter #   5 total cpu time :     9.5 secs   av.it.:   8.8
+      thresh= 3.056E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.269E-15
 
-      iter #   6 total cpu time :    10.6 secs   av.it.:   9.3
-      thresh= 3.493E-09 alpha_mix =  0.700 |ddv_scf|^2 =  6.599E-18
+      iter #   6 total cpu time :     9.6 secs   av.it.:   9.1
+      thresh= 3.562E-09 alpha_mix =  0.700 |ddv_scf|^2 =  5.605E-18
 
      End of self-consistent calculation
 
      Convergence has been achieved 
-
+ 
      Number of q in the star =    4
      List of q in the star:
           1   0.500000000  -0.500000000   0.500000000
@@ -1317,14 +1317,14 @@
      q = (    0.500000000  -0.500000000   0.500000000 ) 
 
  **************************************************************************
-     freq (    1) =       3.063543 [THz] =     102.188798 [cm-1]
-     freq (    2) =       3.063543 [THz] =     102.188798 [cm-1]
-     freq (    3) =      11.441565 [THz] =     381.649537 [cm-1]
-     freq (    4) =      12.004144 [THz] =     400.415145 [cm-1]
-     freq (    5) =      14.540201 [THz] =     485.008901 [cm-1]
-     freq (    6) =      14.540201 [THz] =     485.008901 [cm-1]
+     freq (    1) =       3.063527 [THz] =     102.188267 [cm-1]
+     freq (    2) =       3.063527 [THz] =     102.188267 [cm-1]
+     freq (    3) =      11.441565 [THz] =     381.649518 [cm-1]
+     freq (    4) =      12.004146 [THz] =     400.415215 [cm-1]
+     freq (    5) =      14.540203 [THz] =     485.008952 [cm-1]
+     freq (    6) =      14.540203 [THz] =     485.008952 [cm-1]
  **************************************************************************
-
+ 
      Number of q in the star =    4
      List of q in the star:
           1   0.500000000  -0.500000000   0.500000000
@@ -1337,14 +1337,14 @@
        Writing drho for q = (  0.500000  0.500000 -0.500000) on file "drho.-1o2_0_0"
 
      Calculation of q =    0.0000000   0.5000000   0.0000000
-
+ 
      G-vector sticks info
      --------------------
      sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
      Sum         349     349    121                 4279     4279     893
-
+ 
      Using Slab Decomposition
-
+ 
 
      Title: 
      Ph                                                                         
@@ -1451,7 +1451,7 @@
 
      ethr =  1.25E-10,  avg # of iterations =  9.7
 
-     total cpu time spent up to now is        0.7 secs
+     total cpu time spent up to now is        0.5 secs
 
      End of band structure calculation
 
@@ -1644,7 +1644,7 @@
 
      Computing dynamical matrix for 
                     q = (   0.0000000   0.5000000   0.0000000 )
-
+ 
       8 Sym.Ops. (no q -> -q+G )
 
 
@@ -1677,7 +1677,7 @@
 
 
      Alpha used in Ewald sum =   1.0000
-     PHONON       :     10.41s CPU     10.86s WALL
+     PHONON       :      9.12s CPU      9.79s WALL
 
 
 
@@ -1685,29 +1685,29 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    10.9 secs   av.it.:   5.7
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.708E-03
+      iter #   1 total cpu time :     9.9 secs   av.it.:   5.7
+      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.709E-03
 
-      iter #   2 total cpu time :    11.0 secs   av.it.:   7.6
+      iter #   2 total cpu time :     9.9 secs   av.it.:   7.5
       thresh= 4.133E-03 alpha_mix =  0.700 |ddv_scf|^2 =  2.066E-02
 
-      iter #   3 total cpu time :    11.1 secs   av.it.:   6.4
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.832E-08
+      iter #   3 total cpu time :    10.0 secs   av.it.:   7.2
+      thresh= 4.133E-03 alpha_mix =  0.700 |ddv_scf|^2 =  1.909E-08
 
-      iter #   4 total cpu time :    11.2 secs   av.it.:   8.3
-      thresh= 1.354E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.218E-09
+      iter #   4 total cpu time :    10.1 secs   av.it.:   8.3
+      thresh= 1.382E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.391E-09
 
-      iter #   5 total cpu time :    11.3 secs   av.it.:   7.9
-      thresh= 3.490E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.707E-11
+      iter #   5 total cpu time :    10.1 secs   av.it.:   7.9
+      thresh= 3.729E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.567E-11
 
-      iter #   6 total cpu time :    11.3 secs   av.it.:   7.2
-      thresh= 5.203E-07 alpha_mix =  0.700 |ddv_scf|^2 =  8.548E-13
+      iter #   6 total cpu time :    10.2 secs   av.it.:   7.2
+      thresh= 5.066E-07 alpha_mix =  0.700 |ddv_scf|^2 =  4.413E-13
 
-      iter #   7 total cpu time :    11.4 secs   av.it.:   6.3
-      thresh= 9.246E-08 alpha_mix =  0.700 |ddv_scf|^2 =  3.315E-15
+      iter #   7 total cpu time :    10.3 secs   av.it.:   6.3
+      thresh= 6.643E-08 alpha_mix =  0.700 |ddv_scf|^2 =  3.563E-15
 
-      iter #   8 total cpu time :    11.5 secs   av.it.:   6.9
-      thresh= 5.757E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.774E-18
+      iter #   8 total cpu time :    10.3 secs   av.it.:   6.9
+      thresh= 5.969E-09 alpha_mix =  0.700 |ddv_scf|^2 =  6.224E-18
 
      End of self-consistent calculation
 
@@ -1718,26 +1718,26 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    11.6 secs   av.it.:   5.2
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  3.228E-06
+      iter #   1 total cpu time :    10.4 secs   av.it.:   5.2
+      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  3.225E-06
 
-      iter #   2 total cpu time :    11.6 secs   av.it.:   8.2
-      thresh= 1.797E-04 alpha_mix =  0.700 |ddv_scf|^2 =  7.161E-07
+      iter #   2 total cpu time :    10.5 secs   av.it.:   8.3
+      thresh= 1.796E-04 alpha_mix =  0.700 |ddv_scf|^2 =  7.137E-07
 
-      iter #   3 total cpu time :    11.7 secs   av.it.:   8.1
-      thresh= 8.462E-05 alpha_mix =  0.700 |ddv_scf|^2 =  3.275E-09
+      iter #   3 total cpu time :    10.5 secs   av.it.:   8.1
+      thresh= 8.448E-05 alpha_mix =  0.700 |ddv_scf|^2 =  3.293E-09
 
-      iter #   4 total cpu time :    11.8 secs   av.it.:   8.1
-      thresh= 5.722E-06 alpha_mix =  0.700 |ddv_scf|^2 =  8.532E-11
+      iter #   4 total cpu time :    10.6 secs   av.it.:   8.2
+      thresh= 5.738E-06 alpha_mix =  0.700 |ddv_scf|^2 =  8.531E-11
 
-      iter #   5 total cpu time :    11.9 secs   av.it.:   7.7
-      thresh= 9.237E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.353E-12
+      iter #   5 total cpu time :    10.7 secs   av.it.:   7.7
+      thresh= 9.236E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.354E-12
 
-      iter #   6 total cpu time :    12.0 secs   av.it.:   7.6
-      thresh= 1.163E-07 alpha_mix =  0.700 |ddv_scf|^2 =  7.091E-16
+      iter #   6 total cpu time :    10.7 secs   av.it.:   7.6
+      thresh= 1.164E-07 alpha_mix =  0.700 |ddv_scf|^2 =  7.150E-16
 
-      iter #   7 total cpu time :    12.1 secs   av.it.:   8.4
-      thresh= 2.663E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.323E-17
+      iter #   7 total cpu time :    10.8 secs   av.it.:   8.4
+      thresh= 2.674E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.237E-17
 
      End of self-consistent calculation
 
@@ -1748,23 +1748,23 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    12.2 secs   av.it.:   5.5
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  7.648E-07
+      iter #   1 total cpu time :    10.9 secs   av.it.:   5.4
+      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  7.646E-07
 
-      iter #   2 total cpu time :    12.4 secs   av.it.:   9.2
-      thresh= 8.745E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.300E-07
+      iter #   2 total cpu time :    11.1 secs   av.it.:   9.2
+      thresh= 8.744E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.299E-07
 
-      iter #   3 total cpu time :    12.6 secs   av.it.:   8.9
-      thresh= 3.606E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.223E-10
+      iter #   3 total cpu time :    11.2 secs   av.it.:   8.8
+      thresh= 3.604E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.226E-10
 
-      iter #   4 total cpu time :    12.8 secs   av.it.:   8.7
-      thresh= 1.106E-06 alpha_mix =  0.700 |ddv_scf|^2 =  5.970E-12
+      iter #   4 total cpu time :    11.4 secs   av.it.:   8.7
+      thresh= 1.107E-06 alpha_mix =  0.700 |ddv_scf|^2 =  5.966E-12
 
-      iter #   5 total cpu time :    13.0 secs   av.it.:   8.6
-      thresh= 2.443E-07 alpha_mix =  0.700 |ddv_scf|^2 =  5.890E-15
+      iter #   5 total cpu time :    11.5 secs   av.it.:   8.6
+      thresh= 2.442E-07 alpha_mix =  0.700 |ddv_scf|^2 =  5.919E-15
 
-      iter #   6 total cpu time :    13.2 secs   av.it.:   9.6
-      thresh= 7.674E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.095E-17
+      iter #   6 total cpu time :    11.7 secs   av.it.:   9.5
+      thresh= 7.693E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.159E-17
 
      End of self-consistent calculation
 
@@ -1775,28 +1775,28 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    13.3 secs   av.it.:   5.4
+      iter #   1 total cpu time :    11.8 secs   av.it.:   5.3
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  5.047E-07
 
-      iter #   2 total cpu time :    13.5 secs   av.it.:   9.2
-      thresh= 7.104E-05 alpha_mix =  0.700 |ddv_scf|^2 =  8.356E-08
+      iter #   2 total cpu time :    12.0 secs   av.it.:   9.2
+      thresh= 7.104E-05 alpha_mix =  0.700 |ddv_scf|^2 =  8.352E-08
 
-      iter #   3 total cpu time :    13.7 secs   av.it.:   8.9
-      thresh= 2.891E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.295E-10
+      iter #   3 total cpu time :    12.1 secs   av.it.:   8.8
+      thresh= 2.890E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.297E-10
 
-      iter #   4 total cpu time :    13.9 secs   av.it.:   8.8
-      thresh= 1.138E-06 alpha_mix =  0.700 |ddv_scf|^2 =  6.730E-12
+      iter #   4 total cpu time :    12.3 secs   av.it.:   8.8
+      thresh= 1.139E-06 alpha_mix =  0.700 |ddv_scf|^2 =  6.734E-12
 
-      iter #   5 total cpu time :    14.0 secs   av.it.:   8.5
-      thresh= 2.594E-07 alpha_mix =  0.700 |ddv_scf|^2 =  6.814E-15
+      iter #   5 total cpu time :    12.4 secs   av.it.:   8.6
+      thresh= 2.595E-07 alpha_mix =  0.700 |ddv_scf|^2 =  6.844E-15
 
-      iter #   6 total cpu time :    14.2 secs   av.it.:   9.5
-      thresh= 8.254E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.561E-17
+      iter #   6 total cpu time :    12.6 secs   av.it.:   9.5
+      thresh= 8.273E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.612E-17
 
      End of self-consistent calculation
 
      Convergence has been achieved 
-
+ 
      Number of q in the star =    6
      List of q in the star:
           1   0.000000000   0.500000000   0.000000000
@@ -1811,12 +1811,12 @@
      q = (    0.000000000   0.500000000   0.000000000 ) 
 
  **************************************************************************
-     freq (    1) =       3.774139 [THz] =     125.891737 [cm-1]
-     freq (    2) =       3.774139 [THz] =     125.891737 [cm-1]
-     freq (    3) =       7.166848 [THz] =     239.060317 [cm-1]
-     freq (    4) =      14.177460 [THz] =     472.909170 [cm-1]
-     freq (    5) =      14.177460 [THz] =     472.909170 [cm-1]
-     freq (    6) =      14.884766 [THz] =     496.502349 [cm-1]
+     freq (    1) =       3.774139 [THz] =     125.891721 [cm-1]
+     freq (    2) =       3.774139 [THz] =     125.891721 [cm-1]
+     freq (    3) =       7.166814 [THz] =     239.059172 [cm-1]
+     freq (    4) =      14.177456 [THz] =     472.909040 [cm-1]
+     freq (    5) =      14.177456 [THz] =     472.909040 [cm-1]
+     freq (    6) =      14.884765 [THz] =     496.502333 [cm-1]
  **************************************************************************
 
      Mode symmetry, C_4v (4mm)  point group:
@@ -1825,7 +1825,7 @@
      freq (   3-   3) =        239.1  [cm-1]   --> A_1  G_1 D_1       
      freq (   4-   5) =        472.9  [cm-1]   --> E    G_5 D_5       
      freq (   6-   6) =        496.5  [cm-1]   --> B_2  G_4 D_2'      
-
+ 
      Number of q in the star =    6
      List of q in the star:
           1   0.000000000   0.500000000   0.000000000
@@ -1842,14 +1842,14 @@
        Writing drho for q = ( -0.500000  0.000000  0.000000) on file "drho.1o4_0_1o4"
 
      Calculation of q =    0.7500000  -0.2500000   0.7500000
-
+ 
      G-vector sticks info
      --------------------
      sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
      Sum         349     349    139                 4279     4279    1067
-
+ 
      Using Slab Decomposition
-
+ 
 
      Title: 
      Ph                                                                         
@@ -2000,7 +2000,7 @@
 
      ethr =  1.25E-10,  avg # of iterations =  9.8
 
-     total cpu time spent up to now is        1.2 secs
+     total cpu time spent up to now is        0.9 secs
 
      End of band structure calculation
 
@@ -2369,7 +2369,7 @@
 
      Computing dynamical matrix for 
                     q = (   0.7500000  -0.2500000   0.7500000 )
-
+ 
       2 Sym.Ops. (no q -> -q+G )
 
 
@@ -2406,7 +2406,7 @@
 
 
      Alpha used in Ewald sum =   1.0000
-     PHONON       :     14.23s CPU     14.85s WALL
+     PHONON       :     12.09s CPU     12.96s WALL
 
 
 
@@ -2414,41 +2414,44 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    15.0 secs   av.it.:   5.9
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  8.031E-05
+      iter #   1 total cpu time :    13.1 secs   av.it.:   5.9
+      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  8.034E-05
 
-      iter #   2 total cpu time :    15.2 secs   av.it.:   8.6
-      thresh= 8.962E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.303E-04
+      iter #   2 total cpu time :    13.2 secs   av.it.:   8.6
+      thresh= 8.963E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.304E-04
 
-      iter #   3 total cpu time :    15.4 secs   av.it.:   7.7
-      thresh= 1.517E-03 alpha_mix =  0.700 |ddv_scf|^2 =  7.733E-07
+      iter #   3 total cpu time :    13.4 secs   av.it.:   8.1
+      thresh= 8.963E-04 alpha_mix =  0.700 |ddv_scf|^2 =  7.726E-07
 
-      iter #   4 total cpu time :    15.6 secs   av.it.:   8.0
-      thresh= 8.794E-05 alpha_mix =  0.700 |ddv_scf|^2 =  3.336E-09
+      iter #   4 total cpu time :    13.5 secs   av.it.:   8.0
+      thresh= 8.790E-05 alpha_mix =  0.700 |ddv_scf|^2 =  3.333E-09
 
-      iter #   5 total cpu time :    15.8 secs   av.it.:   8.6
-      thresh= 5.776E-06 alpha_mix =  0.700 |ddv_scf|^2 =  3.473E-10
+      iter #   5 total cpu time :    13.7 secs   av.it.:   8.5
+      thresh= 5.773E-06 alpha_mix =  0.700 |ddv_scf|^2 =  3.464E-10
 
-      iter #   6 total cpu time :    16.0 secs   av.it.:   8.4
-      thresh= 1.864E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.814E-11
+      iter #   6 total cpu time :    13.8 secs   av.it.:   8.4
+      thresh= 1.861E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.816E-11
 
-      iter #   7 total cpu time :    16.2 secs   av.it.:   8.5
-      thresh= 4.260E-07 alpha_mix =  0.700 |ddv_scf|^2 =  8.867E-13
+      iter #   7 total cpu time :    14.0 secs   av.it.:   8.5
+      thresh= 4.262E-07 alpha_mix =  0.700 |ddv_scf|^2 =  9.673E-13
 
-      iter #   8 total cpu time :    16.4 secs   av.it.:   8.6
-      thresh= 9.416E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.666E-13
+      iter #   8 total cpu time :    14.2 secs   av.it.:   8.7
+      thresh= 9.835E-08 alpha_mix =  0.700 |ddv_scf|^2 =  4.123E-13
 
-      iter #   9 total cpu time :    16.6 secs   av.it.:   8.2
-      thresh= 4.082E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.513E-13
+      iter #   9 total cpu time :    14.3 secs   av.it.:   8.0
+      thresh= 6.421E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.430E-13
 
-      iter #  10 total cpu time :    16.9 secs   av.it.:   7.7
-      thresh= 3.889E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.194E-14
+      iter #  10 total cpu time :    14.5 secs   av.it.:   8.1
+      thresh= 3.781E-08 alpha_mix =  0.700 |ddv_scf|^2 =  3.489E-14
 
-      iter #  11 total cpu time :    17.1 secs   av.it.:   8.0
-      thresh= 1.093E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.380E-16
+      iter #  11 total cpu time :    14.6 secs   av.it.:   7.8
+      thresh= 1.868E-08 alpha_mix =  0.700 |ddv_scf|^2 =  3.192E-16
 
-      iter #  12 total cpu time :    17.3 secs   av.it.:   8.6
-      thresh= 1.175E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.871E-17
+      iter #  12 total cpu time :    14.8 secs   av.it.:   8.6
+      thresh= 1.787E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.191E-16
+
+      iter #  13 total cpu time :    14.9 secs   av.it.:   8.3
+      thresh= 1.091E-09 alpha_mix =  0.700 |ddv_scf|^2 =  3.802E-18
 
      End of self-consistent calculation
 
@@ -2459,41 +2462,38 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    17.4 secs   av.it.:   5.9
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  4.937E-05
+      iter #   1 total cpu time :    15.0 secs   av.it.:   5.9
+      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  4.938E-05
 
-      iter #   2 total cpu time :    17.6 secs   av.it.:   8.6
-      thresh= 7.026E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.370E-04
+      iter #   2 total cpu time :    15.2 secs   av.it.:   8.6
+      thresh= 7.027E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.371E-04
 
-      iter #   3 total cpu time :    17.8 secs   av.it.:   7.6
-      thresh= 1.171E-03 alpha_mix =  0.700 |ddv_scf|^2 =  4.488E-07
+      iter #   3 total cpu time :    15.3 secs   av.it.:   8.1
+      thresh= 7.027E-04 alpha_mix =  0.700 |ddv_scf|^2 =  4.477E-07
 
-      iter #   4 total cpu time :    18.0 secs   av.it.:   8.3
-      thresh= 6.699E-05 alpha_mix =  0.700 |ddv_scf|^2 =  2.964E-09
+      iter #   4 total cpu time :    15.5 secs   av.it.:   8.2
+      thresh= 6.691E-05 alpha_mix =  0.700 |ddv_scf|^2 =  2.946E-09
 
-      iter #   5 total cpu time :    18.2 secs   av.it.:   8.4
-      thresh= 5.444E-06 alpha_mix =  0.700 |ddv_scf|^2 =  5.599E-10
+      iter #   5 total cpu time :    15.7 secs   av.it.:   8.4
+      thresh= 5.428E-06 alpha_mix =  0.700 |ddv_scf|^2 =  5.560E-10
 
-      iter #   6 total cpu time :    18.5 secs   av.it.:   8.3
-      thresh= 2.366E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.896E-11
+      iter #   6 total cpu time :    15.8 secs   av.it.:   8.2
+      thresh= 2.358E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.884E-11
 
-      iter #   7 total cpu time :    18.7 secs   av.it.:   8.5
-      thresh= 5.382E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.989E-12
+      iter #   7 total cpu time :    16.0 secs   av.it.:   8.5
+      thresh= 5.371E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.647E-12
 
-      iter #   8 total cpu time :    18.9 secs   av.it.:   8.5
-      thresh= 1.410E-07 alpha_mix =  0.700 |ddv_scf|^2 =  6.141E-13
+      iter #   8 total cpu time :    16.1 secs   av.it.:   8.6
+      thresh= 1.283E-07 alpha_mix =  0.700 |ddv_scf|^2 =  3.309E-14
 
-      iter #   9 total cpu time :    19.1 secs   av.it.:   7.8
-      thresh= 7.836E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.695E-13
+      iter #   9 total cpu time :    16.3 secs   av.it.:   8.6
+      thresh= 1.819E-08 alpha_mix =  0.700 |ddv_scf|^2 =  7.974E-14
 
-      iter #  10 total cpu time :    19.3 secs   av.it.:   8.2
-      thresh= 4.117E-08 alpha_mix =  0.700 |ddv_scf|^2 =  7.103E-14
+      iter #  10 total cpu time :    16.4 secs   av.it.:   8.0
+      thresh= 1.819E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.476E-16
 
-      iter #  11 total cpu time :    19.5 secs   av.it.:   7.8
-      thresh= 2.665E-08 alpha_mix =  0.700 |ddv_scf|^2 =  4.164E-16
-
-      iter #  12 total cpu time :    19.7 secs   av.it.:   8.5
-      thresh= 2.041E-09 alpha_mix =  0.700 |ddv_scf|^2 =  9.633E-17
+      iter #  11 total cpu time :    16.6 secs   av.it.:   8.5
+      thresh= 1.574E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.889E-17
 
      End of self-consistent calculation
 
@@ -2504,41 +2504,41 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    19.8 secs   av.it.:   5.7
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  4.603E-05
+      iter #   1 total cpu time :    16.7 secs   av.it.:   5.7
+      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  4.601E-05
 
-      iter #   2 total cpu time :    20.0 secs   av.it.:   8.6
-      thresh= 6.785E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.181E-04
+      iter #   2 total cpu time :    16.9 secs   av.it.:   8.7
+      thresh= 6.783E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.180E-04
 
-      iter #   3 total cpu time :    20.2 secs   av.it.:   7.7
-      thresh= 1.087E-03 alpha_mix =  0.700 |ddv_scf|^2 =  1.079E-06
+      iter #   3 total cpu time :    17.0 secs   av.it.:   8.2
+      thresh= 6.783E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.080E-06
 
-      iter #   4 total cpu time :    20.4 secs   av.it.:   8.1
-      thresh= 1.039E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.733E-09
+      iter #   4 total cpu time :    17.1 secs   av.it.:   8.1
+      thresh= 1.039E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.746E-09
 
-      iter #   5 total cpu time :    20.7 secs   av.it.:   8.6
-      thresh= 5.228E-06 alpha_mix =  0.700 |ddv_scf|^2 =  3.360E-10
+      iter #   5 total cpu time :    17.3 secs   av.it.:   8.5
+      thresh= 5.240E-06 alpha_mix =  0.700 |ddv_scf|^2 =  3.364E-10
 
-      iter #   6 total cpu time :    20.9 secs   av.it.:   8.4
-      thresh= 1.833E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.584E-11
+      iter #   6 total cpu time :    17.5 secs   av.it.:   8.4
+      thresh= 1.834E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.583E-11
 
-      iter #   7 total cpu time :    21.1 secs   av.it.:   8.6
-      thresh= 3.980E-07 alpha_mix =  0.700 |ddv_scf|^2 =  5.690E-13
+      iter #   7 total cpu time :    17.6 secs   av.it.:   8.5
+      thresh= 3.978E-07 alpha_mix =  0.700 |ddv_scf|^2 =  6.123E-13
 
-      iter #   8 total cpu time :    21.3 secs   av.it.:   8.6
-      thresh= 7.543E-08 alpha_mix =  0.700 |ddv_scf|^2 =  8.821E-14
+      iter #   8 total cpu time :    17.8 secs   av.it.:   8.6
+      thresh= 7.825E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.735E-13
 
-      iter #   9 total cpu time :    21.5 secs   av.it.:   8.3
-      thresh= 2.970E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.213E-13
+      iter #   9 total cpu time :    18.0 secs   av.it.:   8.1
+      thresh= 4.166E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.356E-13
 
-      iter #  10 total cpu time :    21.7 secs   av.it.:   7.7
-      thresh= 3.482E-08 alpha_mix =  0.700 |ddv_scf|^2 =  5.581E-15
+      iter #  10 total cpu time :    18.1 secs   av.it.:   7.8
+      thresh= 3.683E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.379E-14
 
-      iter #  11 total cpu time :    21.9 secs   av.it.:   8.0
-      thresh= 7.471E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.657E-16
+      iter #  11 total cpu time :    18.3 secs   av.it.:   7.9
+      thresh= 1.174E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.422E-16
 
-      iter #  12 total cpu time :    22.1 secs   av.it.:   8.4
-      thresh= 1.287E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.414E-17
+      iter #  12 total cpu time :    18.4 secs   av.it.:   8.5
+      thresh= 1.193E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.047E-17
 
      End of self-consistent calculation
 
@@ -2549,41 +2549,41 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    22.3 secs   av.it.:   5.5
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.507E-05
+      iter #   1 total cpu time :    18.6 secs   av.it.:   5.5
+      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.508E-05
 
-      iter #   2 total cpu time :    22.5 secs   av.it.:   8.8
-      thresh= 3.882E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.482E-05
+      iter #   2 total cpu time :    18.7 secs   av.it.:   8.8
+      thresh= 3.883E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.485E-05
 
-      iter #   3 total cpu time :    22.6 secs   av.it.:   7.8
-      thresh= 4.982E-04 alpha_mix =  0.700 |ddv_scf|^2 =  8.808E-07
+      iter #   3 total cpu time :    18.9 secs   av.it.:   8.1
+      thresh= 3.883E-04 alpha_mix =  0.700 |ddv_scf|^2 =  8.796E-07
 
-      iter #   4 total cpu time :    22.8 secs   av.it.:   8.1
-      thresh= 9.385E-05 alpha_mix =  0.700 |ddv_scf|^2 =  8.220E-09
+      iter #   4 total cpu time :    19.0 secs   av.it.:   8.1
+      thresh= 9.379E-05 alpha_mix =  0.700 |ddv_scf|^2 =  8.254E-09
 
-      iter #   5 total cpu time :    23.0 secs   av.it.:   8.3
-      thresh= 9.066E-06 alpha_mix =  0.700 |ddv_scf|^2 =  5.882E-10
+      iter #   5 total cpu time :    19.2 secs   av.it.:   8.2
+      thresh= 9.085E-06 alpha_mix =  0.700 |ddv_scf|^2 =  5.874E-10
 
-      iter #   6 total cpu time :    23.2 secs   av.it.:   8.4
-      thresh= 2.425E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.960E-11
+      iter #   6 total cpu time :    19.3 secs   av.it.:   8.3
+      thresh= 2.424E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.957E-11
 
-      iter #   7 total cpu time :    23.4 secs   av.it.:   8.6
-      thresh= 4.427E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.500E-12
+      iter #   7 total cpu time :    19.5 secs   av.it.:   8.6
+      thresh= 4.423E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.494E-12
 
-      iter #   8 total cpu time :    23.6 secs   av.it.:   8.6
-      thresh= 1.225E-07 alpha_mix =  0.700 |ddv_scf|^2 =  9.648E-14
+      iter #   8 total cpu time :    19.6 secs   av.it.:   8.6
+      thresh= 1.222E-07 alpha_mix =  0.700 |ddv_scf|^2 =  8.803E-14
 
-      iter #   9 total cpu time :    23.8 secs   av.it.:   8.4
-      thresh= 3.106E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.307E-13
+      iter #   9 total cpu time :    19.8 secs   av.it.:   8.4
+      thresh= 2.967E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.293E-13
 
-      iter #  10 total cpu time :    24.0 secs   av.it.:   7.8
-      thresh= 3.616E-08 alpha_mix =  0.700 |ddv_scf|^2 =  7.305E-15
+      iter #  10 total cpu time :    19.9 secs   av.it.:   8.1
+      thresh= 2.967E-08 alpha_mix =  0.700 |ddv_scf|^2 =  6.739E-15
 
-      iter #  11 total cpu time :    24.2 secs   av.it.:   8.3
-      thresh= 8.547E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.792E-16
+      iter #  11 total cpu time :    20.1 secs   av.it.:   8.3
+      thresh= 8.209E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.156E-16
 
-      iter #  12 total cpu time :    24.4 secs   av.it.:   8.3
-      thresh= 1.671E-09 alpha_mix =  0.700 |ddv_scf|^2 =  5.679E-17
+      iter #  12 total cpu time :    20.2 secs   av.it.:   8.3
+      thresh= 1.468E-09 alpha_mix =  0.700 |ddv_scf|^2 =  5.066E-17
 
      End of self-consistent calculation
 
@@ -2594,26 +2594,26 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    24.6 secs   av.it.:   5.3
+      iter #   1 total cpu time :    20.4 secs   av.it.:   5.3
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  3.078E-06
 
-      iter #   2 total cpu time :    24.8 secs   av.it.:   8.5
-      thresh= 1.754E-04 alpha_mix =  0.700 |ddv_scf|^2 =  6.316E-07
+      iter #   2 total cpu time :    20.5 secs   av.it.:   8.5
+      thresh= 1.755E-04 alpha_mix =  0.700 |ddv_scf|^2 =  6.318E-07
 
-      iter #   3 total cpu time :    25.0 secs   av.it.:   8.1
-      thresh= 7.947E-05 alpha_mix =  0.700 |ddv_scf|^2 =  5.128E-10
+      iter #   3 total cpu time :    20.7 secs   av.it.:   8.1
+      thresh= 7.949E-05 alpha_mix =  0.700 |ddv_scf|^2 =  5.119E-10
 
-      iter #   4 total cpu time :    25.2 secs   av.it.:   8.0
-      thresh= 2.264E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.425E-11
+      iter #   4 total cpu time :    20.8 secs   av.it.:   8.0
+      thresh= 2.263E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.421E-11
 
-      iter #   5 total cpu time :    25.4 secs   av.it.:   7.8
-      thresh= 4.925E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.643E-14
+      iter #   5 total cpu time :    21.0 secs   av.it.:   7.8
+      thresh= 4.921E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.597E-14
 
-      iter #   6 total cpu time :    25.6 secs   av.it.:   8.8
-      thresh= 1.626E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.286E-16
+      iter #   6 total cpu time :    21.1 secs   av.it.:   8.8
+      thresh= 1.611E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.255E-16
 
-      iter #   7 total cpu time :    25.8 secs   av.it.:   8.8
-      thresh= 1.512E-09 alpha_mix =  0.700 |ddv_scf|^2 =  4.958E-18
+      iter #   7 total cpu time :    21.3 secs   av.it.:   8.8
+      thresh= 1.502E-09 alpha_mix =  0.700 |ddv_scf|^2 =  5.192E-18
 
      End of self-consistent calculation
 
@@ -2624,31 +2624,31 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    26.0 secs   av.it.:   5.3
+      iter #   1 total cpu time :    21.4 secs   av.it.:   5.3
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  3.078E-06
 
-      iter #   2 total cpu time :    26.2 secs   av.it.:   8.5
-      thresh= 1.754E-04 alpha_mix =  0.700 |ddv_scf|^2 =  6.315E-07
+      iter #   2 total cpu time :    21.6 secs   av.it.:   8.5
+      thresh= 1.755E-04 alpha_mix =  0.700 |ddv_scf|^2 =  6.318E-07
 
-      iter #   3 total cpu time :    26.4 secs   av.it.:   8.1
-      thresh= 7.947E-05 alpha_mix =  0.700 |ddv_scf|^2 =  5.126E-10
+      iter #   3 total cpu time :    21.7 secs   av.it.:   8.1
+      thresh= 7.949E-05 alpha_mix =  0.700 |ddv_scf|^2 =  5.119E-10
 
-      iter #   4 total cpu time :    26.6 secs   av.it.:   8.0
-      thresh= 2.264E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.422E-11
+      iter #   4 total cpu time :    21.9 secs   av.it.:   8.0
+      thresh= 2.263E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.421E-11
 
-      iter #   5 total cpu time :    26.7 secs   av.it.:   7.8
-      thresh= 4.921E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.611E-14
+      iter #   5 total cpu time :    22.0 secs   av.it.:   7.8
+      thresh= 4.920E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.596E-14
 
-      iter #   6 total cpu time :    26.9 secs   av.it.:   8.8
-      thresh= 1.616E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.269E-16
+      iter #   6 total cpu time :    22.2 secs   av.it.:   8.8
+      thresh= 1.611E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.249E-16
 
-      iter #   7 total cpu time :    27.1 secs   av.it.:   8.8
-      thresh= 1.506E-09 alpha_mix =  0.700 |ddv_scf|^2 =  4.722E-18
+      iter #   7 total cpu time :    22.3 secs   av.it.:   8.8
+      thresh= 1.500E-09 alpha_mix =  0.700 |ddv_scf|^2 =  4.538E-18
 
      End of self-consistent calculation
 
      Convergence has been achieved 
-
+ 
      Number of q in the star =   24
      List of q in the star:
           1   0.750000000  -0.250000000   0.750000000
@@ -2681,12 +2681,12 @@
      q = (    0.750000000  -0.250000000   0.750000000 ) 
 
  **************************************************************************
-     freq (    1) =       4.177054 [THz] =     139.331516 [cm-1]
-     freq (    2) =       6.163018 [THz] =     205.576148 [cm-1]
-     freq (    3) =       9.519311 [THz] =     317.530041 [cm-1]
-     freq (    4) =      12.273794 [THz] =     409.409686 [cm-1]
-     freq (    5) =      13.796414 [THz] =     460.198833 [cm-1]
-     freq (    6) =      14.163106 [THz] =     472.430358 [cm-1]
+     freq (    1) =       4.177054 [THz] =     139.331509 [cm-1]
+     freq (    2) =       6.163039 [THz] =     205.576847 [cm-1]
+     freq (    3) =       9.519283 [THz] =     317.529090 [cm-1]
+     freq (    4) =      12.273776 [THz] =     409.409097 [cm-1]
+     freq (    5) =      13.796414 [THz] =     460.198836 [cm-1]
+     freq (    6) =      14.163084 [THz] =     472.429623 [cm-1]
  **************************************************************************
 
      Mode symmetry, C_s (m)     point group:
@@ -2697,7 +2697,7 @@
      freq (   4-   4) =        409.4  [cm-1]   --> A'                 
      freq (   5-   5) =        460.2  [cm-1]   --> A''                
      freq (   6-   6) =        472.4  [cm-1]   --> A'                 
-
+ 
      Number of q in the star =   24
      List of q in the star:
           1   0.750000000  -0.250000000   0.750000000
@@ -2750,14 +2750,14 @@
        Writing drho for q = (  0.750000 -0.750000 -0.250000) on file "drho.-1o2_-1o2_-3o4"
 
      Calculation of q =    0.5000000   0.0000000   0.5000000
-
+ 
      G-vector sticks info
      --------------------
      sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
      Sum         349     349    121                 4279     4279     941
-
+ 
      Using Slab Decomposition
-
+ 
 
      Title: 
      Ph                                                                         
@@ -2880,7 +2880,7 @@
 
      ethr =  1.25E-10,  avg # of iterations =  9.7
 
-     total cpu time spent up to now is        1.6 secs
+     total cpu time spent up to now is        1.1 secs
 
      End of band structure calculation
 
@@ -3137,7 +3137,7 @@
 
      Computing dynamical matrix for 
                     q = (   0.5000000   0.0000000   0.5000000 )
-
+ 
       4 Sym.Ops. (no q -> -q+G )
 
 
@@ -3174,7 +3174,7 @@
 
 
      Alpha used in Ewald sum =   1.0000
-     PHONON       :     26.44s CPU     27.53s WALL
+     PHONON       :     21.18s CPU     22.63s WALL
 
 
 
@@ -3182,38 +3182,35 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    27.6 secs   av.it.:   5.9
+      iter #   1 total cpu time :    22.7 secs   av.it.:   5.8
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  2.399E-04
 
-      iter #   2 total cpu time :    27.7 secs   av.it.:   8.3
+      iter #   2 total cpu time :    22.8 secs   av.it.:   8.4
       thresh= 1.549E-03 alpha_mix =  0.700 |ddv_scf|^2 =  1.213E-03
 
-      iter #   3 total cpu time :    27.9 secs   av.it.:   7.0
-      thresh= 3.483E-03 alpha_mix =  0.700 |ddv_scf|^2 =  1.746E-07
+      iter #   3 total cpu time :    22.9 secs   av.it.:   7.8
+      thresh= 1.549E-03 alpha_mix =  0.700 |ddv_scf|^2 =  1.750E-07
 
-      iter #   4 total cpu time :    28.0 secs   av.it.:   8.3
-      thresh= 4.178E-05 alpha_mix =  0.700 |ddv_scf|^2 =  3.486E-09
+      iter #   4 total cpu time :    23.0 secs   av.it.:   8.1
+      thresh= 4.183E-05 alpha_mix =  0.700 |ddv_scf|^2 =  3.523E-09
 
-      iter #   5 total cpu time :    28.1 secs   av.it.:   8.1
-      thresh= 5.904E-06 alpha_mix =  0.700 |ddv_scf|^2 =  3.717E-11
+      iter #   5 total cpu time :    23.1 secs   av.it.:   8.0
+      thresh= 5.935E-06 alpha_mix =  0.700 |ddv_scf|^2 =  3.481E-11
 
-      iter #   6 total cpu time :    28.2 secs   av.it.:   8.1
-      thresh= 6.097E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.341E-11
+      iter #   6 total cpu time :    23.2 secs   av.it.:   8.0
+      thresh= 5.900E-07 alpha_mix =  0.700 |ddv_scf|^2 =  8.256E-12
 
-      iter #   7 total cpu time :    28.3 secs   av.it.:   7.2
-      thresh= 4.839E-07 alpha_mix =  0.700 |ddv_scf|^2 =  6.169E-13
+      iter #   7 total cpu time :    23.3 secs   av.it.:   7.3
+      thresh= 2.873E-07 alpha_mix =  0.700 |ddv_scf|^2 =  5.482E-13
 
-      iter #   8 total cpu time :    28.5 secs   av.it.:   8.0
-      thresh= 7.855E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.103E-13
+      iter #   8 total cpu time :    23.4 secs   av.it.:   7.9
+      thresh= 7.404E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.360E-14
 
-      iter #   9 total cpu time :    28.6 secs   av.it.:   8.1
-      thresh= 3.321E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.083E-13
+      iter #   9 total cpu time :    23.5 secs   av.it.:   8.3
+      thresh= 1.536E-08 alpha_mix =  0.700 |ddv_scf|^2 =  4.090E-14
 
-      iter #  10 total cpu time :    28.7 secs   av.it.:   7.0
-      thresh= 3.290E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.982E-16
-
-      iter #  11 total cpu time :    28.8 secs   av.it.:   8.2
-      thresh= 1.727E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.575E-17
+      iter #  10 total cpu time :    23.6 secs   av.it.:   7.6
+      thresh= 1.536E-08 alpha_mix =  0.700 |ddv_scf|^2 =  8.947E-17
 
      End of self-consistent calculation
 
@@ -3224,38 +3221,38 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    28.9 secs   av.it.:   6.0
+      iter #   1 total cpu time :    23.6 secs   av.it.:   5.8
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.387E-04
 
-      iter #   2 total cpu time :    29.1 secs   av.it.:   8.3
+      iter #   2 total cpu time :    23.7 secs   av.it.:   8.4
       thresh= 1.178E-03 alpha_mix =  0.700 |ddv_scf|^2 =  6.964E-04
 
-      iter #   3 total cpu time :    29.2 secs   av.it.:   7.0
-      thresh= 2.639E-03 alpha_mix =  0.700 |ddv_scf|^2 =  7.785E-07
+      iter #   3 total cpu time :    23.8 secs   av.it.:   7.8
+      thresh= 1.178E-03 alpha_mix =  0.700 |ddv_scf|^2 =  7.781E-07
 
-      iter #   4 total cpu time :    29.3 secs   av.it.:   8.1
-      thresh= 8.823E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.092E-09
+      iter #   4 total cpu time :    23.9 secs   av.it.:   8.0
+      thresh= 8.821E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.102E-09
 
-      iter #   5 total cpu time :    29.4 secs   av.it.:   7.9
-      thresh= 3.304E-06 alpha_mix =  0.700 |ddv_scf|^2 =  6.197E-11
+      iter #   5 total cpu time :    24.0 secs   av.it.:   7.9
+      thresh= 3.320E-06 alpha_mix =  0.700 |ddv_scf|^2 =  6.017E-11
 
-      iter #   6 total cpu time :    29.5 secs   av.it.:   8.1
-      thresh= 7.872E-07 alpha_mix =  0.700 |ddv_scf|^2 =  3.081E-11
+      iter #   6 total cpu time :    24.1 secs   av.it.:   8.1
+      thresh= 7.757E-07 alpha_mix =  0.700 |ddv_scf|^2 =  3.642E-11
 
-      iter #   7 total cpu time :    29.7 secs   av.it.:   7.1
-      thresh= 5.550E-07 alpha_mix =  0.700 |ddv_scf|^2 =  4.404E-13
+      iter #   7 total cpu time :    24.2 secs   av.it.:   7.0
+      thresh= 6.035E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.640E-13
 
-      iter #   8 total cpu time :    29.8 secs   av.it.:   8.0
-      thresh= 6.636E-08 alpha_mix =  0.700 |ddv_scf|^2 =  4.346E-14
+      iter #   8 total cpu time :    24.3 secs   av.it.:   8.0
+      thresh= 4.049E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.414E-14
 
-      iter #   9 total cpu time :    29.9 secs   av.it.:   8.2
-      thresh= 2.085E-08 alpha_mix =  0.700 |ddv_scf|^2 =  9.505E-15
+      iter #   9 total cpu time :    24.4 secs   av.it.:   8.3
+      thresh= 1.189E-08 alpha_mix =  0.700 |ddv_scf|^2 =  4.195E-15
 
-      iter #  10 total cpu time :    30.0 secs   av.it.:   7.9
-      thresh= 9.749E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.508E-16
+      iter #  10 total cpu time :    24.5 secs   av.it.:   7.9
+      thresh= 6.477E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.726E-16
 
-      iter #  11 total cpu time :    30.1 secs   av.it.:   8.0
-      thresh= 1.584E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.974E-17
+      iter #  11 total cpu time :    24.6 secs   av.it.:   7.8
+      thresh= 1.314E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.692E-17
 
      End of self-consistent calculation
 
@@ -3266,23 +3263,23 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    30.2 secs   av.it.:   5.3
+      iter #   1 total cpu time :    24.7 secs   av.it.:   5.3
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  3.232E-06
 
-      iter #   2 total cpu time :    30.4 secs   av.it.:   8.3
-      thresh= 1.798E-04 alpha_mix =  0.700 |ddv_scf|^2 =  3.777E-07
+      iter #   2 total cpu time :    24.8 secs   av.it.:   8.3
+      thresh= 1.798E-04 alpha_mix =  0.700 |ddv_scf|^2 =  3.778E-07
 
-      iter #   3 total cpu time :    30.5 secs   av.it.:   8.2
-      thresh= 6.146E-05 alpha_mix =  0.700 |ddv_scf|^2 =  3.847E-10
+      iter #   3 total cpu time :    24.9 secs   av.it.:   8.1
+      thresh= 6.146E-05 alpha_mix =  0.700 |ddv_scf|^2 =  3.846E-10
 
-      iter #   4 total cpu time :    30.6 secs   av.it.:   7.4
-      thresh= 1.961E-06 alpha_mix =  0.700 |ddv_scf|^2 =  7.829E-12
+      iter #   4 total cpu time :    24.9 secs   av.it.:   7.4
+      thresh= 1.961E-06 alpha_mix =  0.700 |ddv_scf|^2 =  7.826E-12
 
-      iter #   5 total cpu time :    30.7 secs   av.it.:   7.5
-      thresh= 2.798E-07 alpha_mix =  0.700 |ddv_scf|^2 =  5.675E-15
+      iter #   5 total cpu time :    25.0 secs   av.it.:   7.5
+      thresh= 2.798E-07 alpha_mix =  0.700 |ddv_scf|^2 =  5.603E-15
 
-      iter #   6 total cpu time :    30.8 secs   av.it.:   8.5
-      thresh= 7.533E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.982E-17
+      iter #   6 total cpu time :    25.1 secs   av.it.:   8.5
+      thresh= 7.485E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.997E-17
 
      End of self-consistent calculation
 
@@ -3293,23 +3290,23 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    30.9 secs   av.it.:   4.7
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  2.343E-07
+      iter #   1 total cpu time :    25.2 secs   av.it.:   4.7
+      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  2.341E-07
 
-      iter #   2 total cpu time :    31.1 secs   av.it.:   8.3
-      thresh= 4.841E-05 alpha_mix =  0.700 |ddv_scf|^2 =  3.157E-09
+      iter #   2 total cpu time :    25.3 secs   av.it.:   8.3
+      thresh= 4.839E-05 alpha_mix =  0.700 |ddv_scf|^2 =  3.142E-09
 
-      iter #   3 total cpu time :    31.2 secs   av.it.:   8.0
-      thresh= 5.619E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.110E-10
+      iter #   3 total cpu time :    25.4 secs   av.it.:   8.0
+      thresh= 5.606E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.108E-10
 
-      iter #   4 total cpu time :    31.3 secs   av.it.:   7.7
-      thresh= 1.453E-06 alpha_mix =  0.700 |ddv_scf|^2 =  3.141E-13
+      iter #   4 total cpu time :    25.5 secs   av.it.:   7.7
+      thresh= 1.452E-06 alpha_mix =  0.700 |ddv_scf|^2 =  3.163E-13
 
-      iter #   5 total cpu time :    31.4 secs   av.it.:   8.5
-      thresh= 5.604E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.366E-15
+      iter #   5 total cpu time :    25.6 secs   av.it.:   8.5
+      thresh= 5.624E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.528E-15
 
-      iter #   6 total cpu time :    31.6 secs   av.it.:   8.4
-      thresh= 4.864E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.704E-17
+      iter #   6 total cpu time :    25.7 secs   av.it.:   8.3
+      thresh= 5.028E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.840E-17
 
      End of self-consistent calculation
 
@@ -3320,29 +3317,29 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    31.7 secs   av.it.:   5.5
+      iter #   1 total cpu time :    25.8 secs   av.it.:   5.6
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.234E-05
 
-      iter #   2 total cpu time :    31.8 secs   av.it.:   8.7
+      iter #   2 total cpu time :    25.9 secs   av.it.:   8.7
       thresh= 3.513E-04 alpha_mix =  0.700 |ddv_scf|^2 =  8.854E-06
 
-      iter #   3 total cpu time :    31.9 secs   av.it.:   7.9
-      thresh= 2.976E-04 alpha_mix =  0.700 |ddv_scf|^2 =  5.527E-09
+      iter #   3 total cpu time :    26.0 secs   av.it.:   7.9
+      thresh= 2.976E-04 alpha_mix =  0.700 |ddv_scf|^2 =  5.532E-09
 
-      iter #   4 total cpu time :    32.0 secs   av.it.:   8.5
-      thresh= 7.434E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.331E-10
+      iter #   4 total cpu time :    26.1 secs   av.it.:   8.5
+      thresh= 7.438E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.332E-10
 
-      iter #   5 total cpu time :    32.2 secs   av.it.:   8.0
-      thresh= 1.154E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.524E-12
+      iter #   5 total cpu time :    26.2 secs   av.it.:   8.0
+      thresh= 1.154E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.541E-12
 
-      iter #   6 total cpu time :    32.3 secs   av.it.:   8.0
-      thresh= 1.589E-07 alpha_mix =  0.700 |ddv_scf|^2 =  6.357E-15
+      iter #   6 total cpu time :    26.3 secs   av.it.:   8.1
+      thresh= 1.594E-07 alpha_mix =  0.700 |ddv_scf|^2 =  6.413E-15
 
-      iter #   7 total cpu time :    32.4 secs   av.it.:   8.5
-      thresh= 7.973E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.458E-16
+      iter #   7 total cpu time :    26.4 secs   av.it.:   8.4
+      thresh= 8.008E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.395E-16
 
-      iter #   8 total cpu time :    32.5 secs   av.it.:   8.7
-      thresh= 1.207E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.386E-17
+      iter #   8 total cpu time :    26.5 secs   av.it.:   8.7
+      thresh= 1.181E-09 alpha_mix =  0.700 |ddv_scf|^2 =  6.282E-18
 
      End of self-consistent calculation
 
@@ -3353,34 +3350,34 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    32.6 secs   av.it.:   5.1
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  3.648E-06
+      iter #   1 total cpu time :    26.6 secs   av.it.:   5.1
+      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  3.642E-06
 
-      iter #   2 total cpu time :    32.8 secs   av.it.:   8.7
-      thresh= 1.910E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.562E-06
+      iter #   2 total cpu time :    26.7 secs   av.it.:   8.7
+      thresh= 1.908E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.552E-06
 
-      iter #   3 total cpu time :    32.9 secs   av.it.:   7.9
-      thresh= 1.601E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.907E-09
+      iter #   3 total cpu time :    26.8 secs   av.it.:   7.9
+      thresh= 1.597E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.966E-09
 
-      iter #   4 total cpu time :    33.0 secs   av.it.:   8.5
-      thresh= 5.392E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.168E-10
+      iter #   4 total cpu time :    26.9 secs   av.it.:   8.6
+      thresh= 5.446E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.167E-10
 
-      iter #   5 total cpu time :    33.1 secs   av.it.:   8.2
-      thresh= 1.081E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.939E-12
+      iter #   5 total cpu time :    27.0 secs   av.it.:   8.1
+      thresh= 1.080E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.918E-12
 
-      iter #   6 total cpu time :    33.2 secs   av.it.:   8.3
-      thresh= 1.714E-07 alpha_mix =  0.700 |ddv_scf|^2 =  6.614E-15
+      iter #   6 total cpu time :    27.1 secs   av.it.:   8.3
+      thresh= 1.708E-07 alpha_mix =  0.700 |ddv_scf|^2 =  6.848E-15
 
-      iter #   7 total cpu time :    33.4 secs   av.it.:   8.7
-      thresh= 8.133E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.506E-16
+      iter #   7 total cpu time :    27.3 secs   av.it.:   8.6
+      thresh= 8.275E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.806E-16
 
-      iter #   8 total cpu time :    33.5 secs   av.it.:   8.8
-      thresh= 1.227E-09 alpha_mix =  0.700 |ddv_scf|^2 =  4.707E-18
+      iter #   8 total cpu time :    27.4 secs   av.it.:   8.8
+      thresh= 1.344E-09 alpha_mix =  0.700 |ddv_scf|^2 =  4.707E-17
 
      End of self-consistent calculation
 
      Convergence has been achieved 
-
+ 
      Number of q in the star =   12
      List of q in the star:
           1   0.500000000   0.000000000   0.500000000
@@ -3401,12 +3398,12 @@
      q = (    0.500000000   0.000000000   0.500000000 ) 
 
  **************************************************************************
-     freq (    1) =       4.137342 [THz] =     138.006873 [cm-1]
-     freq (    2) =       6.046744 [THz] =     201.697666 [cm-1]
-     freq (    3) =       8.437157 [THz] =     281.433259 [cm-1]
-     freq (    4) =      12.588129 [THz] =     419.894795 [cm-1]
-     freq (    5) =      14.073800 [THz] =     469.451422 [cm-1]
-     freq (    6) =      14.476348 [THz] =     482.878987 [cm-1]
+     freq (    1) =       4.137345 [THz] =     138.006988 [cm-1]
+     freq (    2) =       6.046704 [THz] =     201.696332 [cm-1]
+     freq (    3) =       8.437204 [THz] =     281.434848 [cm-1]
+     freq (    4) =      12.588150 [THz] =     419.895480 [cm-1]
+     freq (    5) =      14.073800 [THz] =     469.451429 [cm-1]
+     freq (    6) =      14.476388 [THz] =     482.880313 [cm-1]
  **************************************************************************
 
      Mode symmetry, C_2v (mm2)  point group:
@@ -3417,7 +3414,7 @@
      freq (   4-   4) =        419.9  [cm-1]   --> B_2  D_4  S_4      
      freq (   5-   5) =        469.5  [cm-1]   --> A_2  D_2  S_2      
      freq (   6-   6) =        482.9  [cm-1]   --> A_1  D_1  S_1      
-
+ 
      Number of q in the star =   12
      List of q in the star:
           1   0.500000000   0.000000000   0.500000000
@@ -3446,14 +3443,14 @@
        Writing drho for q = (  0.000000 -0.500000  0.500000) on file "drho.1o4_0_-1o4"
 
      Calculation of q =    0.0000000  -1.0000000   0.0000000
-
+ 
      G-vector sticks info
      --------------------
      sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
      Sum         349     349    139                 4279     4279    1067
-
+ 
      Using Slab Decomposition
-
+ 
 
      Title: 
      Ph                                                                         
@@ -3550,7 +3547,7 @@
 
      ethr =  1.25E-10,  avg # of iterations =  9.5
 
-     total cpu time spent up to now is        1.7 secs
+     total cpu time spent up to now is        1.3 secs
 
      End of band structure calculation
 
@@ -3703,7 +3700,7 @@
 
      Computing dynamical matrix for 
                     q = (   0.0000000  -1.0000000   0.0000000 )
-
+ 
      17 Sym.Ops. (with q -> -q+G )
 
 
@@ -3732,7 +3729,7 @@
 
 
      Alpha used in Ewald sum =   1.0000
-     PHONON       :     32.41s CPU     33.71s WALL
+     PHONON       :     25.74s CPU     27.52s WALL
 
 
 
@@ -3740,23 +3737,23 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    33.8 secs   av.it.:   5.6
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  2.422E-06
+      iter #   1 total cpu time :    27.6 secs   av.it.:   5.5
+      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  2.423E-06
 
-      iter #   2 total cpu time :    34.0 secs   av.it.:   8.8
-      thresh= 1.556E-04 alpha_mix =  0.700 |ddv_scf|^2 =  7.517E-07
+      iter #   2 total cpu time :    27.7 secs   av.it.:   8.8
+      thresh= 1.557E-04 alpha_mix =  0.700 |ddv_scf|^2 =  7.529E-07
 
-      iter #   3 total cpu time :    34.1 secs   av.it.:   8.4
-      thresh= 8.670E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.431E-10
+      iter #   3 total cpu time :    27.8 secs   av.it.:   8.4
+      thresh= 8.677E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.419E-10
 
-      iter #   4 total cpu time :    34.2 secs   av.it.:   8.4
-      thresh= 1.196E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.105E-12
+      iter #   4 total cpu time :    28.0 secs   av.it.:   8.4
+      thresh= 1.191E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.140E-12
 
-      iter #   5 total cpu time :    34.4 secs   av.it.:   8.2
-      thresh= 1.051E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.739E-15
+      iter #   5 total cpu time :    28.1 secs   av.it.:   8.4
+      thresh= 1.068E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.764E-15
 
-      iter #   6 total cpu time :    34.5 secs   av.it.:   8.7
-      thresh= 5.233E-09 alpha_mix =  0.700 |ddv_scf|^2 =  8.547E-17
+      iter #   6 total cpu time :    28.2 secs   av.it.:   8.7
+      thresh= 5.257E-09 alpha_mix =  0.700 |ddv_scf|^2 =  8.399E-17
 
      End of self-consistent calculation
 
@@ -3767,26 +3764,26 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    34.6 secs   av.it.:   5.7
+      iter #   1 total cpu time :    28.3 secs   av.it.:   5.6
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.123E-05
 
-      iter #   2 total cpu time :    34.8 secs   av.it.:   8.7
-      thresh= 3.351E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.580E-05
+      iter #   2 total cpu time :    28.4 secs   av.it.:   8.8
+      thresh= 3.350E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.579E-05
 
-      iter #   3 total cpu time :    34.9 secs   av.it.:   8.1
-      thresh= 3.975E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.673E-09
+      iter #   3 total cpu time :    28.5 secs   av.it.:   8.2
+      thresh= 3.350E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.710E-09
 
-      iter #   4 total cpu time :    35.0 secs   av.it.:   8.7
-      thresh= 5.171E-06 alpha_mix =  0.700 |ddv_scf|^2 =  6.091E-11
+      iter #   4 total cpu time :    28.7 secs   av.it.:   8.7
+      thresh= 5.206E-06 alpha_mix =  0.700 |ddv_scf|^2 =  6.116E-11
 
-      iter #   5 total cpu time :    35.2 secs   av.it.:   8.6
-      thresh= 7.804E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.471E-12
+      iter #   5 total cpu time :    28.8 secs   av.it.:   8.6
+      thresh= 7.821E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.463E-12
 
-      iter #   6 total cpu time :    35.3 secs   av.it.:   8.3
-      thresh= 1.213E-07 alpha_mix =  0.700 |ddv_scf|^2 =  4.173E-15
+      iter #   6 total cpu time :    28.9 secs   av.it.:   8.2
+      thresh= 1.210E-07 alpha_mix =  0.700 |ddv_scf|^2 =  4.123E-15
 
-      iter #   7 total cpu time :    35.5 secs   av.it.:   8.6
-      thresh= 6.460E-09 alpha_mix =  0.700 |ddv_scf|^2 =  4.708E-17
+      iter #   7 total cpu time :    29.0 secs   av.it.:   8.6
+      thresh= 6.421E-09 alpha_mix =  0.700 |ddv_scf|^2 =  4.686E-17
 
      End of self-consistent calculation
 
@@ -3797,25 +3794,25 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    35.6 secs   av.it.:   4.5
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  8.617E-09
+      iter #   1 total cpu time :    29.1 secs   av.it.:   4.5
+      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  8.614E-09
 
-      iter #   2 total cpu time :    35.7 secs   av.it.:   8.8
-      thresh= 9.283E-06 alpha_mix =  0.700 |ddv_scf|^2 =  4.243E-10
+      iter #   2 total cpu time :    29.2 secs   av.it.:   8.8
+      thresh= 9.281E-06 alpha_mix =  0.700 |ddv_scf|^2 =  4.243E-10
 
-      iter #   3 total cpu time :    35.8 secs   av.it.:   8.5
-      thresh= 2.060E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.483E-11
+      iter #   3 total cpu time :    29.4 secs   av.it.:   8.5
+      thresh= 2.060E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.478E-11
 
-      iter #   4 total cpu time :    36.0 secs   av.it.:   8.4
-      thresh= 3.851E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.900E-14
+      iter #   4 total cpu time :    29.5 secs   av.it.:   8.4
+      thresh= 3.844E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.890E-14
 
-      iter #   5 total cpu time :    36.1 secs   av.it.:   9.2
-      thresh= 1.378E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.718E-17
+      iter #   5 total cpu time :    29.6 secs   av.it.:   9.2
+      thresh= 1.375E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.799E-17
 
      End of self-consistent calculation
 
      Convergence has been achieved 
-
+ 
      Number of q in the star =    3
      List of q in the star:
           1   0.000000000  -1.000000000   0.000000000
@@ -3827,14 +3824,14 @@
      q = (    0.000000000  -1.000000000   0.000000000 ) 
 
  **************************************************************************
-     freq (    1) =       3.969045 [THz] =     132.393101 [cm-1]
-     freq (    2) =       3.969045 [THz] =     132.393101 [cm-1]
-     freq (    3) =      12.061677 [THz] =     402.334241 [cm-1]
-     freq (    4) =      12.061677 [THz] =     402.334241 [cm-1]
-     freq (    5) =      13.518533 [THz] =     450.929710 [cm-1]
-     freq (    6) =      13.518533 [THz] =     450.929710 [cm-1]
+     freq (    1) =       3.969057 [THz] =     132.393495 [cm-1]
+     freq (    2) =       3.969057 [THz] =     132.393495 [cm-1]
+     freq (    3) =      12.061677 [THz] =     402.334236 [cm-1]
+     freq (    4) =      12.061677 [THz] =     402.334236 [cm-1]
+     freq (    5) =      13.518530 [THz] =     450.929635 [cm-1]
+     freq (    6) =      13.518530 [THz] =     450.929635 [cm-1]
  **************************************************************************
-
+ 
      Number of q in the star =    3
      List of q in the star:
           1   0.000000000  -1.000000000   0.000000000
@@ -3845,14 +3842,14 @@
        Writing drho for q = (  0.000000  0.000000 -1.000000) on file "drho.-1o2_-1o2_0"
 
      Calculation of q =   -0.5000000  -1.0000000   0.0000000
-
+ 
      G-vector sticks info
      --------------------
      sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
      Sum         349     349    139                 4279     4279    1067
-
+ 
      Using Slab Decomposition
-
+ 
 
      Title: 
      Ph                                                                         
@@ -3955,7 +3952,7 @@
 
      ethr =  1.25E-10,  avg # of iterations =  9.4
 
-     total cpu time spent up to now is        1.9 secs
+     total cpu time spent up to now is        1.4 secs
 
      End of band structure calculation
 
@@ -4132,7 +4129,7 @@
 
      Computing dynamical matrix for 
                     q = (  -0.5000000  -1.0000000   0.0000000 )
-
+ 
       8 Sym.Ops. (no q -> -q+G )
 
 
@@ -4161,7 +4158,7 @@
 
 
      Alpha used in Ewald sum =   1.0000
-     PHONON       :     34.94s CPU     36.35s WALL
+     PHONON       :     27.85s CPU     29.80s WALL
 
 
 
@@ -4169,29 +4166,29 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    36.5 secs   av.it.:   5.7
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  5.993E-06
+      iter #   1 total cpu time :    29.9 secs   av.it.:   5.7
+      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  5.995E-06
 
-      iter #   2 total cpu time :    36.7 secs   av.it.:   9.1
-      thresh= 2.448E-04 alpha_mix =  0.700 |ddv_scf|^2 =  7.390E-06
+      iter #   2 total cpu time :    30.1 secs   av.it.:   9.0
+      thresh= 2.448E-04 alpha_mix =  0.700 |ddv_scf|^2 =  7.395E-06
 
-      iter #   3 total cpu time :    36.8 secs   av.it.:   8.4
-      thresh= 2.719E-04 alpha_mix =  0.700 |ddv_scf|^2 =  8.952E-10
+      iter #   3 total cpu time :    30.2 secs   av.it.:   8.6
+      thresh= 2.448E-04 alpha_mix =  0.700 |ddv_scf|^2 =  8.856E-10
 
-      iter #   4 total cpu time :    37.0 secs   av.it.:   8.8
-      thresh= 2.992E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.570E-11
+      iter #   4 total cpu time :    30.3 secs   av.it.:   8.8
+      thresh= 2.976E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.568E-11
 
-      iter #   5 total cpu time :    37.2 secs   av.it.:   8.4
-      thresh= 5.070E-07 alpha_mix =  0.700 |ddv_scf|^2 =  6.778E-14
+      iter #   5 total cpu time :    30.5 secs   av.it.:   8.5
+      thresh= 5.068E-07 alpha_mix =  0.700 |ddv_scf|^2 =  6.489E-14
 
-      iter #   6 total cpu time :    37.3 secs   av.it.:   8.4
-      thresh= 2.603E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.339E-15
+      iter #   6 total cpu time :    30.6 secs   av.it.:   8.3
+      thresh= 2.547E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.319E-15
 
-      iter #   7 total cpu time :    37.5 secs   av.it.:   8.9
-      thresh= 4.837E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.238E-15
+      iter #   7 total cpu time :    30.8 secs   av.it.:   8.9
+      thresh= 3.632E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.148E-16
 
-      iter #   8 total cpu time :    37.7 secs   av.it.:   8.5
-      thresh= 3.518E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.151E-17
+      iter #   8 total cpu time :    30.9 secs   av.it.:   8.7
+      thresh= 1.071E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.318E-17
 
      End of self-consistent calculation
 
@@ -4202,26 +4199,26 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    37.8 secs   av.it.:   5.6
+      iter #   1 total cpu time :    31.0 secs   av.it.:   5.5
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  3.063E-06
 
-      iter #   2 total cpu time :    37.9 secs   av.it.:   9.1
-      thresh= 1.750E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.138E-06
+      iter #   2 total cpu time :    31.1 secs   av.it.:   9.1
+      thresh= 1.750E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.139E-06
 
-      iter #   3 total cpu time :    38.1 secs   av.it.:   8.6
-      thresh= 1.462E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.034E-10
+      iter #   3 total cpu time :    31.3 secs   av.it.:   8.6
+      thresh= 1.463E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.024E-10
 
-      iter #   4 total cpu time :    38.3 secs   av.it.:   8.6
-      thresh= 1.426E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.297E-11
+      iter #   4 total cpu time :    31.4 secs   av.it.:   8.6
+      thresh= 1.423E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.302E-11
 
-      iter #   5 total cpu time :    38.4 secs   av.it.:   8.6
-      thresh= 3.601E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.005E-14
+      iter #   5 total cpu time :    31.5 secs   av.it.:   8.6
+      thresh= 3.609E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.005E-14
 
-      iter #   6 total cpu time :    38.6 secs   av.it.:   9.2
-      thresh= 1.416E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.303E-16
+      iter #   6 total cpu time :    31.7 secs   av.it.:   9.2
+      thresh= 1.416E-08 alpha_mix =  0.700 |ddv_scf|^2 =  3.061E-16
 
-      iter #   7 total cpu time :    38.8 secs   av.it.:   9.2
-      thresh= 1.518E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.277E-17
+      iter #   7 total cpu time :    31.8 secs   av.it.:   9.2
+      thresh= 1.749E-09 alpha_mix =  0.700 |ddv_scf|^2 =  8.134E-17
 
      End of self-consistent calculation
 
@@ -4232,31 +4229,31 @@
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    38.9 secs   av.it.:   5.8
+      iter #   1 total cpu time :    31.9 secs   av.it.:   5.8
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  3.711E-06
 
-      iter #   2 total cpu time :    39.1 secs   av.it.:   9.2
-      thresh= 1.926E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.661E-06
+      iter #   2 total cpu time :    32.1 secs   av.it.:   9.2
+      thresh= 1.926E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.662E-06
 
-      iter #   3 total cpu time :    39.3 secs   av.it.:   8.6
-      thresh= 1.631E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.811E-10
+      iter #   3 total cpu time :    32.2 secs   av.it.:   8.6
+      thresh= 1.631E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.816E-10
 
-      iter #   4 total cpu time :    39.5 secs   av.it.:   8.8
-      thresh= 1.346E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.162E-11
+      iter #   4 total cpu time :    32.4 secs   av.it.:   8.8
+      thresh= 1.348E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.165E-11
 
-      iter #   5 total cpu time :    39.7 secs   av.it.:   8.6
-      thresh= 4.650E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.059E-14
+      iter #   5 total cpu time :    32.5 secs   av.it.:   8.6
+      thresh= 4.653E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.044E-14
 
-      iter #   6 total cpu time :    39.8 secs   av.it.:   9.2
-      thresh= 1.029E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.165E-16
+      iter #   6 total cpu time :    32.7 secs   av.it.:   9.2
+      thresh= 1.022E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.140E-16
 
-      iter #   7 total cpu time :    40.0 secs   av.it.:   9.2
-      thresh= 1.472E-09 alpha_mix =  0.700 |ddv_scf|^2 =  7.694E-18
+      iter #   7 total cpu time :    32.8 secs   av.it.:   9.2
+      thresh= 1.463E-09 alpha_mix =  0.700 |ddv_scf|^2 =  7.482E-18
 
      End of self-consistent calculation
 
      Convergence has been achieved 
-
+ 
      Number of q in the star =    6
      List of q in the star:
           1  -0.500000000  -1.000000000   0.000000000
@@ -4271,14 +4268,14 @@
      q = (   -0.500000000  -1.000000000   0.000000000 ) 
 
  **************************************************************************
-     freq (    1) =       6.348399 [THz] =     211.759787 [cm-1]
-     freq (    2) =       6.348399 [THz] =     211.759787 [cm-1]
-     freq (    3) =      10.502388 [THz] =     350.321950 [cm-1]
-     freq (    4) =      10.502388 [THz] =     350.321950 [cm-1]
-     freq (    5) =      13.648935 [THz] =     455.279479 [cm-1]
-     freq (    6) =      13.648935 [THz] =     455.279479 [cm-1]
+     freq (    1) =       6.348404 [THz] =     211.759953 [cm-1]
+     freq (    2) =       6.348404 [THz] =     211.759953 [cm-1]
+     freq (    3) =      10.502372 [THz] =     350.321432 [cm-1]
+     freq (    4) =      10.502372 [THz] =     350.321432 [cm-1]
+     freq (    5) =      13.648934 [THz] =     455.279441 [cm-1]
+     freq (    6) =      13.648934 [THz] =     455.279441 [cm-1]
  **************************************************************************
-
+ 
      Number of q in the star =    6
      List of q in the star:
           1  -0.500000000  -1.000000000   0.000000000
@@ -4293,112 +4290,112 @@
        Writing drho for q = (  0.500000  1.000000  0.000000) on file "drho.-1o4_1o2_1o4"
        Writing drho for q = ( -1.000000 -0.500000  0.000000) on file "drho.1o2_-1o4_1o4"
        Writing drho for q = (  0.000000 -0.500000 -1.000000) on file "drho.-1o2_-3o4_-1o4"
-
-     init_run     :      0.06s CPU      0.07s WALL (       7 calls)
-     electrons    :      1.82s CPU      1.87s WALL (       7 calls)
+ 
+     init_run     :      0.09s CPU      0.09s WALL (       7 calls)
+     electrons    :      1.26s CPU      1.31s WALL (       7 calls)
 
      Called by init_run:
      wfcinit      :      0.00s CPU      0.00s WALL (       7 calls)
      potinit      :      0.00s CPU      0.00s WALL (       7 calls)
-     hinit0       :      0.04s CPU      0.05s WALL (       7 calls)
+     hinit0       :      0.06s CPU      0.06s WALL (       7 calls)
 
      Called by electrons:
-     c_bands      :      1.82s CPU      1.86s WALL (       7 calls)
+     c_bands      :      1.26s CPU      1.31s WALL (       7 calls)
      v_of_rho     :      0.00s CPU      0.00s WALL (       8 calls)
 
      Called by c_bands:
-     init_us_2    :      0.25s CPU      0.27s WALL (    8134 calls)
-     cegterg      :      1.53s CPU      1.56s WALL (     292 calls)
+     init_us_2    :      0.26s CPU      0.29s WALL (    8108 calls)
+     cegterg      :      1.04s CPU      1.07s WALL (     292 calls)
 
      Called by *egterg:
-     cdiaghg      :      0.06s CPU      0.06s WALL (    3114 calls)
-     h_psi        :     27.27s CPU     28.13s WALL (   75451 calls)
-     g_psi        :      0.02s CPU      0.02s WALL (    2822 calls)
+     cdiaghg      :      0.10s CPU      0.10s WALL (    3114 calls)
+     h_psi        :     19.52s CPU     20.61s WALL (   75347 calls)
+     g_psi        :      0.01s CPU      0.01s WALL (    2822 calls)
 
      Called by h_psi:
-     h_psi:calbec :      1.08s CPU      1.12s WALL (   75451 calls)
-     vloc_psi     :     24.91s CPU     25.70s WALL (   75451 calls)
-                                        0.00s GPU  (   75451 calls)
-     add_vuspsi   :      1.08s CPU      1.11s WALL (   75451 calls)
+     h_psi:calbec :      0.44s CPU      0.46s WALL (   75347 calls)
+     vloc_psi     :     18.36s CPU     19.39s WALL (   75347 calls)
+                                        0.00s GPU  (   75347 calls)
+     add_vuspsi   :      0.36s CPU      0.39s WALL (   75347 calls)
 
      General routines
-     calbec       :      1.12s CPU      1.16s WALL (   80711 calls)
-     fft          :      0.23s CPU      0.23s WALL (    1157 calls)
-     ffts         :      0.06s CPU      0.07s WALL (    1164 calls)
-     fftw         :     25.99s CPU     26.87s WALL (  664666 calls)
-     davcio       :      0.44s CPU      0.61s WALL (   40191 calls)
-
+     calbec       :      0.39s CPU      0.41s WALL (   80607 calls)
+     fft          :      0.04s CPU      0.04s WALL (    1154 calls)
+     ffts         :      0.03s CPU      0.03s WALL (    1164 calls)
+     fftw         :     16.98s CPU     18.04s WALL (  663008 calls)
+     davcio       :      0.37s CPU      0.47s WALL (   40049 calls)
+ 
      Parallel routines
-
-     PHONON       :     38.46s CPU     40.04s WALL
+ 
+     PHONON       :     30.70s CPU     32.83s WALL
 
      INITIALIZATION: 
      phq_setup    :      0.01s CPU      0.01s WALL (       8 calls)
-     phq_init     :      0.06s CPU      0.06s WALL (       8 calls)
-
-     phq_init     :      0.06s CPU      0.06s WALL (       8 calls)
+     phq_init     :      0.05s CPU      0.06s WALL (       8 calls)
+ 
+     phq_init     :      0.05s CPU      0.06s WALL (       8 calls)
      init_vloc    :      0.01s CPU      0.01s WALL (       8 calls)
      init_us_1    :      0.00s CPU      0.00s WALL (       8 calls)
-     init_us_2    :      0.25s CPU      0.27s WALL (    8134 calls)
-
+     init_us_2    :      0.26s CPU      0.29s WALL (    8108 calls)
+ 
      DYNAMICAL MATRIX:
-     dynmat0      :      0.04s CPU      0.04s WALL (       8 calls)
-     dynmat_us    :      0.03s CPU      0.03s WALL (       8 calls)
+     dynmat0      :      0.03s CPU      0.03s WALL (       8 calls)
+     dynmat_us    :      0.02s CPU      0.02s WALL (       8 calls)
      d2ionq       :      0.00s CPU      0.00s WALL (       8 calls)
-     phqscf       :     35.14s CPU     36.57s WALL (       8 calls)
-     dynmatrix    :      0.00s CPU      0.00s WALL (       8 calls)
-
-     phqscf       :     35.14s CPU     36.57s WALL (       8 calls)
-     solve_linter :     35.03s CPU     36.44s WALL (      32 calls)
-     dfpt_kernel  :     35.27s CPU     36.69s WALL (      33 calls)
-     sth_kernel   :     34.34s CPU     35.56s WALL (     261 calls)
-     h_prec       :      0.04s CPU      0.04s WALL (    6104 calls)
-     apply_dpot_b :      2.51s CPU      2.66s WALL (    6658 calls)
-     ortho        :      0.14s CPU      0.15s WALL (    7630 calls)
-     cgsolve      :     28.23s CPU     29.13s WALL (    7630 calls)
-     incdrhoscf   :      3.18s CPU      3.28s WALL (    7606 calls)
-                                        0.00s GPU  (    7606 calls)
-     dv_of_drho   :      0.09s CPU      0.09s WALL (     375 calls)
-     mix_pot      :      0.13s CPU      0.27s WALL (     261 calls)
-     drhodv       :      0.10s CPU      0.12s WALL (      32 calls)
-     psymdvscf    :      0.66s CPU      0.67s WALL (     261 calls)
-     com_dvloc    :      0.10s CPU      0.11s WALL (    1164 calls)
+     phqscf       :     28.04s CPU     29.94s WALL (       8 calls)
+     dynmatrix    :      0.00s CPU      0.01s WALL (       8 calls)
+ 
+     phqscf       :     28.04s CPU     29.94s WALL (       8 calls)
+     solve_linter :     27.95s CPU     29.81s WALL (      32 calls)
+     dfpt_kernel  :     28.42s CPU     30.30s WALL (      33 calls)
+     sth_kernel   :     25.80s CPU     27.42s WALL (     260 calls)
+     h_prec       :      0.03s CPU      0.04s WALL (    6078 calls)
+     apply_dpot_b :      2.09s CPU      2.30s WALL (    6632 calls)
+     ortho        :      0.08s CPU      0.08s WALL (    7604 calls)
+     cgsolve      :     20.80s CPU     21.98s WALL (    7604 calls)
+     incdrhoscf   :      2.41s CPU      2.59s WALL (    7580 calls)
+                                        0.00s GPU  (    7580 calls)
+     dv_of_drho   :      0.06s CPU      0.06s WALL (     374 calls)
+     mix_pot      :      0.14s CPU      0.24s WALL (     260 calls)
+     drhodv       :      0.08s CPU      0.09s WALL (      32 calls)
+     psymdvscf    :      2.34s CPU      2.38s WALL (     520 calls)
+     com_dvloc    :      0.08s CPU      0.09s WALL (    1164 calls)
                                         0.00s GPU  (    1164 calls)
      addcore      :      0.00s CPU      0.00s WALL (      48 calls)
                                         0.00s GPU  (      48 calls)
-
-     dvqpsi_us    :      0.49s CPU      0.52s WALL (     972 calls)
+ 
+     dvqpsi_us    :      0.42s CPU      0.45s WALL (     972 calls)
                                         0.00s GPU  (     972 calls)
      dvqpsi_us_on :      0.05s CPU      0.06s WALL (     972 calls)
-
-     add_vuspsi   :      1.08s CPU      1.11s WALL (   75451 calls)
-
-
+ 
+     add_vuspsi   :      0.36s CPU      0.39s WALL (   75347 calls)
+ 
+ 
       General routines
-     calbec       :      1.12s CPU      1.16s WALL (   80711 calls)
-     fft          :      0.23s CPU      0.23s WALL (    1157 calls)
-     ffts         :      0.06s CPU      0.07s WALL (    1164 calls)
-     fftw         :     25.99s CPU     26.87s WALL (  664666 calls)
-     davcio       :      0.44s CPU      0.61s WALL (   40191 calls)
-     write_rec    :      0.04s CPU      0.09s WALL (     293 calls)
-
+     calbec       :      0.39s CPU      0.41s WALL (   80607 calls)
+     fft          :      0.04s CPU      0.04s WALL (    1154 calls)
+     ffts         :      0.03s CPU      0.03s WALL (    1164 calls)
+     fftw         :     16.98s CPU     18.04s WALL (  663008 calls)
+     davcio       :      0.37s CPU      0.47s WALL (   40049 calls)
+     write_rec    :      0.06s CPU      0.18s WALL (     292 calls)
+ 
       Additional routines
-     ch_psi       :     27.43s CPU     28.31s WALL (   72045 calls)
-     last         :      1.32s CPU      1.36s WALL (   72045 calls)
-     Hesh         :      0.09s CPU      0.10s WALL (   72045 calls)
-     ch_psi_all_k :      1.17s CPU      1.21s WALL (   72045 calls)
-                                        0.00s GPU  (   72045 calls)
-     h_psi_bgrp   :     27.31s CPU     28.17s WALL (   75451 calls)
-     h_psi        :     27.27s CPU     28.13s WALL (   75451 calls)
-     h_psi:pot    :     27.15s CPU     28.00s WALL (   75451 calls)
-     h_psi:calbec :      1.08s CPU      1.12s WALL (   75451 calls)
-     s_psi_bgrp   :      0.11s CPU      0.12s WALL (  151720 calls)
+     ch_psi       :     20.04s CPU     21.18s WALL (   71941 calls)
+     last         :      1.02s CPU      1.08s WALL (   71941 calls)
+     Hesh         :      0.16s CPU      0.17s WALL (   71941 calls)
+     ch_psi_all_k :      0.73s CPU      0.77s WALL (   71941 calls)
+                                        0.00s GPU  (   71941 calls)
+     h_psi_bgrp   :     19.60s CPU     20.70s WALL (   75347 calls)
+     h_psi        :     19.52s CPU     20.61s WALL (   75347 calls)
+     h_psi:pot    :     19.34s CPU     20.42s WALL (   75347 calls)
+     h_psi:calbec :      0.44s CPU      0.46s WALL (   75347 calls)
+     s_psi_bgrp   :      0.19s CPU      0.20s WALL (  151486 calls)
+ 
+ 
+     PHONON       :     30.70s CPU     32.83s WALL
 
-
-     PHONON       :     38.46s CPU     40.04s WALL
-
-
-   This run was terminated on:   9: 9:13  22Aug2025            
+ 
+   This run was terminated on:  10:49:53   8Dec2026            
 
 =------------------------------------------------------------------------------=
    JOB DONE.

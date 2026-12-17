@@ -6,7 +6,7 @@ w(i)=column(i+5+nat3)
 # multiply the linewidth by 100 (+50 to -50)
 wf=50
 
-file="LW/lw_NK_T300_s10.out"
+file="LW/lw_NK_T300_strt.out"
 set autoscale fix
 unset xtics
 

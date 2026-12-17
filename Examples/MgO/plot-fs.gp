@@ -27,6 +27,6 @@ do for [a=1:nar]{
 }
 
 
-sp 'LW/final_q0_qresolved_T300_s5.out' u 1:2:(0):6 w pm3d not,\
+sp 'LW/final_extrapk_qresolved_T300_s5.0.out' u 1:2:(0):6 w pm3d not,\
     for [i=6:11] 'LW/freq.out' u 2:i:(0) w l lc "black" dt "." not, \
 

@@ -1,0 +1,101 @@
+  Using      4 MPI processes
+ 
+      
+     For 2n+1 calculations of force constants please cite:
+      1. Lorenzo Paulatto, Francesco Mauri, and Michele Lazzeri
+         Phys. Rev. B 87, 214303 (2013)
+      
+     For thermal transport calculations please cite:
+      2. Giorgia Fugallo, Michele Lazzeri, Lorenzo Paulatto, and Francesco Mauri
+         Phys. Rev. B 88, 045430 (2013)
+      3. A. Cepellotti, G. Fugallo, L. Paulatto, M. Lazzeri, F. Mauri, N. Marzari,
+         Nature communications 6 (2015)
+      4. G. Fugallo, A. Cepellotti, L. Paulatto, M. Lazzeri, N. Marzari, F. Mauri,
+         Nano letters 14 (11), 6109-6114 (2014)
+      5. M. Simoncelli, N. Marzari, F. Mauri, Unified theory of thermal transport in crystals and glasses,
+         Nature Physics 15 (8), 809-813 (2019)
+      6. M. Simoncelli, N. Marzari, F. Mauri,
+         Wigner formulation of thermal transport in solids, Phys. Rev. X 12, 041011 (2022)
+      
+     For spectral function calculations also cite:
+      7. Lorenzo Paulatto, Ion Errea, Matteo Calandra, and Francesco Mauri,
+         Phys. Rev. B 91, 054304 (2015)
+ 
+  Reading input file 'input.R2Q'
+  merging with command line arguments
+ &R2QINPUT
+ CALCULATION     = freq            ,
+ OUTDIR  = ./LW                                                                                                                      
+                                                                                                                                     
+   ,
+ PREFIX  = freq                                                                                                                      
+                                                                                                                                     
+   ,
+ FILE_MAT2       = ./mat2R                                                                                                           
+                                                                                                                                     
+           ,
+ ASR2    = simple  ,
+ NQ      =          -1,
+ SORT_FREQ       = overlap  ,
+ NE      =          -1,
+ DE      =   1.00000000000000     ,
+ E0      =  0.000000000000000E+000,
+ SIGMA_E =  -1.00000000000000     ,
+ NK      = 3*1,
+ NCONF   =          -1,
+ GRID_TYPE       = simple      ,
+ XK0     = 3*0.000000000000000E+000  ,
+ ISOTOPIC_DISORDER       = F,
+ CASIMIR_SCATTERING      = F,
+ SAMPLE_LENGTH_AU        =  -1.00000000000000     ,
+ SAMPLE_LENGTH_MU        =  -1.00000000000000     ,
+ SAMPLE_LENGTH_MM        =  -1.00000000000000     ,
+ SAMPLE_DIR      = 3*0.000000000000000E+000  ,
+ PRINT_DYNMAT    = F,
+ PRINT_VELOCITY  = F,
+ PRINT_NEUTRON_CS        = F,
+ PRINT_GRUNEISEN = F,
+ PRINT_KLEMENS   = F,
+ FILE_MAT2_PLUS  = ///                                                                                                               
+                                                                                                                                     
+           ,
+ FILE_MAT2_MINUS = ///                                                                                                               
+                                                                                                                                     
+           ,
+ FILE_MAT2_FINAL = ///                                                                                                               
+                                                                                                                                     
+           
+ /
+ ** Reading FC2 file: ./mat2R
+     alat (bohr)    7.984849
+     tpiba (1/bohr)    0.786888
+     at_1 = (   -0.500000    0.000000    0.500000 )
+     at_2 = (    0.000000    0.500000    0.500000 )
+     at_3 = (   -0.500000    0.500000    0.000000 )
+     bg_1 = (   -1.000000   -1.000000    1.000000 )
+     bg_2 = (    1.000000    1.000000    1.000000 )
+     bg_3 = (   -1.000000    1.000000   -1.000000 )
+     volume (bohr^3)  127.274119
+ Original FC2 grid:           4           4           4
+ Reading : done.
+ Memory used :            0 Mb
+ calculation: freq            full            
+ Reading QPOINTS
+  Path point    1:        0.000000
+  Path point    2:        1.000000
+  Path turning point:     1.000000
+  Path point    3:        2.000000
+  Path turning point:     2.000000
+  Path point    4:        3.414214
+  Path turning point:     3.414214
+  Path point    5:        4.280239
+  Read   5 lines, set-up    111 q-points, cartesian coordinates
+ 
+  Note: q-point and path length in units of 2pi/alat, conversion to bohr^-1:   0.78688845
+  Note: phonons are in cm^-1, conversion to Rydberg:   0.91126705E-5  to THz:  0.02997925
+  Note: q-point and path length in units of 2pi/alat, conversion to bohr^-1:   0.78688845
+  Note: phonons are in cm^-1, conversion to Rydberg:   0.91126705E-5  to THz:  0.02997925
+  Note: q-point and path length in units of 2pi/alat, conversion to bohr^-1:   0.78688845
+  Note: phonons are in cm^-1, conversion to Rydberg:   0.91126705E-5  to THz:  0.02997925
+  Note: q-point and path length in units of 2pi/alat, conversion to bohr^-1:   0.78688845
+  Note: phonons are in cm^-1, conversion to Rydberg:   0.91126705E-5  to THz:  0.02997925

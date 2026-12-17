@@ -12,16 +12,16 @@ pref=" mpirun -np 4 "
 post=" -npool 2"
 
 echo "pw calculation"
-$pref $bin/pw.x $post -in pw.in > pw.out 
+$pref $bin/pw.x $post -in pw.in > pw.out
 
 echo "ph calculation"
-$pref $bin/ph.x $post -in ph.in > ph.out 
+$pref $bin/ph.x $post -in ph.in > ph.out
 
 echo "d3 calculation"
-$pref $bin/d3q.x $post -in d3q.in > d3q.out 
+$pref $bin/d3q.x $post -in d3q.in > d3q.out
 
 echo "computing 2-body force constants"
-$bin/d3_q2r.x < q2r.in > d3_q2r.out
+$bin/d3_q2r.x -d FILDYN/dyn  > d3_q2r.out
 
 echo "computing 3-body force constants"
 ls FILD3DYN/anh* | $bin/d3_qq2rr.x 2 2 2 -o mat3R > d3_qq2rr.out
@@ -37,8 +37,10 @@ $pref $bin/d3_lw.x -in input.SPF > output.SPF
 gnuplot -persist plot-spf.gp
 
 echo "doing final state calculation"
-$pref $bin/d3_lw.x -in input.FS> output.FS
-gnuplot -persist plot-fs1.gp
+$pref $bin/d3_lw.x -in input.FSo> output.FSo
+$pref $bin/d3_lw.x -in input.FSa> output.FSa
+gnuplot -persist plot-fs1o.gp
+gnuplot -persist plot-fs1a.gp
 
 echo "computing phonon dispersion"
 $pref $bin/d3_r2q.x > output.R2Q

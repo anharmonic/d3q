@@ -18,7 +18,7 @@ echo "Skipped... because it takes too much time."
 echo "Copying the dynamical matrices from reference"
 cp reference/dyn* .
 
-echo "produing force constants"
+echo "producing force constants"
 $bin/d3_q2r.x -f 0 -o matIN.periodic -d dyn > q2r.out1
 $bin/d3_q2r.x -f 2 -o matIN.centered -d dyn > q2r.out2
 

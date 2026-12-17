@@ -36,7 +36,7 @@ for dir in $dirs; do
         # handle special cases
         sed '/@\/cineca\/prod\/hpm\/include\/f_hpm.h@/d' \
             make.depend > make.depend.tmp
-        sed '/@iso_c_binding@/d;/@ifcore@/d;/@iso_fortran_env@/d;/@fft_scalar@/d' make.depend.tmp |grep -v "[.][.]" > make.depend
+        sed '/@iso_c_binding@/d;/@ifcore@/d;/@iso_fortran_env@/d;/@fft_scalar@/d;/@fft_param@/d;/@fftw3.f03@/d' make.depend.tmp |grep -v "[.][.]" > make.depend
 
 #        if test "$DIR" = "Modules"
 #        then

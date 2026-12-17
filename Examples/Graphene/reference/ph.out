@@ -1,5 +1,5 @@
 
-     Program PHONON v.7.5 starts on  8Jun2026 at 11:55:19 
+     Program PHONON v.7.5 starts on 17Dec2026 at  9:34:24 
 
      This program is part of the open-source Quantum ESPRESSO suite
      for quantum simulation of materials; please cite
@@ -13,14 +13,14 @@
      Parallel version (MPI), running on     4 processors
 
      MPI processes distributed on     1 nodes
-     896 MiB available memory on the printing compute node when the environment starts
-
+     534 MiB available memory on the printing compute node when the environment starts
+ 
      Reading input from ph.in
 
      Reading xml data from directory:
 
      /home/lorenzo/espresso/D3Q/Examples/Graphene/TMP/gene.save/
-
+ 
      K-points division:     npool     =       2
      R & G space division:  proc/nbgrp/npool/nimage =       2
      Subspace diagonalization in iterative solution of the eigenvalue problem:
@@ -34,16 +34,16 @@
      Any further DFT definition will be discarded
      Please, verify this is what you really want
 
-
+ 
      Parallelization info
      --------------------
      sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
      Min         210     210     60                10060    10060    1678
      Max         211     211     61                10065    10065    1687
      Sum         421     421    121                20125    20125    3365
-
+ 
      Using Slab Decomposition
-
+ 
      Reading collected, re-writing distributed wavefunctions in /home/lorenzo/espresso/D3Q/Examples/Graphene/TMP/
 
 
@@ -93,9 +93,9 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
                a(3) = (  0.0000  0.0000  3.0000 )  
 
      reciprocal axes: (cart. coord. in units 2 pi/alat)
-               b(1) = (  1.0000  0.5774 -0.0000 )  
+               b(1) = (  1.0000  0.5774  0.0000 )  
                b(2) = (  0.0000  1.1547  0.0000 )  
-               b(3) = (  0.0000 -0.0000  0.3333 )  
+               b(3) = (  0.0000  0.0000  0.3333 )  
 
 
      Atoms inside the unit cell: 
@@ -108,7 +108,7 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
 
      Computing dynamical matrix for 
                     q = (   0.0000000   0.0000000   0.0000000 )
-
+ 
      25 Sym.Ops. (with q -> -q+G )
 
 
@@ -143,62 +143,62 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
 
 
      Alpha used in Ewald sum =   2.8000
-     PHONON       :      0.16s CPU      0.18s WALL
+     PHONON       :      0.07s CPU      0.10s WALL
 
 
 
      Representation #   1 mode #   1
 
      Self-consistent Calculation
-
+ 
      Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00     0.0000E+00
 
-      iter #   1 total cpu time :     0.3 secs   av.it.:   3.4
+      iter #   1 total cpu time :     0.2 secs   av.it.:   3.4
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  8.138E-08
-
+ 
      Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00     0.0000E+00
 
-      iter #   2 total cpu time :     0.5 secs   av.it.:   6.4
+      iter #   2 total cpu time :     0.4 secs   av.it.:   6.4
       thresh= 2.853E-05 alpha_mix =  0.700 |ddv_scf|^2 =  5.739E-09
-
+ 
      Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00     0.0000E+00
 
-      iter #   3 total cpu time :     0.6 secs   av.it.:   5.7
+      iter #   3 total cpu time :     0.5 secs   av.it.:   5.7
       thresh= 7.576E-06 alpha_mix =  0.700 |ddv_scf|^2 =  5.724E-10
-
+ 
      Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00     0.0000E+00
 
       iter #   4 total cpu time :     0.7 secs   av.it.:   5.5
       thresh= 2.392E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.501E-11
-
+ 
      Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00     0.0000E+00
 
-      iter #   5 total cpu time :     0.9 secs   av.it.:   5.3
+      iter #   5 total cpu time :     0.8 secs   av.it.:   5.3
       thresh= 3.874E-07 alpha_mix =  0.700 |ddv_scf|^2 =  5.476E-13
-
+ 
      Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00     0.0000E+00
 
-      iter #   6 total cpu time :     1.0 secs   av.it.:   4.0
+      iter #   6 total cpu time :     0.9 secs   av.it.:   4.0
       thresh= 7.400E-08 alpha_mix =  0.700 |ddv_scf|^2 =  4.410E-14
-
+ 
      Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00     0.0000E+00
 
-      iter #   7 total cpu time :     1.2 secs   av.it.:   4.4
+      iter #   7 total cpu time :     1.0 secs   av.it.:   4.4
       thresh= 2.100E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.210E-15
-
+ 
      Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00     0.0000E+00
 
-      iter #   8 total cpu time :     1.3 secs   av.it.:   4.0
+      iter #   8 total cpu time :     1.2 secs   av.it.:   4.0
       thresh= 3.479E-09 alpha_mix =  0.700 |ddv_scf|^2 =  5.906E-17
-
+ 
      Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00     0.0000E+00
 
-      iter #   9 total cpu time :     1.4 secs   av.it.:   3.0
+      iter #   9 total cpu time :     1.3 secs   av.it.:   3.0
       thresh= 7.685E-10 alpha_mix =  0.700 |ddv_scf|^2 =  1.765E-18
-
+ 
      Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00     0.0000E+00
 
-      iter #  10 total cpu time :     1.5 secs   av.it.:   4.5
+      iter #  10 total cpu time :     1.4 secs   av.it.:   4.5
       thresh= 1.328E-10 alpha_mix =  0.700 |ddv_scf|^2 =  8.455E-21
 
      End of self-consistent calculation
@@ -209,54 +209,54 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
      Representation #   2 modes #   2   3
 
      Self-consistent Calculation
+ 
+     Pert. #  1: Fermi energy shift (Ry) =    -2.0238E-17    -1.7241E-37
+     Pert. #  2: Fermi energy shift (Ry) =     2.3130E-18    -3.1347E-38
 
-     Pert. #  1: Fermi energy shift (Ry) =     1.5902E-17     4.3101E-38
-     Pert. #  2: Fermi energy shift (Ry) =    -1.3010E-18    -1.9592E-38
-
-      iter #   1 total cpu time :     1.8 secs   av.it.:   3.8
+      iter #   1 total cpu time :     1.7 secs   av.it.:   3.8
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.895E-07
+ 
+     Pert. #  1: Fermi energy shift (Ry) =     9.2519E-18    -9.1835E-41
+     Pert. #  2: Fermi energy shift (Ry) =     5.7824E-18     6.1224E-41
 
-     Pert. #  1: Fermi energy shift (Ry) =    -1.8359E-17    -1.5306E-41
-     Pert. #  2: Fermi energy shift (Ry) =    -4.3368E-19     0.0000E+00
-
-      iter #   2 total cpu time :     2.1 secs   av.it.:   6.8
+      iter #   2 total cpu time :     1.9 secs   av.it.:   6.8
       thresh= 4.354E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.084E-09
+ 
+     Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00     7.6530E-41
+     Pert. #  2: Fermi energy shift (Ry) =    -5.7824E-19    -8.4183E-41
 
-     Pert. #  1: Fermi energy shift (Ry) =     4.1922E-18     1.5306E-41
-     Pert. #  2: Fermi energy shift (Ry) =     2.8912E-19    -3.8265E-41
-
-      iter #   3 total cpu time :     2.4 secs   av.it.:   6.6
+      iter #   3 total cpu time :     2.2 secs   av.it.:   6.6
       thresh= 3.293E-06 alpha_mix =  0.700 |ddv_scf|^2 =  9.469E-11
+ 
+     Pert. #  1: Fermi energy shift (Ry) =     4.6259E-18    -3.8265E-42
+     Pert. #  2: Fermi energy shift (Ry) =     4.0477E-18     3.8265E-42
 
-     Pert. #  1: Fermi energy shift (Ry) =     6.3607E-18    -1.2077E-41
-     Pert. #  2: Fermi energy shift (Ry) =     2.7466E-18     2.9296E-42
+      iter #   4 total cpu time :     2.4 secs   av.it.:   6.0
+      thresh= 9.731E-07 alpha_mix =  0.700 |ddv_scf|^2 =  9.029E-15
+ 
+     Pert. #  1: Fermi energy shift (Ry) =     9.8301E-18     3.8265E-42
+     Pert. #  2: Fermi energy shift (Ry) =     2.3130E-18     6.6963E-42
 
-      iter #   4 total cpu time :     2.7 secs   av.it.:   6.0
-      thresh= 9.731E-07 alpha_mix =  0.700 |ddv_scf|^2 =  9.031E-15
+      iter #   5 total cpu time :     2.7 secs   av.it.:   8.2
+      thresh= 9.502E-09 alpha_mix =  0.700 |ddv_scf|^2 =  4.825E-16
+ 
+     Pert. #  1: Fermi energy shift (Ry) =     1.7347E-17     3.8265E-42
+     Pert. #  2: Fermi energy shift (Ry) =     4.6259E-18     6.6963E-42
 
-     Pert. #  1: Fermi energy shift (Ry) =     2.1684E-18    -7.8921E-42
-     Pert. #  2: Fermi energy shift (Ry) =     2.8912E-18     2.0328E-42
+      iter #   6 total cpu time :     3.0 secs   av.it.:   6.5
+      thresh= 2.197E-09 alpha_mix =  0.700 |ddv_scf|^2 =  3.698E-18
+ 
+     Pert. #  1: Fermi energy shift (Ry) =     6.3607E-18    -3.8265E-42
+     Pert. #  2: Fermi energy shift (Ry) =     1.1565E-18     8.6096E-42
 
-      iter #   5 total cpu time :     3.0 secs   av.it.:   8.2
-      thresh= 9.503E-09 alpha_mix =  0.700 |ddv_scf|^2 =  4.819E-16
+      iter #   7 total cpu time :     3.3 secs   av.it.:   7.2
+      thresh= 1.923E-10 alpha_mix =  0.700 |ddv_scf|^2 =  1.311E-20
+ 
+     Pert. #  1: Fermi energy shift (Ry) =     4.0477E-18    -3.8265E-42
+     Pert. #  2: Fermi energy shift (Ry) =    -2.3130E-18     8.6096E-42
 
-     Pert. #  1: Fermi energy shift (Ry) =    -6.0715E-18    -1.9491E-41
-     Pert. #  2: Fermi energy shift (Ry) =    -4.3368E-19     3.4677E-42
-
-      iter #   6 total cpu time :     3.3 secs   av.it.:   6.5
-      thresh= 2.195E-09 alpha_mix =  0.700 |ddv_scf|^2 =  3.727E-18
-
-     Pert. #  1: Fermi energy shift (Ry) =     1.6046E-17    -1.9491E-41
-     Pert. #  2: Fermi energy shift (Ry) =     2.7466E-18     3.4677E-42
-
-      iter #   7 total cpu time :     3.6 secs   av.it.:   7.2
-      thresh= 1.931E-10 alpha_mix =  0.700 |ddv_scf|^2 =  1.415E-20
-
-     Pert. #  1: Fermi energy shift (Ry) =     4.7705E-18    -1.9491E-41
-     Pert. #  2: Fermi energy shift (Ry) =     7.2280E-19     3.4677E-42
-
-      iter #   8 total cpu time :     3.9 secs   av.it.:   8.0
-      thresh= 1.190E-11 alpha_mix =  0.700 |ddv_scf|^2 =  3.308E-22
+      iter #   8 total cpu time :     3.6 secs   av.it.:   8.1
+      thresh= 1.145E-11 alpha_mix =  0.700 |ddv_scf|^2 =  3.376E-22
 
      End of self-consistent calculation
 
@@ -266,70 +266,70 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
      Representation #   3 mode #   4
 
      Self-consistent Calculation
+ 
+     Pert. #  1: Fermi energy shift (Ry) =    -1.7647E-23    -1.9592E-39
 
-     Pert. #  1: Fermi energy shift (Ry) =    -1.7647E-23    -9.7958E-40
-
-      iter #   1 total cpu time :     4.1 secs   av.it.:   4.2
+      iter #   1 total cpu time :     3.7 secs   av.it.:   4.2
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.172E-04
+ 
+     Pert. #  1: Fermi energy shift (Ry) =     7.0586E-23     7.8366E-39
 
-     Pert. #  1: Fermi energy shift (Ry) =    -7.0586E-23     3.9183E-39
-
-      iter #   2 total cpu time :     4.3 secs   av.it.:   5.6
+      iter #   2 total cpu time :     3.8 secs   av.it.:   5.6
       thresh= 1.083E-03 alpha_mix =  0.700 |ddv_scf|^2 =  1.016E-04
+ 
+     Pert. #  1: Fermi energy shift (Ry) =    -1.4117E-22    -6.2693E-38
 
-     Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00    -3.1347E-38
-
-      iter #   3 total cpu time :     4.4 secs   av.it.:   5.1
+      iter #   3 total cpu time :     4.0 secs   av.it.:   5.1
       thresh= 1.008E-03 alpha_mix =  0.700 |ddv_scf|^2 =  1.199E-06
+ 
+     Pert. #  1: Fermi energy shift (Ry) =     1.1029E-24    -4.8979E-40
 
-     Pert. #  1: Fermi energy shift (Ry) =     1.1029E-24    -2.4489E-40
-
-      iter #   4 total cpu time :     4.5 secs   av.it.:   5.1
+      iter #   4 total cpu time :     4.1 secs   av.it.:   5.1
       thresh= 1.095E-04 alpha_mix =  0.700 |ddv_scf|^2 =  3.015E-09
+ 
+     Pert. #  1: Fermi energy shift (Ry) =    -6.8932E-26    -4.8979E-40
 
-     Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00    -2.4489E-40
-
-      iter #   5 total cpu time :     4.7 secs   av.it.:   4.9
+      iter #   5 total cpu time :     4.2 secs   av.it.:   4.9
       thresh= 5.491E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.392E-10
+ 
+     Pert. #  1: Fermi energy shift (Ry) =    -3.4466E-26     6.1224E-41
 
-     Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00     3.0612E-41
-
-      iter #   6 total cpu time :     4.8 secs   av.it.:   4.7
+      iter #   6 total cpu time :     4.4 secs   av.it.:   4.7
       thresh= 1.547E-06 alpha_mix =  0.700 |ddv_scf|^2 =  3.946E-12
+ 
+     Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00     1.5306E-41
 
-     Pert. #  1: Fermi energy shift (Ry) =     8.4145E-30     7.6530E-42
-
-      iter #   7 total cpu time :     5.0 secs   av.it.:   6.0
+      iter #   7 total cpu time :     4.5 secs   av.it.:   6.0
       thresh= 1.987E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.844E-13
+ 
+     Pert. #  1: Fermi energy shift (Ry) =    -8.6165E-27    -3.8265E-42
 
-     Pert. #  1: Fermi energy shift (Ry) =     8.6165E-27    -1.9132E-42
-
-      iter #   8 total cpu time :     5.1 secs   av.it.:   5.0
+      iter #   8 total cpu time :     4.6 secs   av.it.:   5.0
       thresh= 5.333E-08 alpha_mix =  0.700 |ddv_scf|^2 =  7.177E-16
+ 
+     Pert. #  1: Fermi energy shift (Ry) =    -1.7233E-26    -1.9132E-42
 
-     Pert. #  1: Fermi energy shift (Ry) =     1.7233E-26    -9.5662E-43
-
-      iter #   9 total cpu time :     5.3 secs   av.it.:   6.3
+      iter #   9 total cpu time :     4.8 secs   av.it.:   6.3
       thresh= 2.679E-09 alpha_mix =  0.700 |ddv_scf|^2 =  7.296E-17
+ 
+     Pert. #  1: Fermi energy shift (Ry) =    -1.7233E-26    -1.9132E-42
 
-     Pert. #  1: Fermi energy shift (Ry) =     1.7233E-26    -9.5662E-43
-
-      iter #  10 total cpu time :     5.4 secs   av.it.:   5.1
+      iter #  10 total cpu time :     4.9 secs   av.it.:   5.1
       thresh= 8.542E-10 alpha_mix =  0.700 |ddv_scf|^2 =  4.118E-19
+ 
+     Pert. #  1: Fermi energy shift (Ry) =     1.7233E-26    -1.9132E-42
 
-     Pert. #  1: Fermi energy shift (Ry) =     1.7233E-26    -9.5662E-43
-
-      iter #  11 total cpu time :     5.6 secs   av.it.:   6.4
+      iter #  11 total cpu time :     5.0 secs   av.it.:   6.4
       thresh= 6.417E-11 alpha_mix =  0.700 |ddv_scf|^2 =  6.658E-20
+ 
+     Pert. #  1: Fermi energy shift (Ry) =     1.7233E-26    -1.9132E-42
 
-     Pert. #  1: Fermi energy shift (Ry) =    -1.7233E-26    -9.5662E-43
-
-      iter #  12 total cpu time :     5.7 secs   av.it.:   4.9
+      iter #  12 total cpu time :     5.2 secs   av.it.:   4.9
       thresh= 2.580E-11 alpha_mix =  0.700 |ddv_scf|^2 =  1.664E-20
+ 
+     Pert. #  1: Fermi energy shift (Ry) =    -1.7233E-26    -1.9132E-42
 
-     Pert. #  1: Fermi energy shift (Ry) =     1.7233E-26    -9.5662E-43
-
-      iter #  13 total cpu time :     5.9 secs   av.it.:   3.7
+      iter #  13 total cpu time :     5.3 secs   av.it.:   3.7
       thresh= 1.290E-11 alpha_mix =  0.700 |ddv_scf|^2 =  1.980E-21
 
      End of self-consistent calculation
@@ -340,59 +340,59 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
      Representation #   4 modes #   5   6
 
      Self-consistent Calculation
+ 
+     Pert. #  1: Fermi energy shift (Ry) =     5.6469E-22     4.0124E-36
+     Pert. #  2: Fermi energy shift (Ry) =    -5.6469E-22     0.0000E+00
 
-     Pert. #  1: Fermi energy shift (Ry) =    -4.2352E-22    -4.0124E-36
-     Pert. #  2: Fermi energy shift (Ry) =     7.7645E-22    -2.0062E-36
+      iter #   1 total cpu time :     5.5 secs   av.it.:   3.6
+      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  4.247E-08
+ 
+     Pert. #  1: Fermi energy shift (Ry) =     1.7233E-26     1.1755E-38
+     Pert. #  2: Fermi energy shift (Ry) =    -1.7233E-26     0.0000E+00
 
-      iter #   1 total cpu time :     6.1 secs   av.it.:   3.6
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  4.248E-08
+      iter #   2 total cpu time :     5.8 secs   av.it.:   6.8
+      thresh= 2.061E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.256E-09
+ 
+     Pert. #  1: Fermi energy shift (Ry) =    -4.3082E-27     9.7958E-40
+     Pert. #  2: Fermi energy shift (Ry) =     0.0000E+00     4.8979E-40
 
-     Pert. #  1: Fermi energy shift (Ry) =     5.1699E-26     1.8367E-40
-     Pert. #  2: Fermi energy shift (Ry) =     5.1699E-26    -1.5306E-39
+      iter #   3 total cpu time :     6.0 secs   av.it.:   6.4
+      thresh= 3.543E-06 alpha_mix =  0.700 |ddv_scf|^2 =  7.466E-11
+ 
+     Pert. #  1: Fermi energy shift (Ry) =    -1.2925E-26     1.2245E-39
+     Pert. #  2: Fermi energy shift (Ry) =    -6.0315E-26     4.8979E-40
 
-      iter #   2 total cpu time :     6.4 secs   av.it.:   6.7
-      thresh= 2.061E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.255E-09
+      iter #   4 total cpu time :     6.3 secs   av.it.:   5.8
+      thresh= 8.640E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.371E-14
+ 
+     Pert. #  1: Fermi energy shift (Ry) =    -6.4623E-27     3.8265E-41
+     Pert. #  2: Fermi energy shift (Ry) =     8.6165E-27    -1.5306E-41
 
-     Pert. #  1: Fermi energy shift (Ry) =    -1.3786E-25    -4.8979E-40
-     Pert. #  2: Fermi energy shift (Ry) =     3.4466E-26    -1.2245E-40
+      iter #   5 total cpu time :     6.6 secs   av.it.:   7.7
+      thresh= 1.540E-08 alpha_mix =  0.700 |ddv_scf|^2 =  7.458E-16
+ 
+     Pert. #  1: Fermi energy shift (Ry) =    -1.2925E-26     1.7219E-41
+     Pert. #  2: Fermi energy shift (Ry) =     4.3082E-27    -1.5306E-41
 
-      iter #   3 total cpu time :     6.7 secs   av.it.:   6.4
-      thresh= 3.543E-06 alpha_mix =  0.700 |ddv_scf|^2 =  7.467E-11
+      iter #   6 total cpu time :     6.8 secs   av.it.:   6.0
+      thresh= 2.731E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.660E-17
+ 
+     Pert. #  1: Fermi energy shift (Ry) =    -6.4623E-27     1.7219E-41
+     Pert. #  2: Fermi energy shift (Ry) =     2.1541E-26    -1.5306E-41
 
-     Pert. #  1: Fermi energy shift (Ry) =     6.8932E-26    -3.6734E-40
-     Pert. #  2: Fermi energy shift (Ry) =     0.0000E+00    -1.2245E-40
+      iter #   7 total cpu time :     7.1 secs   av.it.:   7.2
+      thresh= 4.075E-10 alpha_mix =  0.700 |ddv_scf|^2 =  1.367E-19
+ 
+     Pert. #  1: Fermi energy shift (Ry) =    -1.2925E-26     1.7219E-41
+     Pert. #  2: Fermi energy shift (Ry) =     1.2925E-26    -1.5306E-41
 
-      iter #   4 total cpu time :     6.9 secs   av.it.:   5.8
-      thresh= 8.641E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.298E-14
-
-     Pert. #  1: Fermi energy shift (Ry) =     8.6165E-27    -3.8265E-42
-     Pert. #  2: Fermi energy shift (Ry) =    -1.2925E-26    -3.8265E-42
-
-      iter #   5 total cpu time :     7.3 secs   av.it.:   7.7
-      thresh= 1.516E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.018E-15
-
-     Pert. #  1: Fermi energy shift (Ry) =     8.6165E-27     1.5306E-41
-     Pert. #  2: Fermi energy shift (Ry) =    -1.2925E-26    -1.5306E-41
-
-      iter #   6 total cpu time :     7.5 secs   av.it.:   6.1
-      thresh= 3.191E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.281E-17
-
-     Pert. #  1: Fermi energy shift (Ry) =     1.2925E-26     1.5306E-41
-     Pert. #  2: Fermi energy shift (Ry) =    -8.6165E-27    -1.5306E-41
-
-      iter #   7 total cpu time :     7.8 secs   av.it.:   7.0
-      thresh= 4.776E-10 alpha_mix =  0.700 |ddv_scf|^2 =  4.938E-19
-
-     Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00     1.5306E-41
-     Pert. #  2: Fermi energy shift (Ry) =    -1.2925E-26    -1.5306E-41
-
-      iter #   8 total cpu time :     8.1 secs   av.it.:   5.4
-      thresh= 7.027E-11 alpha_mix =  0.700 |ddv_scf|^2 =  5.690E-21
+      iter #   8 total cpu time :     7.4 secs   av.it.:   6.7
+      thresh= 3.697E-11 alpha_mix =  0.700 |ddv_scf|^2 =  3.496E-21
 
      End of self-consistent calculation
 
      Convergence has been achieved 
-
+ 
      Number of q in the star =    1
      List of q in the star:
           1   0.000000000   0.000000000   0.000000000
@@ -402,37 +402,37 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
      q = (    0.000000000   0.000000000   0.000000000 ) 
 
  **************************************************************************
-     freq (    1) =      -0.238500 [THz] =      -7.955499 [cm-1]
-     freq (    2) =       1.879932 [THz] =      62.707778 [cm-1]
-     freq (    3) =       1.879932 [THz] =      62.707778 [cm-1]
-     freq (    4) =      27.550678 [THz] =     918.991700 [cm-1]
-     freq (    5) =      45.293072 [THz] =    1510.814269 [cm-1]
-     freq (    6) =      45.293072 [THz] =    1510.814269 [cm-1]
+     freq (    1) =      -0.246097 [THz] =      -8.208904 [cm-1]
+     freq (    2) =       1.879956 [THz] =      62.708574 [cm-1]
+     freq (    3) =       1.879956 [THz] =      62.708574 [cm-1]
+     freq (    4) =      27.550714 [THz] =     918.992914 [cm-1]
+     freq (    5) =      45.292848 [THz] =    1510.806790 [cm-1]
+     freq (    6) =      45.292848 [THz] =    1510.806790 [cm-1]
  **************************************************************************
 
      Mode symmetry, D_6h(6/mmm) point group:
 
-     freq (   1-   1) =         -8.0  [cm-1]   --> A_2u            I  
+     freq (   1-   1) =         -8.2  [cm-1]   --> A_2u            I  
      freq (   2-   3) =         62.7  [cm-1]   --> E_1u            I  
      freq (   4-   4) =        919.0  [cm-1]   --> B_1g               
      freq (   5-   6) =       1510.8  [cm-1]   --> E_2g            R  
-
+ 
      Number of q in the star =    1
      List of q in the star:
           1   0.000000000   0.000000000   0.000000000
        Writing drho for q = (  0.000000  0.000000  0.000000) on file "drho_rot.0_0_0"
 
      Calculation of q =    0.0000000  -0.5773503   0.0000000
-
+ 
      Parallelization info
      --------------------
      sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
      Min         210     210     75                10060    10060    2109
      Max         211     211     76                10065    10065    2116
      Sum         421     421    151                20125    20125    4225
-
+ 
      Using Slab Decomposition
-
+ 
 
      Title: 
      graphene for phonons                                                       
@@ -459,9 +459,9 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
                a(3) = (   0.000000   0.000000   3.000000 )  
 
      reciprocal axes: (cart. coord. in units 2 pi/alat)
-               b(1) = (  1.000000  0.577350 -0.000000 )  
+               b(1) = (  1.000000  0.577350  0.000000 )  
                b(2) = (  0.000000  1.154701  0.000000 )  
-               b(3) = (  0.000000 -0.000000  0.333333 )  
+               b(3) = (  0.000000  0.000000  0.333333 )  
 
 
      PseudoPot. # 1 for C  read from file:
@@ -517,7 +517,7 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
         k(   26) = (  -0.3750000  -0.7938566   0.0000000), wk =   0.0000000
         k(   27) = (   0.5000000   0.2886751   0.0000000), wk =   0.0625000
         k(   28) = (   0.5000000  -0.2886751   0.0000000), wk =   0.0000000
-        k(   29) = (   0.2500000   0.0000000   0.0000000), wk =   0.0625000
+        k(   29) = (   0.2500000  -0.0000000   0.0000000), wk =   0.0625000
         k(   30) = (   0.2500000  -0.5773503   0.0000000), wk =   0.0000000
         k(   31) = (  -0.2500000  -0.2886751   0.0000000), wk =   0.1250000
         k(   32) = (  -0.2500000  -0.8660254   0.0000000), wk =   0.0000000
@@ -527,7 +527,7 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
         k(   36) = (  -0.3750000  -0.9381942   0.0000000), wk =   0.0000000
         k(   37) = (   0.5000000  -0.1443376   0.0000000), wk =   0.1250000
         k(   38) = (   0.5000000  -0.7216878   0.0000000), wk =   0.0000000
-        k(   39) = (   0.5000000   0.0000000   0.0000000), wk =   0.0625000
+        k(   39) = (   0.5000000  -0.0000000   0.0000000), wk =   0.0625000
         k(   40) = (   0.5000000  -0.5773503   0.0000000), wk =   0.0000000
         k(   41) = (  -0.3750000  -0.5051815   0.0000000), wk =   0.1250000
         k(   42) = (  -0.3750000  -1.0825318   0.0000000), wk =   0.0000000
@@ -548,7 +548,7 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
 
      ethr =  1.25E-10,  avg # of iterations = 15.4
 
-     total cpu time spent up to now is        1.3 secs
+     total cpu time spent up to now is        0.9 secs
 
      End of band structure calculation
 
@@ -664,7 +664,7 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
 
    -13.1265 -12.1935  -5.2978  -1.2905   2.8237   8.9221  11.8088  11.9440
 
-          k = 0.2500 0.0000 0.0000 (  2508 PWs)   bands (ev):
+          k = 0.2500-0.0000 0.0000 (  2508 PWs)   bands (ev):
 
    -17.4078  -5.3659  -5.0257  -3.9930   5.2608   8.6742   9.6021  10.5157
 
@@ -704,7 +704,7 @@ Possibly too few bands at point    3   0.00000   0.28868   0.00000
 
    -13.8109 -10.9026  -6.3149  -1.5053   3.4101  10.3203  10.5499  12.9465
 
-          k = 0.5000 0.0000 0.0000 (  2542 PWs)   bands (ev):
+          k = 0.5000-0.0000 0.0000 (  2542 PWs)   bands (ev):
 
    -14.1506  -9.3520  -7.8907  -1.6877   4.0292   9.8498  12.0775  13.6678
 
@@ -768,9 +768,9 @@ Possibly too few bands at point   21  -0.12500  -0.07217   0.00000
                a(3) = (  0.0000  0.0000  3.0000 )  
 
      reciprocal axes: (cart. coord. in units 2 pi/alat)
-               b(1) = (  1.0000  0.5774 -0.0000 )  
+               b(1) = (  1.0000  0.5774  0.0000 )  
                b(2) = (  0.0000  1.1547  0.0000 )  
-               b(3) = (  0.0000 -0.0000  0.3333 )  
+               b(3) = (  0.0000  0.0000  0.3333 )  
 
 
      Atoms inside the unit cell: 
@@ -783,7 +783,7 @@ Possibly too few bands at point   21  -0.12500  -0.07217   0.00000
 
      Computing dynamical matrix for 
                     q = (   0.0000000  -0.5773503   0.0000000 )
-
+ 
       9 Sym.Ops. (with q -> -q+G )
 
 
@@ -824,7 +824,7 @@ Possibly too few bands at point   21  -0.12500  -0.07217   0.00000
      Interpolation table for Vloc re-allocated
 
      Alpha used in Ewald sum =   2.8000
-     PHONON       :      9.00s CPU      9.57s WALL
+     PHONON       :      8.00s CPU      8.34s WALL
 
 
 
@@ -832,38 +832,38 @@ Possibly too few bands at point   21  -0.12500  -0.07217   0.00000
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :     9.8 secs   av.it.:   4.3
+      iter #   1 total cpu time :     8.5 secs   av.it.:   4.3
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  3.117E-05
 
-      iter #   2 total cpu time :    10.1 secs   av.it.:   6.5
+      iter #   2 total cpu time :     8.7 secs   av.it.:   6.5
       thresh= 5.583E-04 alpha_mix =  0.700 |ddv_scf|^2 =  3.439E-05
 
-      iter #   3 total cpu time :    10.4 secs   av.it.:   6.2
-      thresh= 5.865E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.256E-07
+      iter #   3 total cpu time :     8.9 secs   av.it.:   6.2
+      thresh= 5.583E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.257E-07
 
-      iter #   4 total cpu time :    10.6 secs   av.it.:   6.4
-      thresh= 3.545E-05 alpha_mix =  0.700 |ddv_scf|^2 =  4.258E-10
+      iter #   4 total cpu time :     9.2 secs   av.it.:   6.4
+      thresh= 3.545E-05 alpha_mix =  0.700 |ddv_scf|^2 =  4.250E-10
 
-      iter #   5 total cpu time :    10.9 secs   av.it.:   6.7
-      thresh= 2.063E-06 alpha_mix =  0.700 |ddv_scf|^2 =  5.100E-12
+      iter #   5 total cpu time :     9.4 secs   av.it.:   6.7
+      thresh= 2.061E-06 alpha_mix =  0.700 |ddv_scf|^2 =  5.022E-12
 
-      iter #   6 total cpu time :    11.2 secs   av.it.:   6.7
-      thresh= 2.258E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.280E-13
+      iter #   6 total cpu time :     9.6 secs   av.it.:   6.7
+      thresh= 2.241E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.243E-13
 
-      iter #   7 total cpu time :    11.5 secs   av.it.:   6.7
-      thresh= 4.775E-08 alpha_mix =  0.700 |ddv_scf|^2 =  9.287E-15
+      iter #   7 total cpu time :     9.8 secs   av.it.:   6.7
+      thresh= 4.736E-08 alpha_mix =  0.700 |ddv_scf|^2 =  9.294E-15
 
-      iter #   8 total cpu time :    11.8 secs   av.it.:   6.5
-      thresh= 9.637E-09 alpha_mix =  0.700 |ddv_scf|^2 =  6.819E-17
+      iter #   8 total cpu time :    10.1 secs   av.it.:   6.4
+      thresh= 9.640E-09 alpha_mix =  0.700 |ddv_scf|^2 =  8.274E-17
 
-      iter #   9 total cpu time :    12.1 secs   av.it.:   7.5
-      thresh= 8.258E-10 alpha_mix =  0.700 |ddv_scf|^2 =  8.877E-19
+      iter #   9 total cpu time :    10.3 secs   av.it.:   7.4
+      thresh= 9.096E-10 alpha_mix =  0.700 |ddv_scf|^2 =  7.610E-19
 
-      iter #  10 total cpu time :    12.4 secs   av.it.:   7.5
-      thresh= 9.422E-11 alpha_mix =  0.700 |ddv_scf|^2 =  2.575E-19
+      iter #  10 total cpu time :    10.5 secs   av.it.:   7.6
+      thresh= 8.724E-11 alpha_mix =  0.700 |ddv_scf|^2 =  2.282E-19
 
-      iter #  11 total cpu time :    12.7 secs   av.it.:   6.5
-      thresh= 5.075E-11 alpha_mix =  0.700 |ddv_scf|^2 =  5.511E-21
+      iter #  11 total cpu time :    10.8 secs   av.it.:   6.6
+      thresh= 4.777E-11 alpha_mix =  0.700 |ddv_scf|^2 =  4.201E-21
 
      End of self-consistent calculation
 
@@ -874,29 +874,29 @@ Possibly too few bands at point   21  -0.12500  -0.07217   0.00000
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    12.9 secs   av.it.:   3.4
+      iter #   1 total cpu time :    10.9 secs   av.it.:   3.4
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  4.788E-08
 
-      iter #   2 total cpu time :    13.2 secs   av.it.:   6.0
+      iter #   2 total cpu time :    11.1 secs   av.it.:   6.0
       thresh= 2.188E-05 alpha_mix =  0.700 |ddv_scf|^2 =  4.506E-09
 
-      iter #   3 total cpu time :    13.5 secs   av.it.:   5.8
+      iter #   3 total cpu time :    11.3 secs   av.it.:   5.8
       thresh= 6.713E-06 alpha_mix =  0.700 |ddv_scf|^2 =  3.080E-11
 
-      iter #   4 total cpu time :    13.7 secs   av.it.:   6.7
-      thresh= 5.550E-07 alpha_mix =  0.700 |ddv_scf|^2 =  4.275E-14
+      iter #   4 total cpu time :    11.5 secs   av.it.:   6.7
+      thresh= 5.550E-07 alpha_mix =  0.700 |ddv_scf|^2 =  4.274E-14
 
-      iter #   5 total cpu time :    14.0 secs   av.it.:   6.9
-      thresh= 2.068E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.048E-15
+      iter #   5 total cpu time :    11.8 secs   av.it.:   6.9
+      thresh= 2.067E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.050E-15
 
-      iter #   6 total cpu time :    14.3 secs   av.it.:   6.1
-      thresh= 3.237E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.231E-17
+      iter #   6 total cpu time :    12.0 secs   av.it.:   6.1
+      thresh= 3.240E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.232E-17
 
-      iter #   7 total cpu time :    14.6 secs   av.it.:   6.8
-      thresh= 3.508E-10 alpha_mix =  0.700 |ddv_scf|^2 =  7.944E-20
+      iter #   7 total cpu time :    12.2 secs   av.it.:   6.8
+      thresh= 3.509E-10 alpha_mix =  0.700 |ddv_scf|^2 =  7.850E-20
 
-      iter #   8 total cpu time :    14.9 secs   av.it.:   6.7
-      thresh= 2.818E-11 alpha_mix =  0.700 |ddv_scf|^2 =  3.513E-21
+      iter #   8 total cpu time :    12.4 secs   av.it.:   6.6
+      thresh= 2.802E-11 alpha_mix =  0.700 |ddv_scf|^2 =  3.516E-21
 
      End of self-consistent calculation
 
@@ -907,35 +907,35 @@ Possibly too few bands at point   21  -0.12500  -0.07217   0.00000
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    15.1 secs   av.it.:   4.0
+      iter #   1 total cpu time :    12.6 secs   av.it.:   4.0
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  2.405E-06
 
-      iter #   2 total cpu time :    15.4 secs   av.it.:   6.2
+      iter #   2 total cpu time :    12.8 secs   av.it.:   6.2
       thresh= 1.551E-04 alpha_mix =  0.700 |ddv_scf|^2 =  6.186E-08
 
-      iter #   3 total cpu time :    15.7 secs   av.it.:   6.4
+      iter #   3 total cpu time :    13.0 secs   av.it.:   6.4
       thresh= 2.487E-05 alpha_mix =  0.700 |ddv_scf|^2 =  4.575E-09
 
-      iter #   4 total cpu time :    15.9 secs   av.it.:   5.4
+      iter #   4 total cpu time :    13.2 secs   av.it.:   5.4
       thresh= 6.764E-06 alpha_mix =  0.700 |ddv_scf|^2 =  3.996E-11
 
-      iter #   5 total cpu time :    16.2 secs   av.it.:   6.0
+      iter #   5 total cpu time :    13.4 secs   av.it.:   6.0
       thresh= 6.321E-07 alpha_mix =  0.700 |ddv_scf|^2 =  3.511E-12
 
-      iter #   6 total cpu time :    16.4 secs   av.it.:   4.5
+      iter #   6 total cpu time :    13.6 secs   av.it.:   4.5
       thresh= 1.874E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.088E-14
 
-      iter #   7 total cpu time :    16.7 secs   av.it.:   5.9
-      thresh= 1.043E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.872E-16
+      iter #   7 total cpu time :    13.8 secs   av.it.:   5.9
+      thresh= 1.043E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.874E-16
 
-      iter #   8 total cpu time :    16.9 secs   av.it.:   4.2
-      thresh= 1.695E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.997E-18
+      iter #   8 total cpu time :    14.0 secs   av.it.:   4.2
+      thresh= 1.695E-09 alpha_mix =  0.700 |ddv_scf|^2 =  2.020E-18
 
-      iter #   9 total cpu time :    17.2 secs   av.it.:   6.1
-      thresh= 1.413E-10 alpha_mix =  0.700 |ddv_scf|^2 =  3.475E-19
+      iter #   9 total cpu time :    14.2 secs   av.it.:   6.1
+      thresh= 1.421E-10 alpha_mix =  0.700 |ddv_scf|^2 =  3.619E-19
 
-      iter #  10 total cpu time :    17.5 secs   av.it.:   5.0
-      thresh= 5.895E-11 alpha_mix =  0.700 |ddv_scf|^2 =  7.671E-21
+      iter #  10 total cpu time :    14.3 secs   av.it.:   5.0
+      thresh= 6.016E-11 alpha_mix =  0.700 |ddv_scf|^2 =  8.066E-21
 
      End of self-consistent calculation
 
@@ -946,35 +946,35 @@ Possibly too few bands at point   21  -0.12500  -0.07217   0.00000
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    17.7 secs   av.it.:   3.8
+      iter #   1 total cpu time :    14.5 secs   av.it.:   3.8
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  7.962E-07
 
-      iter #   2 total cpu time :    18.0 secs   av.it.:   6.5
+      iter #   2 total cpu time :    14.7 secs   av.it.:   6.5
       thresh= 8.923E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.359E-08
 
-      iter #   3 total cpu time :    18.2 secs   av.it.:   6.0
+      iter #   3 total cpu time :    14.9 secs   av.it.:   6.0
       thresh= 1.166E-05 alpha_mix =  0.700 |ddv_scf|^2 =  2.781E-09
 
-      iter #   4 total cpu time :    18.5 secs   av.it.:   5.1
+      iter #   4 total cpu time :    15.1 secs   av.it.:   5.2
       thresh= 5.273E-06 alpha_mix =  0.700 |ddv_scf|^2 =  4.133E-11
 
-      iter #   5 total cpu time :    18.8 secs   av.it.:   6.2
-      thresh= 6.429E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.197E-13
+      iter #   5 total cpu time :    15.3 secs   av.it.:   6.2
+      thresh= 6.429E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.198E-13
 
-      iter #   6 total cpu time :    19.1 secs   av.it.:   7.1
-      thresh= 3.460E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.024E-15
+      iter #   6 total cpu time :    15.6 secs   av.it.:   7.1
+      thresh= 3.461E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.024E-15
 
-      iter #   7 total cpu time :    19.4 secs   av.it.:   6.8
+      iter #   7 total cpu time :    15.8 secs   av.it.:   6.8
       thresh= 4.499E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.261E-16
 
-      iter #   8 total cpu time :    19.6 secs   av.it.:   6.0
-      thresh= 1.123E-09 alpha_mix =  0.700 |ddv_scf|^2 =  3.433E-18
+      iter #   8 total cpu time :    16.0 secs   av.it.:   6.0
+      thresh= 1.123E-09 alpha_mix =  0.700 |ddv_scf|^2 =  3.434E-18
 
-      iter #   9 total cpu time :    19.9 secs   av.it.:   5.6
-      thresh= 1.853E-10 alpha_mix =  0.700 |ddv_scf|^2 =  6.547E-20
+      iter #   9 total cpu time :    16.2 secs   av.it.:   5.6
+      thresh= 1.853E-10 alpha_mix =  0.700 |ddv_scf|^2 =  6.531E-20
 
-      iter #  10 total cpu time :    20.2 secs   av.it.:   6.0
-      thresh= 2.559E-11 alpha_mix =  0.700 |ddv_scf|^2 =  3.259E-21
+      iter #  10 total cpu time :    16.4 secs   av.it.:   6.0
+      thresh= 2.556E-11 alpha_mix =  0.700 |ddv_scf|^2 =  3.258E-21
 
      End of self-consistent calculation
 
@@ -985,32 +985,32 @@ Possibly too few bands at point   21  -0.12500  -0.07217   0.00000
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    20.4 secs   av.it.:   3.9
+      iter #   1 total cpu time :    16.6 secs   av.it.:   3.9
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.747E-06
 
-      iter #   2 total cpu time :    20.7 secs   av.it.:   6.2
+      iter #   2 total cpu time :    16.8 secs   av.it.:   6.2
       thresh= 1.322E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.306E-08
 
-      iter #   3 total cpu time :    20.9 secs   av.it.:   6.4
+      iter #   3 total cpu time :    17.0 secs   av.it.:   6.4
       thresh= 1.143E-05 alpha_mix =  0.700 |ddv_scf|^2 =  5.590E-10
 
-      iter #   4 total cpu time :    21.2 secs   av.it.:   6.0
+      iter #   4 total cpu time :    17.2 secs   av.it.:   6.0
       thresh= 2.364E-06 alpha_mix =  0.700 |ddv_scf|^2 =  3.782E-13
 
-      iter #   5 total cpu time :    21.5 secs   av.it.:   7.7
+      iter #   5 total cpu time :    17.4 secs   av.it.:   7.7
       thresh= 6.150E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.178E-15
 
-      iter #   6 total cpu time :    21.8 secs   av.it.:   6.6
-      thresh= 4.667E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.873E-16
+      iter #   6 total cpu time :    17.6 secs   av.it.:   6.6
+      thresh= 4.667E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.872E-16
 
-      iter #   7 total cpu time :    22.1 secs   av.it.:   6.0
-      thresh= 1.368E-09 alpha_mix =  0.700 |ddv_scf|^2 =  8.027E-19
+      iter #   7 total cpu time :    17.8 secs   av.it.:   6.0
+      thresh= 1.368E-09 alpha_mix =  0.700 |ddv_scf|^2 =  8.016E-19
 
-      iter #   8 total cpu time :    22.3 secs   av.it.:   5.9
-      thresh= 8.959E-11 alpha_mix =  0.700 |ddv_scf|^2 =  5.538E-20
+      iter #   8 total cpu time :    18.0 secs   av.it.:   5.9
+      thresh= 8.953E-11 alpha_mix =  0.700 |ddv_scf|^2 =  5.558E-20
 
-      iter #   9 total cpu time :    22.6 secs   av.it.:   6.0
-      thresh= 2.353E-11 alpha_mix =  0.700 |ddv_scf|^2 =  2.636E-22
+      iter #   9 total cpu time :    18.2 secs   av.it.:   5.9
+      thresh= 2.358E-11 alpha_mix =  0.700 |ddv_scf|^2 =  2.775E-22
 
      End of self-consistent calculation
 
@@ -1021,46 +1021,43 @@ Possibly too few bands at point   21  -0.12500  -0.07217   0.00000
 
      Self-consistent Calculation
 
-      iter #   1 total cpu time :    22.8 secs   av.it.:   4.1
+      iter #   1 total cpu time :    18.4 secs   av.it.:   4.1
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.485E-05
 
-      iter #   2 total cpu time :    23.1 secs   av.it.:   6.6
+      iter #   2 total cpu time :    18.6 secs   av.it.:   6.6
       thresh= 3.854E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.386E-05
 
-      iter #   3 total cpu time :    23.4 secs   av.it.:   6.1
-      thresh= 4.885E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.033E-08
+      iter #   3 total cpu time :    18.8 secs   av.it.:   6.3
+      thresh= 3.854E-04 alpha_mix =  0.700 |ddv_scf|^2 =  9.715E-09
 
-      iter #   4 total cpu time :    23.7 secs   av.it.:   6.8
-      thresh= 1.016E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.964E-10
+      iter #   4 total cpu time :    19.0 secs   av.it.:   6.7
+      thresh= 9.856E-06 alpha_mix =  0.700 |ddv_scf|^2 =  8.746E-11
 
-      iter #   5 total cpu time :    24.0 secs   av.it.:   5.6
-      thresh= 1.402E-06 alpha_mix =  0.700 |ddv_scf|^2 =  6.282E-11
+      iter #   5 total cpu time :    19.2 secs   av.it.:   6.4
+      thresh= 9.352E-07 alpha_mix =  0.700 |ddv_scf|^2 =  4.033E-12
 
-      iter #   6 total cpu time :    24.2 secs   av.it.:   5.9
-      thresh= 7.926E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.381E-12
+      iter #   6 total cpu time :    19.4 secs   av.it.:   6.9
+      thresh= 2.008E-07 alpha_mix =  0.700 |ddv_scf|^2 =  4.448E-14
 
-      iter #   7 total cpu time :    24.5 secs   av.it.:   5.8
-      thresh= 1.175E-07 alpha_mix =  0.700 |ddv_scf|^2 =  6.407E-13
+      iter #   7 total cpu time :    19.7 secs   av.it.:   6.9
+      thresh= 2.109E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.726E-16
 
-      iter #   8 total cpu time :    24.7 secs   av.it.:   4.3
-      thresh= 8.005E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.860E-15
+      iter #   8 total cpu time :    19.9 secs   av.it.:   7.4
+      thresh= 1.314E-09 alpha_mix =  0.700 |ddv_scf|^2 =  1.505E-17
 
-      iter #   9 total cpu time :    25.0 secs   av.it.:   5.9
-      thresh= 4.313E-09 alpha_mix =  0.700 |ddv_scf|^2 =  3.448E-17
+      iter #   9 total cpu time :    20.1 secs   av.it.:   6.3
+      thresh= 3.879E-10 alpha_mix =  0.700 |ddv_scf|^2 =  6.816E-19
 
-      iter #  10 total cpu time :    25.3 secs   av.it.:   6.3
-      thresh= 5.872E-10 alpha_mix =  0.700 |ddv_scf|^2 =  8.925E-19
+      iter #  10 total cpu time :    20.3 secs   av.it.:   7.0
+      thresh= 8.256E-11 alpha_mix =  0.700 |ddv_scf|^2 =  5.473E-20
 
-      iter #  11 total cpu time :    25.6 secs   av.it.:   6.9
-      thresh= 9.447E-11 alpha_mix =  0.700 |ddv_scf|^2 =  1.265E-19
-
-      iter #  12 total cpu time :    25.8 secs   av.it.:   6.4
-      thresh= 3.557E-11 alpha_mix =  0.700 |ddv_scf|^2 =  4.746E-21
+      iter #  11 total cpu time :    20.5 secs   av.it.:   6.0
+      thresh= 2.339E-11 alpha_mix =  0.700 |ddv_scf|^2 =  4.180E-22
 
      End of self-consistent calculation
 
      Convergence has been achieved 
-
+ 
      Number of q in the star =    3
      List of q in the star:
           1   0.000000000  -0.577350269   0.000000000
@@ -1075,8 +1072,8 @@ Possibly too few bands at point   21  -0.12500  -0.07217   0.00000
      freq (    1) =      11.501216 [THz] =     383.639268 [cm-1]
      freq (    2) =      18.420759 [THz] =     614.450394 [cm-1]
      freq (    3) =      19.653676 [THz] =     655.576052 [cm-1]
-     freq (    4) =      40.264582 [THz] =    1343.081872 [cm-1]
-     freq (    5) =      40.497968 [THz] =    1350.866799 [cm-1]
+     freq (    4) =      40.264581 [THz] =    1343.081862 [cm-1]
+     freq (    5) =      40.497968 [THz] =    1350.866806 [cm-1]
      freq (    6) =      43.123553 [THz] =    1438.446899 [cm-1]
  **************************************************************************
 
@@ -1088,7 +1085,7 @@ Possibly too few bands at point   21  -0.12500  -0.07217   0.00000
      freq (   4-   4) =       1343.1  [cm-1]   --> B_3u               
      freq (   5-   5) =       1350.9  [cm-1]   --> A_g                
      freq (   6-   6) =       1438.4  [cm-1]   --> B_2u               
-
+ 
      Number of q in the star =    3
      List of q in the star:
           1   0.000000000  -0.577350269   0.000000000
@@ -1097,9 +1094,9 @@ Possibly too few bands at point   21  -0.12500  -0.07217   0.00000
        Writing drho for q = (  0.000000 -0.577350  0.000000) on file "drho_rot.0_-1o2_0"
        Writing drho for q = (  0.500000  0.288675  0.000000) on file "drho_rot.1o2_0_0"
        Writing drho for q = ( -0.500000  0.288675  0.000000) on file "drho_rot.-1o2_1o2_0"
-
-     init_run     :      0.04s CPU      0.04s WALL (       1 calls)
-     electrons    :      1.26s CPU      1.30s WALL (       1 calls)
+ 
+     init_run     :      0.04s CPU      0.05s WALL (       1 calls)
+     electrons    :      0.83s CPU      0.85s WALL (       1 calls)
 
      Called by init_run:
      wfcinit      :      0.00s CPU      0.00s WALL (       1 calls)
@@ -1107,105 +1104,105 @@ Possibly too few bands at point   21  -0.12500  -0.07217   0.00000
      hinit0       :      0.01s CPU      0.01s WALL (       1 calls)
 
      Called by electrons:
-     c_bands      :      1.26s CPU      1.30s WALL (       1 calls)
-     v_of_rho     :      0.01s CPU      0.02s WALL (       2 calls)
+     c_bands      :      0.83s CPU      0.85s WALL (       1 calls)
+     v_of_rho     :      0.01s CPU      0.01s WALL (       2 calls)
 
      Called by c_bands:
-     init_us_2    :      0.22s CPU      0.26s WALL (    1101 calls)
-     cegterg      :      0.84s CPU      0.87s WALL (      23 calls)
+     init_us_2    :      0.24s CPU      0.26s WALL (    1090 calls)
+     cegterg      :      0.55s CPU      0.56s WALL (      23 calls)
 
      Called by *egterg:
-     cdiaghg      :      0.03s CPU      0.03s WALL (     339 calls)
-     h_psi        :     14.86s CPU     15.59s WALL (    8912 calls)
-     g_psi        :      0.01s CPU      0.01s WALL (     317 calls)
+     cdiaghg      :      0.05s CPU      0.05s WALL (     339 calls)
+     h_psi        :     10.25s CPU     10.51s WALL (    8903 calls)
+     g_psi        :      0.00s CPU      0.00s WALL (     317 calls)
 
      Called by h_psi:
-     h_psi:calbec :      1.34s CPU      1.41s WALL (    8912 calls)
-     vloc_psi     :     12.53s CPU     13.15s WALL (    8912 calls)
-                                        0.00s GPU  (    8912 calls)
-     add_vuspsi   :      0.94s CPU      0.98s WALL (    8912 calls)
+     h_psi:calbec :      0.41s CPU      0.42s WALL (    8903 calls)
+     vloc_psi     :      9.54s CPU      9.78s WALL (    8903 calls)
+                                        0.00s GPU  (    8903 calls)
+     add_vuspsi   :      0.22s CPU      0.22s WALL (    8903 calls)
 
      General routines
-     calbec       :      1.46s CPU      1.53s WALL (    9476 calls)
-     fft          :      0.75s CPU      0.81s WALL (    1403 calls)
-     ffts         :      0.07s CPU      0.08s WALL (     304 calls)
-     fftw         :     14.93s CPU     15.76s WALL (  110074 calls)
-     davcio       :      0.18s CPU      0.27s WALL (    5568 calls)
-
+     calbec       :      0.43s CPU      0.44s WALL (    9467 calls)
+     fft          :      0.28s CPU      0.29s WALL (    1392 calls)
+     ffts         :      0.05s CPU      0.06s WALL (     304 calls)
+     fftw         :     10.88s CPU     11.22s WALL (  109794 calls)
+     davcio       :      0.21s CPU      0.32s WALL (    5501 calls)
+ 
      Parallel routines
-
-     PHONON       :     24.35s CPU     25.88s WALL
+ 
+     PHONON       :     19.74s CPU     20.56s WALL
 
      INITIALIZATION: 
-     phq_setup    :      0.05s CPU      0.06s WALL (       2 calls)
-     phq_init     :      0.06s CPU      0.07s WALL (       2 calls)
-
-     phq_init     :      0.06s CPU      0.07s WALL (       2 calls)
-     init_vloc    :      0.03s CPU      0.03s WALL (       2 calls)
+     phq_setup    :      0.03s CPU      0.04s WALL (       2 calls)
+     phq_init     :      0.03s CPU      0.03s WALL (       2 calls)
+ 
+     phq_init     :      0.03s CPU      0.03s WALL (       2 calls)
+     init_vloc    :      0.00s CPU      0.00s WALL (       2 calls)
      init_us_1    :      0.00s CPU      0.00s WALL (       2 calls)
-     init_us_2    :      0.22s CPU      0.26s WALL (    1101 calls)
-
+     init_us_2    :      0.24s CPU      0.26s WALL (    1090 calls)
+ 
      DYNAMICAL MATRIX:
-     dynmat0      :      0.04s CPU      0.04s WALL (       2 calls)
-     dynmat_us    :      0.04s CPU      0.04s WALL (       2 calls)
+     dynmat0      :      0.02s CPU      0.02s WALL (       2 calls)
+     dynmat_us    :      0.01s CPU      0.02s WALL (       2 calls)
      d2ionq       :      0.00s CPU      0.00s WALL (       2 calls)
-     phqscf       :     22.79s CPU     24.22s WALL (       2 calls)
+     phqscf       :     18.72s CPU     19.45s WALL (       2 calls)
      dynmatrix    :      0.00s CPU      0.00s WALL (       2 calls)
-
-     phqscf       :     22.79s CPU     24.22s WALL (       2 calls)
-     solve_linter :     22.66s CPU     24.07s WALL (      10 calls)
-     dfpt_kernel  :     22.33s CPU     23.72s WALL (      10 calls)
-     sth_kernel   :     19.75s CPU     20.87s WALL (      99 calls)
-     h_prec       :      0.15s CPU      0.16s WALL (     855 calls)
-     apply_dpot_b :      1.86s CPU      2.02s WALL (     839 calls)
-     ortho        :      0.15s CPU      0.15s WALL (     935 calls)
-     cgsolve      :     15.22s CPU     15.96s WALL (     935 calls)
-     incdrhoscf   :      2.06s CPU      2.20s WALL (     935 calls)
-                                        0.00s GPU  (     935 calls)
-     dv_of_drho   :      0.77s CPU      0.83s WALL (     115 calls)
-     mix_pot      :      0.07s CPU      0.16s WALL (      99 calls)
+ 
+     phqscf       :     18.72s CPU     19.45s WALL (       2 calls)
+     solve_linter :     18.65s CPU     19.36s WALL (      10 calls)
+     dfpt_kernel  :     18.36s CPU     19.05s WALL (      10 calls)
+     sth_kernel   :     14.31s CPU     14.78s WALL (      98 calls)
+     h_prec       :      0.04s CPU      0.04s WALL (     844 calls)
+     apply_dpot_b :      1.45s CPU      1.53s WALL (     828 calls)
+     ortho        :      0.07s CPU      0.07s WALL (     924 calls)
+     cgsolve      :     10.66s CPU     10.93s WALL (     924 calls)
+     incdrhoscf   :      1.73s CPU      1.80s WALL (     924 calls)
+                                        0.00s GPU  (     924 calls)
+     dv_of_drho   :      0.44s CPU      0.44s WALL (     114 calls)
+     mix_pot      :      0.10s CPU      0.20s WALL (      98 calls)
      ef_shift     :      0.02s CPU      0.02s WALL (      39 calls)
      ef_shift_wfc :      0.00s CPU      0.00s WALL (       4 calls)
-     localdos     :      0.06s CPU      0.07s WALL (       4 calls)
-     drhodv       :      0.13s CPU      0.14s WALL (      10 calls)
-     psymdvscf    :      1.50s CPU      1.55s WALL (      99 calls)
-     com_dvloc    :      0.06s CPU      0.06s WALL (     156 calls)
+     localdos     :      0.05s CPU      0.06s WALL (       4 calls)
+     drhodv       :      0.07s CPU      0.07s WALL (      10 calls)
+     psymdvscf    :      3.28s CPU      3.30s WALL (     196 calls)
+     com_dvloc    :      0.05s CPU      0.05s WALL (     156 calls)
                                         0.00s GPU  (     156 calls)
      addcore      :      0.00s CPU      0.00s WALL (      12 calls)
                                         0.00s GPU  (      12 calls)
-
-     dvqpsi_us    :      0.30s CPU      0.32s WALL (      96 calls)
+ 
+     dvqpsi_us    :      0.26s CPU      0.27s WALL (      96 calls)
                                         0.00s GPU  (      96 calls)
-     dvqpsi_us_on :      0.04s CPU      0.04s WALL (      96 calls)
-
-     add_vuspsi   :      0.94s CPU      0.98s WALL (    8912 calls)
-
-
+     dvqpsi_us_on :      0.05s CPU      0.05s WALL (      96 calls)
+ 
+     add_vuspsi   :      0.22s CPU      0.22s WALL (    8903 calls)
+ 
+ 
       General routines
-     calbec       :      1.46s CPU      1.53s WALL (    9476 calls)
-     fft          :      0.75s CPU      0.81s WALL (    1403 calls)
-     ffts         :      0.07s CPU      0.08s WALL (     304 calls)
-     fftw         :     14.93s CPU     15.76s WALL (  110074 calls)
-     davcio       :      0.18s CPU      0.27s WALL (    5568 calls)
-     write_rec    :      0.02s CPU      0.07s WALL (     109 calls)
-
+     calbec       :      0.43s CPU      0.44s WALL (    9467 calls)
+     fft          :      0.28s CPU      0.29s WALL (    1392 calls)
+     ffts         :      0.05s CPU      0.06s WALL (     304 calls)
+     fftw         :     10.88s CPU     11.22s WALL (  109794 calls)
+     davcio       :      0.21s CPU      0.32s WALL (    5501 calls)
+     write_rec    :      0.02s CPU      0.12s WALL (     108 calls)
+ 
       Additional routines
-     ch_psi       :     14.85s CPU     15.58s WALL (    8550 calls)
-     last         :      0.77s CPU      0.80s WALL (    8550 calls)
-     Hesh         :      0.04s CPU      0.04s WALL (    8550 calls)
-     ch_psi_all_k :      0.73s CPU      0.76s WALL (    8550 calls)
-                                        0.00s GPU  (    8550 calls)
-     h_psi_bgrp   :     14.87s CPU     15.59s WALL (    8912 calls)
-     h_psi        :     14.86s CPU     15.59s WALL (    8912 calls)
-     h_psi:pot    :     14.82s CPU     15.54s WALL (    8912 calls)
-     h_psi:calbec :      1.34s CPU      1.41s WALL (    8912 calls)
-     s_psi_bgrp   :      0.05s CPU      0.05s WALL (   18035 calls)
+     ch_psi       :     10.27s CPU     10.53s WALL (    8541 calls)
+     last         :      0.48s CPU      0.49s WALL (    8541 calls)
+     Hesh         :      0.05s CPU      0.05s WALL (    8541 calls)
+     ch_psi_all_k :      0.41s CPU      0.42s WALL (    8541 calls)
+                                        0.00s GPU  (    8541 calls)
+     h_psi_bgrp   :     10.26s CPU     10.52s WALL (    8903 calls)
+     h_psi        :     10.25s CPU     10.51s WALL (    8903 calls)
+     h_psi:pot    :     10.20s CPU     10.46s WALL (    8903 calls)
+     h_psi:calbec :      0.41s CPU      0.42s WALL (    8903 calls)
+     s_psi_bgrp   :      0.08s CPU      0.08s WALL (   18006 calls)
+ 
+ 
+     PHONON       :     19.74s CPU     20.56s WALL
 
-
-     PHONON       :     24.35s CPU     25.88s WALL
-
-
-   This run was terminated on:  11:55:45   8Jun2026            
+ 
+   This run was terminated on:   9:34:44  17Dec2026            
 
 =------------------------------------------------------------------------------=
    JOB DONE.

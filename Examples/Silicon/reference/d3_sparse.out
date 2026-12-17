@@ -11,16 +11,16 @@
     Original FC3 grid:           2           2           2
     Number of R:               301
  FC Memory used :            0 Mb
- Cutting off FCs smaller than :    0.0000000000000000      Ry/bohr^3
+ Cutting off FCs smaller than :   0.000000000000000E+000 Ry/bohr^3
  FC+Sparse Memory used :            0 Mb
  Running       10000 test configurations
- Max delta:    0.0000000000000000        0.0000000000000000     
- Avg delta:    0.0000000000000000     
- Speedup:      1.2957900008356549     
-   *         Full matrix form *     1321.954818 *        0.132195 *        1321.955 *        0.132195 *   50.102 *       10000. *
-   *       Sparse matrix form *     1020.192174 *        0.102019 *        1020.192 *        0.102019 *   38.665 *       10000. *
+ Max delta:   0.000000000000000E+000  0.000000000000000E+000
+ Avg delta:   0.000000000000000E+000
+ Speedup:      1.51975333219825     
+   *         Full matrix form *      694.154491 *        0.069415 *         694.154 *        0.069415 *   45.562 *       10000. *
+   *       Sparse matrix form *      456.754709 *        0.045675 *         456.755 *        0.045675 *   29.980 *       10000. *
  Sparse Memory used :            0 Mb
-
+ 
       
      For 2n+1 calculations of force constants please cite:
       1. Lorenzo Paulatto, Francesco Mauri, and Michele Lazzeri
@@ -41,4 +41,4 @@
      For spectral function calculations also cite:
       7. Lorenzo Paulatto, Ion Errea, Matteo Calandra, and Francesco Mauri,
          Phys. Rev. B 91, 054304 (2015)
-
+ 

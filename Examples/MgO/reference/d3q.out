@@ -1,0 +1,1833 @@
+
+     Program D3_toten v.7.5 starts on 17Dec2026 at 10:26:29 
+
+     This program is part of the open-source Quantum ESPRESSO suite
+     for quantum simulation of materials; please cite
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 29 465901 (2017);
+         "P. Giannozzi et al., J. Chem. Phys. 152 154105 (2020);
+          URL http://www.quantum-espresso.org", 
+     in publications or presentations arising from this work. More details at
+     http://www.quantum-espresso.org/quote
+
+     Parallel version (MPI), running on     4 processors
+
+     MPI processes distributed on     1 nodes
+     K-points division:     npool     =       2
+     R & G space division:  proc/nbgrp/npool/nimage =       2
+     1078 MiB available memory on the printing compute node when the environment starts
+ 
+      ___  ____   __    ____  ____  ____  _  _  ___    ____  ___  
+     / __)(_  _) /__\  (  _ \(_  _)(_  _)( \( )/ __)  (  _ \(__ ) 
+     \__ \  )(  /(__)\  )   /  )(   _)(_  )  (( (_-.   )(_) )(_ \ 
+     (___/ (__)(__)(__)(_)\_) (__) (____)(_)\_)\___/  (____/(___/ 
+
+     Waiting for input...
+  merging with command line arguments
+     _____________ input start _____________
+ &INPUTD3Q
+ ETHR_PH =  1.000000000000000E-012,
+ AMASS   = 10*0.000000000000000E+000  ,
+ PREFIX  = MgO                                                                                                                       
+                                                                                                                                     
+   ,
+ OUTDIR  = ./tmp                                                                                                                     
+                                                                                                                                     
+   ,
+ FILDRHO_DIR     = FILDRHO                                                                                                           
+                                                                                                                                     
+           ,
+ D3DIR   =                                                                                                                           
+                                                                                                                                     
+   ,
+ FILD3DYN        = FILD3DYN/anh                                                    ,
+ FILDRHO = auto:drho                                                                                                                 
+                                                                                                                                     
+   ,
+ FILD1RHO        =                                                                                                                   
+                                                                                                                                     
+           ,
+ FILD2RHO        =                                                                                                                   
+                                                                                                                                     
+           ,
+ FILD3RHO        =                                                                                                                   
+                                                                                                                                     
+           ,
+ ISTOP   =           0,
+ MODE    = full                                                                                                                      
+                                                                                                                                     
+   ,
+ IVERBOSITY      =           0,
+ ONLY    =          -1,
+ FIRST   =          -1,
+ LAST    =          -1,
+ STEP    =           1,
+ OFFSET  =           0,
+ SAFE_IO = F,
+ RESTART = T,
+ MAX_TIME        =  -1.00000000000000     ,
+ MAX_SECONDS     =          -1,
+ PRINT_STAR      = T,
+ PRINT_PERM      = F,
+ PRINT_TREV      = T,
+ NK1     =          -1,
+ NK2     =          -1,
+ NK3     =          -1,
+ K1      =          -1,
+ K2      =          -1,
+ K3      =          -1,
+ DEGAUSS =  -1.00000000000000     
+ /
+     _____________  input end  _____________
+     Doing grid dispersion calculation
+     Checking for debug instructions.
+
+     Reading xml data from directory:
+
+     ./tmp/MgO.save/
+
+     IMPORTANT: XC functional enforced from input :
+     Exchange-correlation= PBE
+                           (   1   4   3   4   0   0   0)
+     Any further DFT definition will be discarded
+     Please, verify this is what you really want
+
+ 
+     Parallelization info
+     --------------------
+     sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
+     Min         435     435    126                 8576     8576    1369
+     Max         436     436    127                 8577     8577    1372
+     Sum         871     871    253                17153    17153    2741
+ 
+     Using Slab Decomposition
+ 
+     Reading collected, re-writing distributed wavefunctions
+     Message from routine kpoint_grid:
+     ATTENTION: skip check of k-points equivalence
+     Looking for irreducible triplets out of       24 possibilities:
+           1:   (  0.0000  0.0000  0.0000 )   (  0.0000  0.0000  0.0000 )   (  0.0000  0.0000  0.0000 )   -->_Q1.0_0_0_Q2.0_0_0_Q3.0_0_0
+           2:   (  0.0000  0.0000  0.0000 )   (  0.5000 -0.5000  0.5000 )   ( -0.5000  0.5000 -0.5000 )   -->_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2
+           3:   (  0.0000  0.0000  0.0000 )   (  0.0000 -1.0000  0.0000 )   (  0.0000  1.0000  0.0000 )   -->_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2
+           4:   (  0.5000 -0.5000  0.5000 )   ( -0.5000 -0.5000 -0.5000 )   (  0.0000  1.0000  0.0000 )   -->_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2
+           5:   (  0.0000 -1.0000  0.0000 )   (  1.0000  0.0000  0.0000 )   ( -1.0000  1.0000  0.0000 )   -->_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1
+     IRREDUCIBLE NUMBER OF TRIPLETS TO COMPUTE:   5
+     Setting up GGA 2nd derivative
+
+     ===================================================
+     =             Starting D3 calculation             =
+     ===================================================
+     =     triplet    1 (    1 of    5,   0% done)     =
+     ===================================================
+     =    q1 = (    0.000000   0.000000   0.000000 )   =
+     =    q2 = (    0.000000   0.000000   0.000000 )   =
+     =    q3 = (    0.000000   0.000000   0.000000 )   =
+     ===================================================
+     Temporary directory set to:
+       ./tmp//D3_Q1.0_0_0_Q2.0_0_0_Q3.0_0_0/
+     SCF rho copied to D3 tmp dir
+     Scanning for fildrho files...
+         --> drho file for q1 found as 'drho.0_0_0'
+         --> drho file for q2 found as 'drho.0_0_0'
+         --> drho file for q3 found as 'drho.0_0_0'
+       REMARK: restart not tested, skipping
+     ================== setup started ==================
+     Special cases for qs:
+       q1 = G  , q2 , -q2, q3 , -q3
+       q2 = G  , q1 , -q1, q3 , -q3
+       q3 = G  , q1 , -q1, q2 , -q2
+       Symmetry operations:
+         q1:  0  TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+         q2:  0  TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+         q3:  0  TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+       Symmetry common to all q vectors:
+             TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+         -->48 symmetry operation(s) have been found
+ REMARK: q -> -q symmetry yet unsupported in d3q.x
+         individual q --> -q operations:  F F F
+       Reading patterns and q-point for q1
+       Reading patterns and q-point for q2
+       Reading patterns and q-point for q3
+       Symmetry information for Gamma associated with q1
+
+     Symmetry analysis done
+     =================== setup done ====================
+
+
+
+     =============== run_nscf_d3 start
+
+     Starting non-scf calculation of ground state wavefunctions.
+     Subspace diagonalization in iterative solution of the eigenvalue problem:
+     a serial algorithm will be used
+
+       * has time reversal symmetry.
+     Total number of kpoints:
+       --> after reducing symmetry:     6
+       --> after including k+/-q_i (kunit):     6 (1)
+
+     --> output from 'electrons' written to ./tmp//nscf_Q1.0_0_0_Q2.0_0_0_Q3.0_0_0.out
+
+     Writing all to output data dir ./tmp//D3_Q1.0_0_0_Q2.0_0_0_Q3.0_0_0/MgO.save/ :
+     XML data file, pseudopotentials, collected wavefunctions
+
+     =============== run_nscf_d3 done
+
+     =============== allocate_d3 start
+
+     =============== allocate_d3 done
+
+     ============== openfile_drho start
+
+     Opening files of charge density derivative.
+         q1 --> opening: drho.0_0_0
+         q2 --> not opening: drho.0_0_0
+         q3 --> not opening: drho.0_0_0
+
+     ============== openfile_drho done
+
+     ================ openfild3 start
+
+     ================ openfild3 done
+     u: 301   recl:     93312   ext:                     drho.0_0_0   tmp: FILDRHO/
+     u:  20   recl:     17392   ext:                            wfc   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_0_Q3.0_0_0/
+     u:5011   recl:     17392   ext:                        dq1pq1.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_0_Q3.0_0_0/
+     u:6011   recl:       128   ext:                      pdvq1pq1.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_0_Q3.0_0_0/
+
+     ================= d3_init start
+     alpha_pv:     10.6174
+
+     ================= d3_init done
+
+     ========== d3_check_permutations start
+     Looking for equivalent permutations of q vectors
+       Permutation 1 (123) has to be computed explicitly
+       Permutation 2 (132) can be obtained from 1 (123) 
+       Permutation 3 (213) can be obtained from 1 (123) 
+       Permutation 4 (231) can be obtained from 1 (123) 
+       Permutation 5 (312) can be obtained from 1 (123) 
+       Permutation 6 (321) can be obtained from 1 (123) 
+     1 inequivalent permutations were found
+
+     ========== d3_check_permutations done
+     D3_toten     :      0.25s CPU      0.27s WALL
+
+
+     ================== add core start
+
+     Adding derivative of core charge
+     d3_add_rho_core   cpu time:     0.27 sec    Total time:        0.27 sec
+
+     ================== add core done
+
+     ===================================================
+     = Nscf calculation of the perturbed wavefunctions =
+     ===================================================
+
+     Computing P_c^q1 |d^q1 psi_k>
+         pert=    1     time taken/total=      0.4/      0.7 secs     av.it.  27.8
+         pert=    2     time taken/total=      0.4/      1.1 secs     av.it.  28.4
+
+     Skipping P_c^G |d^q1 psi_k-q1>
+       --> already done as P_c^q1 |d^q1 psi_k+q1>
+
+     Skipping P_c^-q1 |d^-q1 psi_k>
+       --> already done as P_c^q1 |d^q1 psi_k+q1>
+
+     Skipping P_c^G |d^-q1 psi_k+q1>
+       --> already done as P_c^q1 |d^q1 psi_k+q1>
+
+     Skipping <psi_k+q2 |d^q2V| psi_k>
+       --> already done as <psi_k+q1 |d^q1V| psi_k+q1>
+
+     Skipping <psi_k |d^q2V| psi_k-q2>
+       --> already done as <psi_k+q1 |d^q1V| psi_k+q1>
+
+     Skipping P_c^-q2 |d^-q2 psi_k>
+       --> already done as P_c^q1 |d^q1 psi_k+q1>
+
+     Skipping P_c^G |d^-q2 psi_k+q2>
+       --> already done as P_c^q1 |d^q1 psi_k+q1>
+
+     Skipping <psi_k+q3 |d^q3V| psi_k>
+       --> already done as <psi_k+q1 |d^q1V| psi_k+q1>
+
+     Skipping <psi_k |d^q3V| psi_k-q3>
+       --> already done as <psi_k+q1 |d^q1V| psi_k+q1>
+
+     Skipping P_c^-q3 |d^-q3 psi_k>
+       --> already done as P_c^q1 |d^q1 psi_k+q1>
+
+     Skipping P_c^G |d^-q3 psi_k+q3>
+       --> already done as P_c^q1 |d^q1 psi_k+q1>
+
+     Skipping <psi_k-q3 |d^q1V| psi_k+q2>
+       --> already done as <psi_k+q1 |d^q1V| psi_k+q1>
+
+     Skipping <psi_k-q2 |d^q1V| psi_k+q3>
+       --> already done as <psi_k+q1 |d^q1V| psi_k+q1>
+
+     Skipping <psi_k-q3 |d^q2V| psi_k+q1>
+       --> already done as <psi_k+q1 |d^q1V| psi_k+q1>
+
+     Skipping <psi_k-q1 |d^q2V| psi_k+q3>
+       --> already done as <psi_k+q1 |d^q1V| psi_k+q1>
+
+     Skipping <psi_k-q2 |d^q3V| psi_k+q1>
+       --> already done as <psi_k+q1 |d^q1V| psi_k+q1>
+
+     Skipping <psi_k-q1 |d^q3V| psi_k+q2>
+       --> already done as <psi_k+q1 |d^q1V| psi_k+q1>
+
+
+     generate_dwfc   cpu time:     0.87 sec    Total time:        1.14 sec
+
+     ================== nscf dpsi done =================
+
+
+     ================== precomp start
+
+     Pre-computing < Pc dpsi_(k+X)/du(-X)| dH/du(Y) | psi_k-Y >
+     gen_dpsi1dv2psi     cpu time:     0.00 sec    Total time:        1.14 sec
+
+     ================== precomp done
+
+     ================== dpdvdp start
+
+     Calculating the matrix elements <dpsi |dH |dpsi>
+       <d^-q3 psi_k|d^q2  V|d^q1  psi_k>
+     dpsi1dv2dpsi3 cpu time:     0.28 sec    Total time:        1.42 sec
+
+     ================== dpdvdp done
+
+     ================== dpdpdv start
+
+     Calculating the matrix elements <dpsi|dpsi>< psi|dH|psi> 
+       <d_-q3 psi_k+q3| d_q1 psi_k-q1> <psi_k-q1|d_q2 H|psi_k+q3>
+     dpsi1dpsi2dv3 cpu time:     0.04 sec    Total time:        1.46 sec
+
+     ================== dpdpdv done
+
+     ================== dpd2v start
+
+     Calculating the matrix elements <psi |d^2 v |dpsi>
+       <d_q1 psi_k| d^2_(q2,q3) V|psi_k>
+     drhod2v       cpu time:     0.08 sec    Total time:        1.55 sec
+
+     ================== dpd2v done
+
+     =================== rho d3v start =================
+
+
+     Calculating the matrix elements <psi |d^3v |psi>
+     d3vrho        cpu time:     0.04 sec    Total time:        1.59 sec
+
+     =================== rho d3v done ==================
+
+
+     ================== ewald start
+
+     Calculating the Ewald contribution
+
+     Alpha used in Ewald sum =   2.61
+     d3ionq        cpu time:     0.08 sec    Total time:        1.67 sec
+
+     ================== ewald done
+
+     ================ exc contrib start
+
+     Calculating the exchange-correlation contribution with GGA
+       q1 q2 q3 
+     d3_exc        cpu time:     0.20 sec    Total time:        1.87 sec
+
+     ================ exc contrib done
+
+     =============== computing D3 start
+
+     Symmetrizing and writing the tensor to disc
+
+     CALLing d3matrix
+       * imposing hermiticity on idx 2,3
+       * imposing hermiticity on idx 1,3
+       * imposing hermiticity on idx 1,2
+       * symmetrizing with 48 sym.ops.
+       point #  1  : star #  1  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.0_0_0_Q2.0_0_0_Q3.0_0_0
+     d3matrix      cpu time:     0.00 sec    Total time:        1.87 sec
+
+     =============== computing D3 done
+
+     ================== cleanup start
+ 
+     D3TOTEN      :      1.75s CPU      1.87s WALL (       1 calls)
+     --> wfc and dwfc
+     nscf         :      0.11s CPU      0.12s WALL (       1 calls)
+     generate_dwf :      0.82s CPU      0.87s WALL (       1 calls)
+     --> matrix elements
+     dpsi1dv2dpsi :      0.26s CPU      0.28s WALL (       1 calls)
+     dpsi1dpsi2dv :      0.04s CPU      0.04s WALL (       1 calls)
+     dq1rhodq23v  :      0.08s CPU      0.08s WALL (       1 calls)
+     rhodq123v    :      0.04s CPU      0.04s WALL (       1 calls)
+     d3ionq       :      0.08s CPU      0.08s WALL (       1 calls)
+     d3matrix     :      0.00s CPU      0.00s WALL (       1 calls)
+     --> total I/O
+     davcio       :      0.03s CPU      0.04s WALL (    1086 calls)
+
+     ================== cleanup done
+
+     ===================================================
+     =             Starting D3 calculation             =
+     ===================================================
+     =     triplet    2 (    2 of    5,  20% done)     =
+     ===================================================
+     =    q1 = (    0.000000   0.000000   0.000000 )   =
+     =    q2 = (    0.500000  -0.500000   0.500000 )   =
+     =    q3 = (   -0.500000   0.500000  -0.500000 )   =
+     ===================================================
+     Temporary directory set to:
+       ./tmp//D3_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2/
+     SCF rho copied to D3 tmp dir
+     Scanning for fildrho files...
+         --> drho file for q1 found as 'drho.0_0_0'
+         --> drho file for q2 found as 'drho.0_0_-1o2'
+         --> drho file for q3 found as 'drho.0_0_-1o2'
+       REMARK: restart not tested, skipping
+     ================== setup started ==================
+     Special cases for qs:
+       q1 = G
+       q2 = -q3
+       q3 = -q2
+       Symmetry operations:
+         q1: 48  TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+         q2: 48  TFFFTFFFFTFFTFFFFFFTFTFFTFFFTFFFFTFFTFFFFFFTFTFF
+         q3: 48  TFFFTFFFFTFFTFFFFFFTFTFFTFFFTFFFFTFFTFFFFFFTFTFF
+       Symmetry common to all q vectors:
+             TFFFTFFFFTFFTFFFFFFTFTFFTFFFTFFFFTFFTFFFFFFTFTFF
+         -->12 symmetry operation(s) have been found
+ REMARK: q -> -q symmetry yet unsupported in d3q.x
+         individual q --> -q operations:  F F F
+       Reading patterns and q-point for q1
+       Reading patterns and q-point for q2
+       Reading patterns and q-point for q3
+         --> taking c.c. of patterns for q3
+       Symmetry information for Gamma associated with q1
+
+     Symmetry analysis done
+     =================== setup done ====================
+
+
+
+     =============== run_nscf_d3 start
+
+     Starting non-scf calculation of ground state wavefunctions.
+
+     WARNING: check_stop already initialized
+       * has time reversal symmetry.
+     Total number of kpoints:
+       --> after reducing symmetry:    16
+       --> after including k+/-q_i (kunit):    48 (3)
+
+     --> output from 'electrons' written to ./tmp//nscf_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2.out
+
+     Writing all to output data dir ./tmp//D3_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2/MgO.save/ :
+     XML data file, pseudopotentials, collected wavefunctions
+
+     =============== run_nscf_d3 done
+
+     =============== allocate_d3 start
+
+     =============== allocate_d3 done
+
+     ============== openfile_drho start
+
+     Opening files of charge density derivative.
+         q1 --> opening: drho.0_0_0
+         q2 --> opening: drho.0_0_-1o2
+         q3 --> not opening: drho.0_0_-1o2
+
+     ============== openfile_drho done
+
+     ================ openfild3 start
+
+     ================ openfild3 done
+     u: 301   recl:     93312   ext:                     drho.0_0_0   tmp: FILDRHO/
+     u: 302   recl:     93312   ext:                  drho.0_0_-1o2   tmp: FILDRHO/
+     u:  20   recl:     17664   ext:                            wfc   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2/
+     u:5022   recl:     17664   ext:                        dq2pq2.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2/
+     u:6022   recl:       128   ext:                      pdvq2pq2.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2/
+     u:5023   recl:     17664   ext:                        dq2pq3.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2/
+     u:6023   recl:       128   ext:                      pdvq2pq3.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2/
+     u:5021   recl:     17664   ext:                        dq2pq1.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2/
+     u:6021   recl:       128   ext:                      pdvq2pq1.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2/
+     u:5032   recl:     17664   ext:                        dq3pq2.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2/
+     u:6032   recl:       128   ext:                      pdvq3pq2.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2/
+     u:5033   recl:     17664   ext:                        dq3pq3.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2/
+     u:6033   recl:       128   ext:                      pdvq3pq3.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2/
+     u:5031   recl:     17664   ext:                        dq3pq1.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2/
+     u:6031   recl:       128   ext:                      pdvq3pq1.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2/
+     u:5012   recl:     17664   ext:                        dq1pq2.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2/
+     u:6012   recl:       128   ext:                      pdvq1pq2.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2/
+     u:5013   recl:     17664   ext:                        dq1pq3.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2/
+     u:6013   recl:       128   ext:                      pdvq1pq3.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2/
+     u:5011   recl:     17664   ext:                        dq1pq1.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2/
+     u:6011   recl:       128   ext:                      pdvq1pq1.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2/
+
+     ================= d3_init start
+     alpha_pv:     10.6425
+     Message from routine init_vloc:
+     Interpolation table for Vloc re-allocated
+
+     ================= d3_init done
+
+     ========== d3_check_permutations start
+     Looking for equivalent permutations of q vectors
+       Permutation 1 (123) has to be computed explicitly
+       Permutation 2 (132) can be obtained from 1 (123) with c.c.
+       Permutation 3 (213) has to be computed explicitly
+       Permutation 4 (231) has to be computed explicitly
+       Permutation 5 (312) can be obtained from 3 (213) with c.c.
+       Permutation 6 (321) can be obtained from 4 (231) with c.c.
+     3 inequivalent permutations were found
+
+     ========== d3_check_permutations done
+     D3_toten     :      2.39s CPU      2.54s WALL
+
+
+     ================== add core start
+
+     Adding derivative of core charge
+     d3_add_rho_core   cpu time:     0.67 sec    Total time:        2.54 sec
+
+     ================== add core done
+
+     ===================================================
+     = Nscf calculation of the perturbed wavefunctions =
+     ===================================================
+
+     Computing P_c^q1 |d^q1 psi_k>
+         pert=    1     time taken/total=      1.3/      3.8 secs     av.it.  28.2
+         pert=    2     time taken/total=      1.1/      4.9 secs     av.it.  28.4
+
+     Skipping P_c^G |d^q1 psi_k-q1>
+       --> already done as P_c^q1 |d^q1 psi_k+q1>
+
+     Skipping P_c^-q1 |d^-q1 psi_k>
+       --> already done as P_c^q1 |d^q1 psi_k+q1>
+
+     Skipping P_c^G |d^-q1 psi_k+q1>
+       --> already done as P_c^q1 |d^q1 psi_k+q1>
+
+     Computing P_c^q2 |d^q2 psi_k>
+         pert=    1     time taken/total=      0.4/      5.3 secs     av.it.  25.6
+         pert=    2     time taken/total=      0.7/      6.0 secs     av.it.  27.6
+         pert=    3     time taken/total=      0.4/      6.4 secs     av.it.  26.9
+         pert=    4     time taken/total=      0.8/      7.1 secs     av.it.  28.6
+
+     Computing P_c^G |d^q2 psi_k-q2>
+         pert=    1     time taken/total=      0.4/      7.5 secs     av.it.  26.3
+         pert=    2     time taken/total=      0.8/      8.3 secs     av.it.  28.0
+         pert=    3     time taken/total=      0.4/      8.7 secs     av.it.  27.3
+         pert=    4     time taken/total=      0.8/      9.5 secs     av.it.  28.9
+
+     Computing <psi_k-q2 |d^-q2V| psi_k>
+
+     Computing <psi_k |d^-q2V| psi_k+q2>
+
+     Skipping <psi_k+q3 |d^q3V| psi_k>
+       --> already done as <psi_k+q3 |d^q3V| psi_k+q1>
+
+     Skipping <psi_k |d^q3V| psi_k-q3>
+       --> already done as <psi_k+q1 |d^q3V| psi_k+q2>
+
+     Skipping P_c^-q3 |d^-q3 psi_k>
+       --> already done as P_c^q2 |d^q2 psi_k+q1>
+
+     Skipping P_c^G |d^-q3 psi_k+q3>
+       --> already done as P_c^q1 |d^q2 psi_k+q3>
+
+     Computing <psi_k-q3 |d^q1V| psi_k+q2>
+
+     Computing <psi_k-q2 |d^q1V| psi_k+q3>
+
+     Skipping <psi_k-q3 |d^q2V| psi_k+q1>
+       --> already done as <psi_k+q2 |d^q2V| psi_k+q1>
+
+     Skipping <psi_k-q1 |d^q2V| psi_k+q3>
+       --> already done as <psi_k+q1 |d^q2V| psi_k+q3>
+
+     Skipping <psi_k-q2 |d^q3V| psi_k+q1>
+       --> already done as <psi_k+q3 |d^q3V| psi_k+q1>
+
+     Skipping <psi_k-q1 |d^q3V| psi_k+q2>
+       --> already done as <psi_k+q1 |d^q3V| psi_k+q2>
+
+
+     generate_dwfc   cpu time:     7.78 sec    Total time:       10.32 sec
+
+     ================== nscf dpsi done =================
+
+
+     ================== precomp start
+
+     Pre-computing < Pc dpsi_(k+X)/du(-X)| dH/du(Y) | psi_k-Y >
+     gen_dpsi1dv2psi     cpu time:     0.00 sec    Total time:       10.32 sec
+
+     ================== precomp done
+
+     ================== dpdvdp start
+
+     Calculating the matrix elements <dpsi |dH |dpsi>
+       <d^-q3 psi_k|d^q2  V|d^q1  psi_k>
+       <d^-q3 psi_k|d^q1  V|d^q2  psi_k>
+       <d^-q1 psi_k|d^q3  V|d^q2  psi_k>
+     dpsi1dv2dpsi3 cpu time:     2.22 sec    Total time:       12.54 sec
+
+     ================== dpdvdp done
+
+     ================== dpdpdv start
+
+     Calculating the matrix elements <dpsi|dpsi>< psi|dH|psi> 
+       <d_-q3 psi_k+q3| d_q1 psi_k-q1> <psi_k-q1|d_q2 H|psi_k+q3>
+       <d_-q3 psi_k+q3| d_q2 psi_k-q2> <psi_k-q2|d_q1 H|psi_k+q3>
+       <d_-q1 psi_k+q1| d_q2 psi_k-q2> <psi_k-q2|d_q3 H|psi_k+q1>
+     dpsi1dpsi2dv3 cpu time:     0.04 sec    Total time:       12.58 sec
+
+     ================== dpdpdv done
+
+     ================== dpd2v start
+
+     Calculating the matrix elements <psi |d^2 v |dpsi>
+       <d_q1 psi_k| d^2_(q2,q3) V|psi_k>
+       <d_q2 psi_k| d^2_(q1,q3) V|psi_k>
+     drhod2v       cpu time:     0.39 sec    Total time:       12.97 sec
+
+     ================== dpd2v done
+
+     =================== rho d3v start =================
+
+
+     Calculating the matrix elements <psi |d^3v |psi>
+     d3vrho        cpu time:     0.09 sec    Total time:       13.07 sec
+
+     =================== rho d3v done ==================
+
+
+     ================== ewald start
+
+     Calculating the Ewald contribution
+
+     Alpha used in Ewald sum =   2.61
+     d3ionq        cpu time:     0.08 sec    Total time:       13.15 sec
+
+     ================== ewald done
+
+     ================ exc contrib start
+
+     Calculating the exchange-correlation contribution with GGA
+       q1 q2 q3 
+       q2 q1 q3 
+       q2 q3 q1 
+     d3_exc        cpu time:     0.54 sec    Total time:       13.69 sec
+
+     ================ exc contrib done
+
+     =============== computing D3 start
+
+     Symmetrizing and writing the tensor to disc
+
+     CALLing d3matrix
+       * imposing hermiticity on idx 2,3
+       * symmetrizing with 12 sym.ops.
+       point #  1  : star #  1  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.0_0_0_Q2.0_0_-1o2_Q3.0_0_1o2
+       point #  2  : star #  2  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.0_0_0_Q2.-1o2_0_0_Q3.1o2_0_0
+       point #  3  : star #  3  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.0_0_0_Q2.0_1o2_0_Q3.0_-1o2_0
+       point #  4  : star #  4  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.0_0_0_Q2.-1o2_-1o2_-1o2_Q3.1o2_1o2_1o2
+     d3matrix      cpu time:     0.00 sec    Total time:       13.69 sec
+
+     =============== computing D3 done
+
+     ================== cleanup start
+ 
+     D3TOTEN      :     12.97s CPU     13.69s WALL (       2 calls)
+     --> wfc and dwfc
+     nscf         :      0.74s CPU      0.77s WALL (       2 calls)
+     generate_dwf :      8.25s CPU      8.65s WALL (       2 calls)
+     --> matrix elements
+     dpsi1dv2dpsi :      2.37s CPU      2.50s WALL (       4 calls)
+     dpsi1dpsi2dv :      0.07s CPU      0.09s WALL (       4 calls)
+     dq1rhodq23v  :      0.46s CPU      0.47s WALL (       3 calls)
+     rhodq123v    :      0.13s CPU      0.13s WALL (       2 calls)
+     d3ionq       :      0.16s CPU      0.16s WALL (       2 calls)
+     d3matrix     :      0.00s CPU      0.01s WALL (       2 calls)
+     --> total I/O
+     davcio       :      0.14s CPU      0.22s WALL (    8724 calls)
+
+     ================== cleanup done
+
+     ===================================================
+     =             Starting D3 calculation             =
+     ===================================================
+     =     triplet    3 (    3 of    5,  40% done)     =
+     ===================================================
+     =    q1 = (    0.000000   0.000000   0.000000 )   =
+     =    q2 = (    0.000000  -1.000000   0.000000 )   =
+     =    q3 = (    0.000000   1.000000   0.000000 )   =
+     ===================================================
+     Temporary directory set to:
+       ./tmp//D3_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2/
+     SCF rho copied to D3 tmp dir
+     Scanning for fildrho files...
+         --> drho file for q1 found as 'drho.0_0_0'
+         --> drho file for q2 found as 'drho.0_-1o2_-1o2'
+         --> drho file for q3 found as 'drho.0_-1o2_-1o2'
+       REMARK: restart not tested, skipping
+     ================== setup started ==================
+     Special cases for qs:
+       q1 = G
+       q2 = -q3
+       q3 = -q2
+       Symmetry operations:
+         q1: 48  TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+         q2: 12  TFTFFFTFTFFFTFFFFFFTFFFFFTTTFFFFTTTTTFFFFFFTFTFF
+         q3: 12  TFTFFFTFTFFFTFFFFFFTFFFFFTTTFFFFTTTTTFFFFFFTFTFF
+       Symmetry common to all q vectors:
+             TFTFFFTFTFFFTFFFFFFTFFFFFTTTFFFFTTTTTFFFFFFTFTFF
+         -->16 symmetry operation(s) have been found
+ REMARK: q -> -q symmetry yet unsupported in d3q.x
+         individual q --> -q operations:  F F F
+       Reading patterns and q-point for q1
+       Reading patterns and q-point for q2
+       Reading patterns and q-point for q3
+         --> taking c.c. of patterns for q3
+       Symmetry information for Gamma associated with q1
+
+     Symmetry analysis done
+     =================== setup done ====================
+
+
+
+     =============== run_nscf_d3 start
+
+     Starting non-scf calculation of ground state wavefunctions.
+
+     WARNING: check_stop already initialized
+       * has time reversal symmetry.
+     Total number of kpoints:
+       --> after reducing symmetry:    10
+       --> after including k+/-q_i (kunit):    30 (3)
+
+     --> output from 'electrons' written to ./tmp//nscf_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2.out
+
+     Writing all to output data dir ./tmp//D3_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2/MgO.save/ :
+     XML data file, pseudopotentials, collected wavefunctions
+
+     =============== run_nscf_d3 done
+
+     =============== allocate_d3 start
+
+     =============== allocate_d3 done
+
+     ============== openfile_drho start
+
+     Opening files of charge density derivative.
+         q1 --> opening: drho.0_0_0
+         q2 --> opening: drho.0_-1o2_-1o2
+         q3 --> not opening: drho.0_-1o2_-1o2
+
+     ============== openfile_drho done
+
+     ================ openfild3 start
+
+     ================ openfild3 done
+     u: 301   recl:     93312   ext:                     drho.0_0_0   tmp: FILDRHO/
+     u: 302   recl:     93312   ext:               drho.0_-1o2_-1o2   tmp: FILDRHO/
+     u:  20   recl:     17808   ext:                            wfc   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2/
+     u:5022   recl:     17808   ext:                        dq2pq2.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2/
+     u:6022   recl:       128   ext:                      pdvq2pq2.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2/
+     u:5023   recl:     17808   ext:                        dq2pq3.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2/
+     u:6023   recl:       128   ext:                      pdvq2pq3.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2/
+     u:5021   recl:     17808   ext:                        dq2pq1.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2/
+     u:6021   recl:       128   ext:                      pdvq2pq1.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2/
+     u:5032   recl:     17808   ext:                        dq3pq2.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2/
+     u:6032   recl:       128   ext:                      pdvq3pq2.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2/
+     u:5033   recl:     17808   ext:                        dq3pq3.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2/
+     u:6033   recl:       128   ext:                      pdvq3pq3.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2/
+     u:5031   recl:     17808   ext:                        dq3pq1.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2/
+     u:6031   recl:       128   ext:                      pdvq3pq1.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2/
+     u:5012   recl:     17808   ext:                        dq1pq2.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2/
+     u:6012   recl:       128   ext:                      pdvq1pq2.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2/
+     u:5013   recl:     17808   ext:                        dq1pq3.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2/
+     u:6013   recl:       128   ext:                      pdvq1pq3.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2/
+     u:5011   recl:     17808   ext:                        dq1pq1.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2/
+     u:6011   recl:       128   ext:                      pdvq1pq1.   tmp: ./tmp//D3_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2/
+
+     ================= d3_init start
+     alpha_pv:     10.6174
+
+     ================= d3_init done
+
+     ========== d3_check_permutations start
+     Looking for equivalent permutations of q vectors
+       Permutation 1 (123) has to be computed explicitly
+       Permutation 2 (132) can be obtained from 1 (123) with c.c.
+       Permutation 3 (213) has to be computed explicitly
+       Permutation 4 (231) has to be computed explicitly
+       Permutation 5 (312) can be obtained from 3 (213) with c.c.
+       Permutation 6 (321) can be obtained from 4 (231) with c.c.
+     3 inequivalent permutations were found
+
+     ========== d3_check_permutations done
+     D3_toten     :     13.33s CPU     14.07s WALL
+
+
+     ================== add core start
+
+     Adding derivative of core charge
+     d3_add_rho_core   cpu time:     0.37 sec    Total time:       14.07 sec
+
+     ================== add core done
+
+     ===================================================
+     = Nscf calculation of the perturbed wavefunctions =
+     ===================================================
+
+     Computing P_c^q1 |d^q1 psi_k>
+         pert=    1     time taken/total=      0.7/     14.8 secs     av.it.  28.5
+         pert=    2     time taken/total=      0.7/     15.5 secs     av.it.  29.3
+
+     Skipping P_c^G |d^q1 psi_k-q1>
+       --> already done as P_c^q1 |d^q1 psi_k+q1>
+
+     Skipping P_c^-q1 |d^-q1 psi_k>
+       --> already done as P_c^q1 |d^q1 psi_k+q1>
+
+     Skipping P_c^G |d^-q1 psi_k+q1>
+       --> already done as P_c^q1 |d^q1 psi_k+q1>
+
+     Computing P_c^q2 |d^q2 psi_k>
+         pert=    1     time taken/total=      0.2/     15.7 secs     av.it.  27.1
+         pert=    2     time taken/total=      0.2/     16.0 secs     av.it.  28.1
+         pert=    3     time taken/total=      0.5/     16.4 secs     av.it.  28.6
+         pert=    4     time taken/total=      0.5/     16.9 secs     av.it.  27.2
+
+     Computing P_c^G |d^q2 psi_k-q2>
+         pert=    1     time taken/total=      0.2/     17.1 secs     av.it.  27.1
+         pert=    2     time taken/total=      0.2/     17.4 secs     av.it.  28.0
+         pert=    3     time taken/total=      0.5/     17.9 secs     av.it.  28.4
+         pert=    4     time taken/total=      0.5/     18.3 secs     av.it.  27.2
+
+     Computing <psi_k-q2 |d^-q2V| psi_k>
+
+     Computing <psi_k |d^-q2V| psi_k+q2>
+
+     Skipping <psi_k+q3 |d^q3V| psi_k>
+       --> already done as <psi_k+q3 |d^q3V| psi_k+q1>
+
+     Skipping <psi_k |d^q3V| psi_k-q3>
+       --> already done as <psi_k+q1 |d^q3V| psi_k+q2>
+
+     Skipping P_c^-q3 |d^-q3 psi_k>
+       --> already done as P_c^q2 |d^q2 psi_k+q1>
+
+     Skipping P_c^G |d^-q3 psi_k+q3>
+       --> already done as P_c^q1 |d^q2 psi_k+q3>
+
+     Computing <psi_k-q3 |d^q1V| psi_k+q2>
+
+     Computing <psi_k-q2 |d^q1V| psi_k+q3>
+
+     Skipping <psi_k-q3 |d^q2V| psi_k+q1>
+       --> already done as <psi_k+q2 |d^q2V| psi_k+q1>
+
+     Skipping <psi_k-q1 |d^q2V| psi_k+q3>
+       --> already done as <psi_k+q1 |d^q2V| psi_k+q3>
+
+     Skipping <psi_k-q2 |d^q3V| psi_k+q1>
+       --> already done as <psi_k+q3 |d^q3V| psi_k+q1>
+
+     Skipping <psi_k-q1 |d^q3V| psi_k+q2>
+       --> already done as <psi_k+q1 |d^q3V| psi_k+q2>
+
+
+     generate_dwfc   cpu time:     4.69 sec    Total time:       18.75 sec
+
+     ================== nscf dpsi done =================
+
+
+     ================== precomp start
+
+     Pre-computing < Pc dpsi_(k+X)/du(-X)| dH/du(Y) | psi_k-Y >
+     gen_dpsi1dv2psi     cpu time:     0.00 sec    Total time:       18.75 sec
+
+     ================== precomp done
+
+     ================== dpdvdp start
+
+     Calculating the matrix elements <dpsi |dH |dpsi>
+       <d^-q3 psi_k|d^q2  V|d^q1  psi_k>
+       <d^-q3 psi_k|d^q1  V|d^q2  psi_k>
+       <d^-q1 psi_k|d^q3  V|d^q2  psi_k>
+     dpsi1dv2dpsi3 cpu time:     1.26 sec    Total time:       20.02 sec
+
+     ================== dpdvdp done
+
+     ================== dpdpdv start
+
+     Calculating the matrix elements <dpsi|dpsi>< psi|dH|psi> 
+       <d_-q3 psi_k+q3| d_q1 psi_k-q1> <psi_k-q1|d_q2 H|psi_k+q3>
+       <d_-q3 psi_k+q3| d_q2 psi_k-q2> <psi_k-q2|d_q1 H|psi_k+q3>
+       <d_-q1 psi_k+q1| d_q2 psi_k-q2> <psi_k-q2|d_q3 H|psi_k+q1>
+     dpsi1dpsi2dv3 cpu time:     0.03 sec    Total time:       20.05 sec
+
+     ================== dpdpdv done
+
+     ================== dpd2v start
+
+     Calculating the matrix elements <psi |d^2 v |dpsi>
+       <d_q1 psi_k| d^2_(q2,q3) V|psi_k>
+       <d_q2 psi_k| d^2_(q1,q3) V|psi_k>
+     drhod2v       cpu time:     0.27 sec    Total time:       20.32 sec
+
+     ================== dpd2v done
+
+     =================== rho d3v start =================
+
+
+     Calculating the matrix elements <psi |d^3v |psi>
+     d3vrho        cpu time:     0.06 sec    Total time:       20.38 sec
+
+     =================== rho d3v done ==================
+
+
+     ================== ewald start
+
+     Calculating the Ewald contribution
+
+     Alpha used in Ewald sum =   2.61
+     d3ionq        cpu time:     0.08 sec    Total time:       20.46 sec
+
+     ================== ewald done
+
+     ================ exc contrib start
+
+     Calculating the exchange-correlation contribution with GGA
+       q1 q2 q3 
+       q2 q1 q3 
+       q2 q3 q1 
+     d3_exc        cpu time:     0.54 sec    Total time:       21.00 sec
+
+     ================ exc contrib done
+
+     =============== computing D3 start
+
+     Symmetrizing and writing the tensor to disc
+
+     CALLing d3matrix
+       * imposing hermiticity on idx 2,3
+       * symmetrizing with 16 sym.ops.
+       point #  1  : star #  1  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.0_0_0_Q2.0_-1o2_-1o2_Q3.0_1o2_1o2
+       point #  2  : star #  2  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.0_0_0_Q2.1o2_0_1o2_Q3.-1o2_0_-1o2
+       point #  3  : star #  3  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.0_0_0_Q2.1o2_1o2_0_Q3.-1o2_-1o2_0
+     d3matrix      cpu time:     0.00 sec    Total time:       21.00 sec
+
+     =============== computing D3 done
+
+     ================== cleanup start
+ 
+     D3TOTEN      :     19.90s CPU     21.00s WALL (       3 calls)
+     --> wfc and dwfc
+     nscf         :      1.08s CPU      1.14s WALL (       3 calls)
+     generate_dwf :     12.73s CPU     13.34s WALL (       3 calls)
+     --> matrix elements
+     dpsi1dv2dpsi :      3.58s CPU      3.77s WALL (       7 calls)
+     dpsi1dpsi2dv :      0.09s CPU      0.11s WALL (       7 calls)
+     dq1rhodq23v  :      0.74s CPU      0.75s WALL (       5 calls)
+     rhodq123v    :      0.19s CPU      0.19s WALL (       3 calls)
+     d3ionq       :      0.24s CPU      0.24s WALL (       3 calls)
+     d3matrix     :      0.00s CPU      0.01s WALL (       3 calls)
+     --> total I/O
+     davcio       :      0.24s CPU      0.36s WALL (   13815 calls)
+
+     ================== cleanup done
+
+     ===================================================
+     =             Starting D3 calculation             =
+     ===================================================
+     =     triplet    4 (    4 of    5,  60% done)     =
+     ===================================================
+     =    q1 = (    0.500000  -0.500000   0.500000 )   =
+     =    q2 = (   -0.500000  -0.500000  -0.500000 )   =
+     =    q3 = (    0.000000   1.000000   0.000000 )   =
+     ===================================================
+     Temporary directory set to:
+       ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     SCF rho copied to D3 tmp dir
+     Scanning for fildrho files...
+         --> drho file for q1 found as 'drho.0_0_-1o2'
+         --> drho file for q2 found as 'drho.0_1o2_0'
+         --> drho file for q3 found as 'drho.0_-1o2_-1o2'
+       REMARK: restart not tested, skipping
+     ================== setup started ==================
+     Special cases for qs:
+       q1 : no special case detected
+       q2 : no special case detected
+       q3 : no special case detected
+       Symmetry operations:
+         q1: 48  TTTTFFFFFFFFFFFFFFFTFFFFFTTTFFFFTTTTFFFFFFFFFFFF
+         q2: 16  TTTTFFFFFFFFFFFFTFFFTTFFFFFFFTFFFFFFTTFFTFFFTFFF
+         q3: 16  TTTTTTTTTTTTTTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+       Symmetry common to all q vectors:
+             TTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+         --> 4 symmetry operation(s) have been found
+ REMARK: q -> -q symmetry yet unsupported in d3q.x
+         individual q --> -q operations:  F F F
+       Reading patterns and q-point for q1
+       Reading patterns and q-point for q2
+         --> drho of q2 ( -0.5000 -0.5000 -0.5000) was computed by ph.x for (  0.5000  0.5000  0.5000)
+       Reading patterns and q-point for q3
+         --> drho of q3 (  0.0000  1.0000  0.0000) was computed by ph.x for (  0.0000 -1.0000  0.0000)
+
+     Symmetry analysis done
+     =================== setup done ====================
+
+
+
+     =============== run_nscf_d3 start
+
+     Starting non-scf calculation of ground state wavefunctions.
+
+     WARNING: check_stop already initialized
+       * has time reversal symmetry.
+     Total number of kpoints:
+       --> after reducing symmetry:    34
+       --> after including k+/-q_i (kunit):   238 (7)
+
+     --> output from 'electrons' written to ./tmp//nscf_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2.out
+
+     Writing all to output data dir ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/MgO.save/ :
+     XML data file, pseudopotentials, collected wavefunctions
+
+     =============== run_nscf_d3 done
+
+     =============== allocate_d3 start
+
+     =============== allocate_d3 done
+
+     ============== openfile_drho start
+
+     Opening files of charge density derivative.
+       Translating drho from xq=(  0.5000  0.5000  0.5000) to xq=(  -0.50000  -0.50000  -0.50000) for point q2
+         --> new drho stored to 'drho.0_1o2_0_newq2'
+       Translating drho from xq=(  0.0000 -1.0000  0.0000) to xq=(   0.00000   1.00000   0.00000) for point q3
+         --> new drho stored to 'drho.0_-1o2_-1o2_newq3'
+         q1 --> opening: drho.0_0_-1o2
+         q2 --> just opened: drho.0_1o2_0_newq2
+         q3 --> just opened: drho.0_-1o2_-1o2_newq3
+
+     ============== openfile_drho done
+
+     ================ openfild3 start
+
+     ================ openfild3 done
+     u: 302   recl:     93312   ext:             drho.0_1o2_0_newq2   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u: 303   recl:     93312   ext:         drho.0_-1o2_-1o2_newq3   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u: 301   recl:     93312   ext:                  drho.0_0_-1o2   tmp: FILDRHO/
+     u:  20   recl:     18000   ext:                            wfc   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5077   recl:     18000   ext:                      d-q3p-q3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6077   recl:       128   ext:                    pdv-q3p-q3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5078   recl:     18000   ext:                      d-q3p-q2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6078   recl:       128   ext:                    pdv-q3p-q2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5079   recl:     18000   ext:                      d-q3p-q1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6079   recl:       128   ext:                    pdv-q3p-q1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5070   recl:     18000   ext:                        d-q3pG.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6070   recl:       128   ext:                      pdv-q3pG.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5071   recl:     18000   ext:                       d-q3pq1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6071   recl:       128   ext:                     pdv-q3pq1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5072   recl:     18000   ext:                       d-q3pq2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6072   recl:       128   ext:                     pdv-q3pq2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5073   recl:     18000   ext:                       d-q3pq3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6073   recl:       128   ext:                     pdv-q3pq3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5087   recl:     18000   ext:                      d-q2p-q3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6087   recl:       128   ext:                    pdv-q2p-q3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5088   recl:     18000   ext:                      d-q2p-q2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6088   recl:       128   ext:                    pdv-q2p-q2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5089   recl:     18000   ext:                      d-q2p-q1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6089   recl:       128   ext:                    pdv-q2p-q1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5080   recl:     18000   ext:                        d-q2pG.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6080   recl:       128   ext:                      pdv-q2pG.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5081   recl:     18000   ext:                       d-q2pq1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6081   recl:       128   ext:                     pdv-q2pq1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5082   recl:     18000   ext:                       d-q2pq2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6082   recl:       128   ext:                     pdv-q2pq2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5083   recl:     18000   ext:                       d-q2pq3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6083   recl:       128   ext:                     pdv-q2pq3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5097   recl:     18000   ext:                      d-q1p-q3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6097   recl:       128   ext:                    pdv-q1p-q3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5098   recl:     18000   ext:                      d-q1p-q2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6098   recl:       128   ext:                    pdv-q1p-q2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5099   recl:     18000   ext:                      d-q1p-q1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6099   recl:       128   ext:                    pdv-q1p-q1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5090   recl:     18000   ext:                        d-q1pG.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6090   recl:       128   ext:                      pdv-q1pG.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5091   recl:     18000   ext:                       d-q1pq1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6091   recl:       128   ext:                     pdv-q1pq1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5092   recl:     18000   ext:                       d-q1pq2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6092   recl:       128   ext:                     pdv-q1pq2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5093   recl:     18000   ext:                       d-q1pq3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6093   recl:       128   ext:                     pdv-q1pq3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5007   recl:     18000   ext:                        dGp-q3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6007   recl:       128   ext:                      pdvGp-q3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5008   recl:     18000   ext:                        dGp-q2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6008   recl:       128   ext:                      pdvGp-q2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5009   recl:     18000   ext:                        dGp-q1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6009   recl:       128   ext:                      pdvGp-q1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5000   recl:     18000   ext:                          dGpG.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6000   recl:       128   ext:                        pdvGpG.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5001   recl:     18000   ext:                         dGpq1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6001   recl:       128   ext:                       pdvGpq1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5002   recl:     18000   ext:                         dGpq2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6002   recl:       128   ext:                       pdvGpq2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5003   recl:     18000   ext:                         dGpq3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6003   recl:       128   ext:                       pdvGpq3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5017   recl:     18000   ext:                       dq1p-q3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6017   recl:       128   ext:                     pdvq1p-q3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5018   recl:     18000   ext:                       dq1p-q2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6018   recl:       128   ext:                     pdvq1p-q2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5019   recl:     18000   ext:                       dq1p-q1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6019   recl:       128   ext:                     pdvq1p-q1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5010   recl:     18000   ext:                         dq1pG.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6010   recl:       128   ext:                       pdvq1pG.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5011   recl:     18000   ext:                        dq1pq1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6011   recl:       128   ext:                      pdvq1pq1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5012   recl:     18000   ext:                        dq1pq2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6012   recl:       128   ext:                      pdvq1pq2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5013   recl:     18000   ext:                        dq1pq3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6013   recl:       128   ext:                      pdvq1pq3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5027   recl:     18000   ext:                       dq2p-q3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6027   recl:       128   ext:                     pdvq2p-q3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5028   recl:     18000   ext:                       dq2p-q2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6028   recl:       128   ext:                     pdvq2p-q2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5029   recl:     18000   ext:                       dq2p-q1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6029   recl:       128   ext:                     pdvq2p-q1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5020   recl:     18000   ext:                         dq2pG.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6020   recl:       128   ext:                       pdvq2pG.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5021   recl:     18000   ext:                        dq2pq1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6021   recl:       128   ext:                      pdvq2pq1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5022   recl:     18000   ext:                        dq2pq2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6022   recl:       128   ext:                      pdvq2pq2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5023   recl:     18000   ext:                        dq2pq3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6023   recl:       128   ext:                      pdvq2pq3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5037   recl:     18000   ext:                       dq3p-q3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6037   recl:       128   ext:                     pdvq3p-q3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5038   recl:     18000   ext:                       dq3p-q2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6038   recl:       128   ext:                     pdvq3p-q2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5039   recl:     18000   ext:                       dq3p-q1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6039   recl:       128   ext:                     pdvq3p-q1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5030   recl:     18000   ext:                         dq3pG.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6030   recl:       128   ext:                       pdvq3pG.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5031   recl:     18000   ext:                        dq3pq1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6031   recl:       128   ext:                      pdvq3pq1.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5032   recl:     18000   ext:                        dq3pq2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6032   recl:       128   ext:                      pdvq3pq2.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:5033   recl:     18000   ext:                        dq3pq3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+     u:6033   recl:       128   ext:                      pdvq3pq3.   tmp: ./tmp//D3_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2/
+
+     ================= d3_init start
+     alpha_pv:     10.6425
+
+     ================= d3_init done
+
+     ========== d3_check_permutations start
+     Looking for equivalent permutations of q vectors
+       Permutation 1 (123) has to be computed explicitly
+       Permutation 2 (132) has to be computed explicitly
+       Permutation 3 (213) has to be computed explicitly
+       Permutation 4 (231) has to be computed explicitly
+       Permutation 5 (312) has to be computed explicitly
+       Permutation 6 (321) has to be computed explicitly
+     6 inequivalent permutations were found
+
+     ========== d3_check_permutations done
+     D3_toten     :     22.32s CPU     23.55s WALL
+
+
+     ================== add core start
+
+     Adding derivative of core charge
+     d3_add_rho_core   cpu time:     2.55 sec    Total time:       23.55 sec
+
+     ================== add core done
+
+     ===================================================
+     = Nscf calculation of the perturbed wavefunctions =
+     ===================================================
+
+     Computing P_c^q1 |d^q1 psi_k>
+         pert=    1     time taken/total=      0.8/     24.3 secs     av.it.  26.4
+         pert=    2     time taken/total=      1.7/     26.0 secs     av.it.  28.1
+         pert=    3     time taken/total=      0.8/     26.8 secs     av.it.  27.7
+         pert=    4     time taken/total=      1.6/     28.4 secs     av.it.  29.3
+
+     Computing P_c^G |d^q1 psi_k-q1>
+         pert=    1     time taken/total=      0.8/     29.2 secs     av.it.  26.9
+         pert=    2     time taken/total=      1.6/     30.8 secs     av.it.  28.4
+         pert=    3     time taken/total=      0.8/     31.6 secs     av.it.  28.0
+         pert=    4     time taken/total=      1.7/     33.3 secs     av.it.  29.4
+
+     Computing P_c^-q1 |d^-q1 psi_k>
+         pert=    1     time taken/total=      0.7/     34.0 secs     av.it.  26.5
+         pert=    2     time taken/total=      1.5/     35.6 secs     av.it.  28.1
+         pert=    3     time taken/total=      0.8/     36.4 secs     av.it.  27.7
+         pert=    4     time taken/total=      1.7/     38.0 secs     av.it.  29.3
+
+     Computing P_c^G |d^-q1 psi_k+q1>
+         pert=    1     time taken/total=      0.8/     38.8 secs     av.it.  26.9
+         pert=    2     time taken/total=      1.6/     40.4 secs     av.it.  28.4
+         pert=    3     time taken/total=      0.8/     41.2 secs     av.it.  27.9
+         pert=    4     time taken/total=      1.6/     42.8 secs     av.it.  29.4
+
+     Computing P_c^q2 |d^q2 psi_k>
+         pert=    1     time taken/total=      0.7/     43.5 secs     av.it.  26.4
+         pert=    2     time taken/total=      1.5/     45.0 secs     av.it.  28.1
+         pert=    3     time taken/total=      0.8/     45.8 secs     av.it.  27.6
+         pert=    4     time taken/total=      1.7/     47.5 secs     av.it.  29.3
+
+     Computing P_c^G |d^q2 psi_k-q2>
+         pert=    1     time taken/total=      0.8/     48.3 secs     av.it.  26.9
+         pert=    2     time taken/total=      1.6/     49.9 secs     av.it.  28.4
+         pert=    3     time taken/total=      0.8/     50.7 secs     av.it.  27.9
+         pert=    4     time taken/total=      1.6/     52.3 secs     av.it.  29.5
+
+     Computing P_c^-q2 |d^-q2 psi_k>
+         pert=    1     time taken/total=      0.8/     53.1 secs     av.it.  26.4
+         pert=    2     time taken/total=      1.6/     54.7 secs     av.it.  28.1
+         pert=    3     time taken/total=      0.8/     55.4 secs     av.it.  27.7
+         pert=    4     time taken/total=      1.7/     57.1 secs     av.it.  29.3
+
+     Computing P_c^G |d^-q2 psi_k+q2>
+         pert=    1     time taken/total=      0.8/     57.9 secs     av.it.  26.9
+         pert=    2     time taken/total=      1.6/     59.5 secs     av.it.  28.4
+         pert=    3     time taken/total=      0.8/     60.3 secs     av.it.  27.9
+         pert=    4     time taken/total=      1.6/     61.9 secs     av.it.  29.4
+
+     Computing P_c^q3 |d^q3 psi_k>
+         pert=    1     time taken/total=      0.8/     62.7 secs     av.it.  27.5
+         pert=    2     time taken/total=      0.8/     63.5 secs     av.it.  28.4
+         pert=    3     time taken/total=      1.6/     65.1 secs     av.it.  28.7
+         pert=    4     time taken/total=      1.6/     66.7 secs     av.it.  27.7
+
+     Computing P_c^G |d^q3 psi_k-q3>
+         pert=    1     time taken/total=      0.8/     67.5 secs     av.it.  27.4
+         pert=    2     time taken/total=      0.8/     68.4 secs     av.it.  28.4
+         pert=    3     time taken/total=      1.6/     70.0 secs     av.it.  28.7
+         pert=    4     time taken/total=      1.5/     71.5 secs     av.it.  27.8
+
+     Computing P_c^-q3 |d^-q3 psi_k>
+         pert=    1     time taken/total=      0.8/     72.3 secs     av.it.  27.4
+         pert=    2     time taken/total=      0.8/     73.1 secs     av.it.  28.4
+         pert=    3     time taken/total=      1.6/     74.7 secs     av.it.  28.7
+         pert=    4     time taken/total=      1.6/     76.3 secs     av.it.  27.8
+
+     Computing P_c^G |d^-q3 psi_k+q3>
+         pert=    1     time taken/total=      0.8/     77.1 secs     av.it.  27.4
+         pert=    2     time taken/total=      0.8/     77.9 secs     av.it.  28.4
+         pert=    3     time taken/total=      1.6/     79.5 secs     av.it.  28.7
+         pert=    4     time taken/total=      1.6/     81.1 secs     av.it.  27.8
+
+     Computing <psi_k-q3 |d^q1V| psi_k+q2>
+
+     Computing <psi_k-q2 |d^q1V| psi_k+q3>
+
+     Computing <psi_k-q3 |d^q2V| psi_k+q1>
+
+     Computing <psi_k-q1 |d^q2V| psi_k+q3>
+
+     Computing <psi_k-q2 |d^q3V| psi_k+q1>
+
+     Computing <psi_k-q1 |d^q3V| psi_k+q2>
+
+
+     generate_dwfc   cpu time:    59.24 sec    Total time:       82.78 sec
+
+     ================== nscf dpsi done =================
+
+
+     ================== precomp start
+
+     Pre-computing < Pc dpsi_(k+X)/du(-X)| dH/du(Y) | psi_k-Y >
+     gen_dpsi1dv2psi     cpu time:     0.00 sec    Total time:       82.78 sec
+
+     ================== precomp done
+
+     ================== dpdvdp start
+
+     Calculating the matrix elements <dpsi |dH |dpsi>
+       <d^-q3 psi_k|d^q2  V|d^q1  psi_k>
+       <d^-q2 psi_k|d^q3  V|d^q1  psi_k>
+       <d^-q3 psi_k|d^q1  V|d^q2  psi_k>
+       <d^-q1 psi_k|d^q3  V|d^q2  psi_k>
+       <d^-q2 psi_k|d^q1  V|d^q3  psi_k>
+       <d^-q1 psi_k|d^q2  V|d^q3  psi_k>
+     dpsi1dv2dpsi3 cpu time:     8.43 sec    Total time:       91.21 sec
+
+     ================== dpdvdp done
+
+     ================== dpdpdv start
+
+     Calculating the matrix elements <dpsi|dpsi>< psi|dH|psi> 
+       <d_-q3 psi_k+q3| d_q1 psi_k-q1> <psi_k-q1|d_q2 H|psi_k+q3>
+       <d_-q2 psi_k+q2| d_q1 psi_k-q1> <psi_k-q1|d_q3 H|psi_k+q2>
+       <d_-q3 psi_k+q3| d_q2 psi_k-q2> <psi_k-q2|d_q1 H|psi_k+q3>
+       <d_-q1 psi_k+q1| d_q2 psi_k-q2> <psi_k-q2|d_q3 H|psi_k+q1>
+       <d_-q2 psi_k+q2| d_q3 psi_k-q3> <psi_k-q3|d_q1 H|psi_k+q2>
+       <d_-q1 psi_k+q1| d_q3 psi_k-q3> <psi_k-q3|d_q2 H|psi_k+q1>
+     dpsi1dpsi2dv3 cpu time:     0.19 sec    Total time:       91.40 sec
+
+     ================== dpdpdv done
+
+     ================== dpd2v start
+
+     Calculating the matrix elements <psi |d^2 v |dpsi>
+       <d_q1 psi_k| d^2_(q2,q3) V|psi_k>
+       <d_q2 psi_k| d^2_(q1,q3) V|psi_k>
+       <d_q3 psi_k| d^2_(q1,q2) V|psi_k>
+     drhod2v       cpu time:     1.41 sec    Total time:       92.81 sec
+
+     ================== dpd2v done
+
+     =================== rho d3v start =================
+
+
+     Calculating the matrix elements <psi |d^3v |psi>
+     d3vrho        cpu time:     0.21 sec    Total time:       93.02 sec
+
+     =================== rho d3v done ==================
+
+
+     ================== ewald start
+
+     Calculating the Ewald contribution
+
+     Alpha used in Ewald sum =   2.61
+     d3ionq        cpu time:     0.08 sec    Total time:       93.10 sec
+
+     ================== ewald done
+
+     ================ exc contrib start
+
+     Calculating the exchange-correlation contribution with GGA
+       q1 q2 q3 
+       q1 q3 q2 
+       q2 q1 q3 
+       q2 q3 q1 
+       q3 q1 q2 
+       q3 q2 q1 
+     d3_exc        cpu time:     1.14 sec    Total time:       94.25 sec
+
+     ================ exc contrib done
+
+     =============== computing D3 start
+
+     Symmetrizing and writing the tensor to disc
+
+     CALLing d3matrix
+       * symmetrizing with  4 sym.ops.
+       point #  1  : star #  1  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.0_0_-1o2_Q2.0_-1o2_0_Q3.0_1o2_1o2
+       point #  2  : star #  2  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.-1o2_0_0_Q2.1o2_1o2_1o2_Q3.0_-1o2_-1o2
+       point #  3  : star #  3  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.1o2_1o2_1o2_Q2.-1o2_0_0_Q3.0_-1o2_-1o2
+       point #  4  : star #  4  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.0_1o2_0_Q2.0_0_1o2_Q3.0_-1o2_-1o2
+       point #  5  : star #  5  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.1o2_1o2_1o2_Q2.0_-1o2_0_Q3.-1o2_0_-1o2
+       point #  6  : star #  6  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.-1o2_0_0_Q2.0_0_-1o2_Q3.1o2_0_1o2
+       point #  7  : star #  7  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.0_-1o2_0_Q2.1o2_1o2_1o2_Q3.-1o2_0_-1o2
+       point #  8  : star #  8  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.0_0_-1o2_Q2.1o2_1o2_1o2_Q3.-1o2_-1o2_0
+       point #  9  : star #  9  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.-1o2_0_0_Q2.0_-1o2_0_Q3.1o2_1o2_0
+       point # 10  : star # 10  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.0_-1o2_0_Q2.-1o2_0_0_Q3.1o2_1o2_0
+       point # 11  : star # 11  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.1o2_1o2_1o2_Q2.0_0_-1o2_Q3.-1o2_-1o2_0
+       point # 12  : star # 12  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.0_0_1o2_Q2.1o2_0_0_Q3.-1o2_0_-1o2
+     d3matrix      cpu time:     0.01 sec    Total time:       94.26 sec
+
+     =============== computing D3 done
+
+     ================== cleanup start
+ 
+     D3TOTEN      :     90.58s CPU     94.27s WALL (       4 calls)
+     --> wfc and dwfc
+     nscf         :      3.49s CPU      3.66s WALL (       4 calls)
+     generate_dwf :     70.03s CPU     72.57s WALL (       4 calls)
+     --> matrix elements
+     dpsi1dv2dpsi :     11.77s CPU     12.19s WALL (      13 calls)
+     dpsi1dpsi2dv :      0.23s CPU      0.30s WALL (      13 calls)
+     dq1rhodq23v  :      2.11s CPU      2.16s WALL (       8 calls)
+     rhodq123v    :      0.40s CPU      0.40s WALL (       4 calls)
+     d3ionq       :      0.32s CPU      0.32s WALL (       4 calls)
+     d3matrix     :      0.01s CPU      0.02s WALL (       4 calls)
+     --> total I/O
+     davcio       :      0.68s CPU      0.93s WALL (   46404 calls)
+
+     ================== cleanup done
+
+     ===================================================
+     =             Starting D3 calculation             =
+     ===================================================
+     =     triplet    5 (    5 of    5,  80% done)     =
+     ===================================================
+     =    q1 = (    0.000000  -1.000000   0.000000 )   =
+     =    q2 = (    1.000000   0.000000   0.000000 )   =
+     =    q3 = (   -1.000000   1.000000   0.000000 )   =
+     ===================================================
+     Temporary directory set to:
+       ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     SCF rho copied to D3 tmp dir
+     Scanning for fildrho files...
+         --> drho file for q1 found as 'drho.0_-1o2_-1o2'
+         --> drho file for q2 found as 'drho.1o2_0_1o2'
+         --> drho file for q3 found as 'drho.-1o2_-1o2_0'
+       REMARK: restart not tested, skipping
+     ================== setup started ==================
+     Special cases for qs:
+       q1 : no special case detected
+       q2 : no special case detected
+       q3 : no special case detected
+       Symmetry operations:
+         q1: 12  TTTTTTTTTTTTTTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+         q2: 12  TFTFTTTTTFFFFTFFFFFFFFFFFFFTFFFFTFFFTTTTFFFTFTFF
+         q3: 16  TFTFTTTTTFFFFTFFFFFFFTFFTTTFTTTTFFFFFFFFFFFFFFFF
+       Symmetry common to all q vectors:
+             TFTFTTTTTFFFFTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+         --> 8 symmetry operation(s) have been found
+ REMARK: q -> -q symmetry yet unsupported in d3q.x
+         individual q --> -q operations:  F F F
+       Reading patterns and q-point for q1
+       Reading patterns and q-point for q2
+         --> drho of q2 (  1.0000  0.0000  0.0000) was computed by ph.x for ( -1.0000  0.0000  0.0000)
+       Reading patterns and q-point for q3
+         --> drho of q3 ( -1.0000  1.0000  0.0000) was computed by ph.x for (  0.0000  0.0000 -1.0000)
+
+     Symmetry analysis done
+     =================== setup done ====================
+
+
+
+     =============== run_nscf_d3 start
+
+     Starting non-scf calculation of ground state wavefunctions.
+
+     WARNING: check_stop already initialized
+       * has time reversal symmetry.
+     Total number of kpoints:
+       --> after reducing symmetry:    14
+       --> after including k+/-q_i (kunit):    98 (7)
+
+     --> output from 'electrons' written to ./tmp//nscf_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1.out
+
+     Writing all to output data dir ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/MgO.save/ :
+     XML data file, pseudopotentials, collected wavefunctions
+
+     =============== run_nscf_d3 done
+
+     =============== allocate_d3 start
+
+     =============== allocate_d3 done
+
+     ============== openfile_drho start
+
+     Opening files of charge density derivative.
+       Translating drho from xq=( -1.0000  0.0000  0.0000) to xq=(   1.00000   0.00000   0.00000) for point q2
+         --> new drho stored to 'drho.1o2_0_1o2_newq2'
+       Translating drho from xq=(  0.0000  0.0000 -1.0000) to xq=(  -1.00000   1.00000   0.00000) for point q3
+         --> new drho stored to 'drho.-1o2_-1o2_0_newq3'
+         q1 --> opening: drho.0_-1o2_-1o2
+         q2 --> just opened: drho.1o2_0_1o2_newq2
+         q3 --> just opened: drho.-1o2_-1o2_0_newq3
+
+     ============== openfile_drho done
+
+     ================ openfild3 start
+
+     ================ openfild3 done
+     u: 302   recl:     93312   ext:           drho.1o2_0_1o2_newq2   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u: 303   recl:     93312   ext:         drho.-1o2_-1o2_0_newq3   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u: 301   recl:     93312   ext:               drho.0_-1o2_-1o2   tmp: FILDRHO/
+     u:  20   recl:     17616   ext:                            wfc   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5077   recl:     17616   ext:                      d-q3p-q3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6077   recl:       128   ext:                    pdv-q3p-q3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5078   recl:     17616   ext:                      d-q3p-q2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6078   recl:       128   ext:                    pdv-q3p-q2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5079   recl:     17616   ext:                      d-q3p-q1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6079   recl:       128   ext:                    pdv-q3p-q1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5070   recl:     17616   ext:                        d-q3pG.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6070   recl:       128   ext:                      pdv-q3pG.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5071   recl:     17616   ext:                       d-q3pq1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6071   recl:       128   ext:                     pdv-q3pq1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5072   recl:     17616   ext:                       d-q3pq2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6072   recl:       128   ext:                     pdv-q3pq2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5073   recl:     17616   ext:                       d-q3pq3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6073   recl:       128   ext:                     pdv-q3pq3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5087   recl:     17616   ext:                      d-q2p-q3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6087   recl:       128   ext:                    pdv-q2p-q3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5088   recl:     17616   ext:                      d-q2p-q2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6088   recl:       128   ext:                    pdv-q2p-q2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5089   recl:     17616   ext:                      d-q2p-q1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6089   recl:       128   ext:                    pdv-q2p-q1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5080   recl:     17616   ext:                        d-q2pG.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6080   recl:       128   ext:                      pdv-q2pG.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5081   recl:     17616   ext:                       d-q2pq1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6081   recl:       128   ext:                     pdv-q2pq1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5082   recl:     17616   ext:                       d-q2pq2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6082   recl:       128   ext:                     pdv-q2pq2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5083   recl:     17616   ext:                       d-q2pq3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6083   recl:       128   ext:                     pdv-q2pq3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5097   recl:     17616   ext:                      d-q1p-q3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6097   recl:       128   ext:                    pdv-q1p-q3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5098   recl:     17616   ext:                      d-q1p-q2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6098   recl:       128   ext:                    pdv-q1p-q2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5099   recl:     17616   ext:                      d-q1p-q1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6099   recl:       128   ext:                    pdv-q1p-q1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5090   recl:     17616   ext:                        d-q1pG.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6090   recl:       128   ext:                      pdv-q1pG.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5091   recl:     17616   ext:                       d-q1pq1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6091   recl:       128   ext:                     pdv-q1pq1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5092   recl:     17616   ext:                       d-q1pq2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6092   recl:       128   ext:                     pdv-q1pq2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5093   recl:     17616   ext:                       d-q1pq3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6093   recl:       128   ext:                     pdv-q1pq3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5007   recl:     17616   ext:                        dGp-q3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6007   recl:       128   ext:                      pdvGp-q3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5008   recl:     17616   ext:                        dGp-q2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6008   recl:       128   ext:                      pdvGp-q2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5009   recl:     17616   ext:                        dGp-q1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6009   recl:       128   ext:                      pdvGp-q1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5000   recl:     17616   ext:                          dGpG.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6000   recl:       128   ext:                        pdvGpG.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5001   recl:     17616   ext:                         dGpq1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6001   recl:       128   ext:                       pdvGpq1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5002   recl:     17616   ext:                         dGpq2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6002   recl:       128   ext:                       pdvGpq2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5003   recl:     17616   ext:                         dGpq3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6003   recl:       128   ext:                       pdvGpq3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5017   recl:     17616   ext:                       dq1p-q3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6017   recl:       128   ext:                     pdvq1p-q3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5018   recl:     17616   ext:                       dq1p-q2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6018   recl:       128   ext:                     pdvq1p-q2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5019   recl:     17616   ext:                       dq1p-q1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6019   recl:       128   ext:                     pdvq1p-q1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5010   recl:     17616   ext:                         dq1pG.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6010   recl:       128   ext:                       pdvq1pG.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5011   recl:     17616   ext:                        dq1pq1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6011   recl:       128   ext:                      pdvq1pq1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5012   recl:     17616   ext:                        dq1pq2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6012   recl:       128   ext:                      pdvq1pq2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5013   recl:     17616   ext:                        dq1pq3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6013   recl:       128   ext:                      pdvq1pq3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5027   recl:     17616   ext:                       dq2p-q3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6027   recl:       128   ext:                     pdvq2p-q3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5028   recl:     17616   ext:                       dq2p-q2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6028   recl:       128   ext:                     pdvq2p-q2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5029   recl:     17616   ext:                       dq2p-q1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6029   recl:       128   ext:                     pdvq2p-q1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5020   recl:     17616   ext:                         dq2pG.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6020   recl:       128   ext:                       pdvq2pG.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5021   recl:     17616   ext:                        dq2pq1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6021   recl:       128   ext:                      pdvq2pq1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5022   recl:     17616   ext:                        dq2pq2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6022   recl:       128   ext:                      pdvq2pq2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5023   recl:     17616   ext:                        dq2pq3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6023   recl:       128   ext:                      pdvq2pq3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5037   recl:     17616   ext:                       dq3p-q3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6037   recl:       128   ext:                     pdvq3p-q3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5038   recl:     17616   ext:                       dq3p-q2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6038   recl:       128   ext:                     pdvq3p-q2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5039   recl:     17616   ext:                       dq3p-q1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6039   recl:       128   ext:                     pdvq3p-q1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5030   recl:     17616   ext:                         dq3pG.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6030   recl:       128   ext:                       pdvq3pG.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5031   recl:     17616   ext:                        dq3pq1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6031   recl:       128   ext:                      pdvq3pq1.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5032   recl:     17616   ext:                        dq3pq2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6032   recl:       128   ext:                      pdvq3pq2.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:5033   recl:     17616   ext:                        dq3pq3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+     u:6033   recl:       128   ext:                      pdvq3pq3.   tmp: ./tmp//D3_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1/
+
+     ================= d3_init start
+     alpha_pv:     10.6174
+
+     ================= d3_init done
+
+     ========== d3_check_permutations start
+     Looking for equivalent permutations of q vectors
+       Permutation 1 (123) has to be computed explicitly
+       Permutation 2 (132) has to be computed explicitly
+       Permutation 3 (213) has to be computed explicitly
+       Permutation 4 (231) has to be computed explicitly
+       Permutation 5 (312) has to be computed explicitly
+       Permutation 6 (321) has to be computed explicitly
+     6 inequivalent permutations were found
+
+     ========== d3_check_permutations done
+     D3_toten     :   1m31.65s CPU   1m35.40s WALL
+
+
+     ================== add core start
+
+     Adding derivative of core charge
+     d3_add_rho_core   cpu time:     1.15 sec    Total time:       95.40 sec
+
+     ================== add core done
+
+     ===================================================
+     = Nscf calculation of the perturbed wavefunctions =
+     ===================================================
+
+     Computing P_c^q1 |d^q1 psi_k>
+         pert=    1     time taken/total=      0.3/     95.7 secs     av.it.  27.9
+         pert=    2     time taken/total=      0.3/     96.1 secs     av.it.  28.8
+         pert=    3     time taken/total=      0.7/     96.8 secs     av.it.  28.8
+         pert=    4     time taken/total=      0.7/     97.4 secs     av.it.  28.2
+
+     Computing P_c^G |d^q1 psi_k-q1>
+         pert=    1     time taken/total=      0.3/     97.8 secs     av.it.  27.9
+         pert=    2     time taken/total=      0.4/     98.2 secs     av.it.  28.8
+         pert=    3     time taken/total=      0.8/     99.0 secs     av.it.  28.8
+         pert=    4     time taken/total=      0.7/     99.8 secs     av.it.  28.2
+
+     Computing P_c^-q1 |d^-q1 psi_k>
+         pert=    1     time taken/total=      0.3/    100.1 secs     av.it.  27.9
+         pert=    2     time taken/total=      0.3/    100.4 secs     av.it.  28.7
+         pert=    3     time taken/total=      0.7/    101.1 secs     av.it.  28.8
+         pert=    4     time taken/total=      0.7/    101.8 secs     av.it.  28.3
+
+     Computing P_c^G |d^-q1 psi_k+q1>
+         pert=    1     time taken/total=      0.4/    102.2 secs     av.it.  27.9
+         pert=    2     time taken/total=      0.4/    102.6 secs     av.it.  28.7
+         pert=    3     time taken/total=      0.9/    103.5 secs     av.it.  28.9
+         pert=    4     time taken/total=      0.7/    104.2 secs     av.it.  28.2
+
+     Computing P_c^q2 |d^q2 psi_k>
+         pert=    1     time taken/total=      0.3/    104.5 secs     av.it.  27.9
+         pert=    2     time taken/total=      0.3/    104.8 secs     av.it.  28.8
+         pert=    3     time taken/total=      0.7/    105.5 secs     av.it.  28.9
+         pert=    4     time taken/total=      0.7/    106.2 secs     av.it.  28.2
+
+     Computing P_c^G |d^q2 psi_k-q2>
+         pert=    1     time taken/total=      0.3/    106.5 secs     av.it.  27.9
+         pert=    2     time taken/total=      0.3/    106.9 secs     av.it.  28.8
+         pert=    3     time taken/total=      0.7/    107.5 secs     av.it.  28.7
+         pert=    4     time taken/total=      0.7/    108.2 secs     av.it.  28.3
+
+     Computing P_c^-q2 |d^-q2 psi_k>
+         pert=    1     time taken/total=      0.3/    108.5 secs     av.it.  28.0
+         pert=    2     time taken/total=      0.3/    108.9 secs     av.it.  28.8
+         pert=    3     time taken/total=      0.7/    109.5 secs     av.it.  28.8
+         pert=    4     time taken/total=      0.7/    110.2 secs     av.it.  28.2
+
+     Computing P_c^G |d^-q2 psi_k+q2>
+         pert=    1     time taken/total=      0.3/    110.5 secs     av.it.  27.9
+         pert=    2     time taken/total=      0.3/    110.9 secs     av.it.  28.8
+         pert=    3     time taken/total=      0.7/    111.6 secs     av.it.  28.7
+         pert=    4     time taken/total=      0.7/    112.2 secs     av.it.  28.3
+
+     Computing P_c^q3 |d^q3 psi_k>
+         pert=    1     time taken/total=      0.3/    112.6 secs     av.it.  28.0
+         pert=    2     time taken/total=      0.3/    112.9 secs     av.it.  28.8
+         pert=    3     time taken/total=      0.7/    113.5 secs     av.it.  28.8
+         pert=    4     time taken/total=      0.7/    114.2 secs     av.it.  28.2
+
+     Computing P_c^G |d^q3 psi_k-q3>
+         pert=    1     time taken/total=      0.3/    114.6 secs     av.it.  27.9
+         pert=    2     time taken/total=      0.3/    114.9 secs     av.it.  28.6
+         pert=    3     time taken/total=      0.7/    115.6 secs     av.it.  28.9
+         pert=    4     time taken/total=      0.7/    116.3 secs     av.it.  28.2
+
+     Computing P_c^-q3 |d^-q3 psi_k>
+         pert=    1     time taken/total=      0.3/    116.6 secs     av.it.  28.0
+         pert=    2     time taken/total=      0.3/    117.0 secs     av.it.  28.8
+         pert=    3     time taken/total=      0.7/    117.6 secs     av.it.  28.8
+         pert=    4     time taken/total=      0.7/    118.3 secs     av.it.  28.2
+
+     Computing P_c^G |d^-q3 psi_k+q3>
+         pert=    1     time taken/total=      0.3/    118.6 secs     av.it.  28.0
+         pert=    2     time taken/total=      0.3/    119.0 secs     av.it.  28.7
+         pert=    3     time taken/total=      0.7/    119.6 secs     av.it.  28.8
+         pert=    4     time taken/total=      0.7/    120.3 secs     av.it.  28.3
+
+     Computing <psi_k-q3 |d^q1V| psi_k+q2>
+
+     Computing <psi_k-q2 |d^q1V| psi_k+q3>
+
+     Computing <psi_k-q3 |d^q2V| psi_k+q1>
+
+     Computing <psi_k-q1 |d^q2V| psi_k+q3>
+
+     Computing <psi_k-q2 |d^q3V| psi_k+q1>
+
+     Computing <psi_k-q1 |d^q3V| psi_k+q2>
+
+
+     generate_dwfc   cpu time:    25.71 sec    Total time:      121.11 sec
+
+     ================== nscf dpsi done =================
+
+
+     ================== precomp start
+
+     Pre-computing < Pc dpsi_(k+X)/du(-X)| dH/du(Y) | psi_k-Y >
+     gen_dpsi1dv2psi     cpu time:     0.00 sec    Total time:      121.11 sec
+
+     ================== precomp done
+
+     ================== dpdvdp start
+
+     Calculating the matrix elements <dpsi |dH |dpsi>
+       <d^-q3 psi_k|d^q2  V|d^q1  psi_k>
+       <d^-q2 psi_k|d^q3  V|d^q1  psi_k>
+       <d^-q3 psi_k|d^q1  V|d^q2  psi_k>
+       <d^-q1 psi_k|d^q3  V|d^q2  psi_k>
+       <d^-q2 psi_k|d^q1  V|d^q3  psi_k>
+       <d^-q1 psi_k|d^q2  V|d^q3  psi_k>
+     dpsi1dv2dpsi3 cpu time:     3.70 sec    Total time:      124.81 sec
+
+     ================== dpdvdp done
+
+     ================== dpdpdv start
+
+     Calculating the matrix elements <dpsi|dpsi>< psi|dH|psi> 
+       <d_-q3 psi_k+q3| d_q1 psi_k-q1> <psi_k-q1|d_q2 H|psi_k+q3>
+       <d_-q2 psi_k+q2| d_q1 psi_k-q1> <psi_k-q1|d_q3 H|psi_k+q2>
+       <d_-q3 psi_k+q3| d_q2 psi_k-q2> <psi_k-q2|d_q1 H|psi_k+q3>
+       <d_-q1 psi_k+q1| d_q2 psi_k-q2> <psi_k-q2|d_q3 H|psi_k+q1>
+       <d_-q2 psi_k+q2| d_q3 psi_k-q3> <psi_k-q3|d_q1 H|psi_k+q2>
+       <d_-q1 psi_k+q1| d_q3 psi_k-q3> <psi_k-q3|d_q2 H|psi_k+q1>
+     dpsi1dpsi2dv3 cpu time:     0.08 sec    Total time:      124.89 sec
+
+     ================== dpdpdv done
+
+     ================== dpd2v start
+
+     Calculating the matrix elements <psi |d^2 v |dpsi>
+       <d_q1 psi_k| d^2_(q2,q3) V|psi_k>
+       <d_q2 psi_k| d^2_(q1,q3) V|psi_k>
+       <d_q3 psi_k| d^2_(q1,q2) V|psi_k>
+     drhod2v       cpu time:     0.57 sec    Total time:      125.46 sec
+
+     ================== dpd2v done
+
+     =================== rho d3v start =================
+
+
+     Calculating the matrix elements <psi |d^3v |psi>
+     d3vrho        cpu time:     0.08 sec    Total time:      125.55 sec
+
+     =================== rho d3v done ==================
+
+
+     ================== ewald start
+
+     Calculating the Ewald contribution
+
+     Alpha used in Ewald sum =   2.61
+     d3ionq        cpu time:     0.08 sec    Total time:      125.63 sec
+
+     ================== ewald done
+
+     ================ exc contrib start
+
+     Calculating the exchange-correlation contribution with GGA
+       q1 q2 q3 
+       q1 q3 q2 
+       q2 q1 q3 
+       q2 q3 q1 
+       q3 q1 q2 
+       q3 q2 q1 
+     d3_exc        cpu time:     1.14 sec    Total time:      126.77 sec
+
+     ================ exc contrib done
+
+     =============== computing D3 start
+
+     Symmetrizing and writing the tensor to disc
+
+     CALLing d3matrix
+       * symmetrizing with  8 sym.ops.
+       point #  1  : star #  1  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.0_-1o2_-1o2_Q2.-1o2_0_-1o2_Q3.1o2_1o2_1
+       point #  2  : star #  2  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.0_1o2_1o2_Q2.-1o2_-1o2_0_Q3.1o2_0_-1o2
+       point #  3  : star #  3  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.1o2_0_1o2_Q2.1o2_1o2_0_Q3.-1_-1o2_-1o2
+       point #  4  : star #  4  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.1o2_1o2_0_Q2.0_-1o2_-1o2_Q3.-1o2_0_1o2
+       point #  5  : star #  5  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.-1o2_0_-1o2_Q2.0_-1o2_-1o2_Q3.1o2_1o2_1
+       point #  6  : star #  6  perm #  1 ( 1 2 3 )
+      -->FILD3DYN/anh_Q1.-1o2_-1o2_0_Q2.1o2_0_1o2_Q3.0_1o2_-1o2
+     d3matrix      cpu time:     0.00 sec    Total time:      126.78 sec
+
+     =============== computing D3 done
+
+     ================== cleanup start
+
+     ================== cleanup done
+ 
+     D3TOTEN      :    121.79s CPU    126.79s WALL (       5 calls)
+ 
+      NSCF calculation of ground-state wfcs
+     init_run     :      0.25s CPU      0.26s WALL (       5 calls)
+     electrons    :      4.24s CPU      4.40s WALL (       5 calls)
+     c_bands      :      4.24s CPU      4.40s WALL (       5 calls)
+     cegterg      :      3.64s CPU      3.75s WALL (     210 calls)
+ 
+      NSCF calculation of perturbed wfcs
+     generate_dwf :     94.83s CPU     98.28s WALL (       5 calls)
+     solve_linter :     94.81s CPU     98.26s WALL (     190 calls)
+     ortho        :      0.15s CPU      0.15s WALL (    1980 calls)
+     cgsolve      :     84.26s CPU     86.92s WALL (    1980 calls)
+ 
+     ch_psi       :     80.55s CPU     83.07s WALL (   69953 calls)
+     h_psi        :     78.05s CPU     80.51s WALL (   72886 calls)
+     last         :      4.35s CPU      4.49s WALL (   69953 calls)
+ 
+ 
+      D3 setup and pre-calculations
+     d3_setup     :      0.01s CPU      0.01s WALL (       5 calls)
+     d3_setup_noq :      0.00s CPU      0.00s WALL (       1 calls)
+     d3_init      :      0.02s CPU      0.02s WALL (       5 calls)
+ 
+      D3 matrix elements
+     dpsi1dv2dpsi :     15.37s CPU     15.89s WALL (      19 calls)
+     dpsi1dpsi2dv :      0.29s CPU      0.38s WALL (      19 calls)
+     dq1rhodq23v  :      2.68s CPU      2.73s WALL (      11 calls)
+     rhodq123v    :      0.48s CPU      0.48s WALL (       5 calls)
+     d3ionq       :      0.40s CPU      0.40s WALL (       5 calls)
+     d3_exc_gc    :      3.00s CPU      3.57s WALL (      19 calls)
+     d3matrix     :      0.01s CPU      0.02s WALL (       5 calls)
+ 
+      Input/output
+     drho_add_pha :      0.00s CPU      0.00s WALL (      24 calls)
+     drho_change_ :      0.01s CPU      0.01s WALL (       4 calls)
+     read_drho    :      0.94s CPU      1.40s WALL (    5388 calls)
+     davcio       :      0.94s CPU      1.29s WALL (   60843 calls)
+ 
+      General routines
+     calbec       :      2.54s CPU      2.63s WALL (   72886 calls)
+ 
+      Parallel routines
+     fft_scatter  :     25.53s CPU     26.43s WALL ( 1116329 calls)

@@ -5,10 +5,7 @@ d3 for graphene
    fildrho = 'drho_rot',
    fild3dyn = 'FILD3DYN/anh',
    ethr_ph = 1.d-9
-   !offset=__OFFSET__
-   !step=16
    restart=.false.
-   print_perm=.true.
  /
  2 2 1
 
@@ -34,6 +31,7 @@ d3 for graphene
     !
     dbg_write_d3_parts = .TRUE. ! write separate files for each term
     dbg_add_core = .TRUE.       ! add core correction to drho (only applies to exc and nlcc terms)
+    !
+    dbg_full_bands = .false.    ! include all empty bands in Sternheimer equation solver
  /
-
 

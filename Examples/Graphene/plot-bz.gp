@@ -8,7 +8,6 @@ unset tics
 unset colorbox
 my_ps = 2.7
 set multiplot layout 2,3
-
 f='LW/lw_NK.12x12x1@bz_T10_strt.out'
 
 set title "ZA"

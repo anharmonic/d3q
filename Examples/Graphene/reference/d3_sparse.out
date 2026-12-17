@@ -4,25 +4,23 @@
      at_1 = (    1.000000    0.000000    0.000000 )
      at_2 = (   -0.500000    0.866025    0.000000 )
      at_3 = (    0.000000    0.000000    3.000000 )
-     bg_1 = (    1.000000    0.577350   -0.000000 )
+     bg_1 = (    1.000000    0.577350    0.000000 )
      bg_2 = (    0.000000    1.154701    0.000000 )
-     bg_3 = (    0.000000   -0.000000    0.333333 )
+     bg_3 = (    0.000000    0.000000    0.333333 )
      volume (bohr^3)  254.112647
- Importing old force constant file: setting periodicity along ALL directions.
- If system is isolated along one direction, please regenerate FCs with option '-n'.
     Original FC3 grid:           2           2           1
     Number of R:                49
  FC Memory used :            0 Mb
- Cutting off FCs smaller than :    0.0000000000000000      Ry/bohr^3
+ Cutting off FCs smaller than :   0.000000000000000E+000 Ry/bohr^3
  FC+Sparse Memory used :            0 Mb
  Running       10000 test configurations
- Max delta:    8.8818275649822734E-015   8.8818275649822738E-017
- Avg delta:    1.8478042423188572E-015
- Speedup:      10.023765481702963     
-   *         Full matrix form *    18505.276772 *        1.850528 *       18505.277 *        1.850528 *   88.660 *       10000. *
-   *       Sparse matrix form *     1846.140236 *        0.184614 *        1846.140 *        0.184614 *    8.845 *       10000. *
+ Max delta:   0.000000000000000E+000  0.000000000000000E+000
+ Avg delta:   0.000000000000000E+000
+ Speedup:      1.71007576913706     
+   *         Full matrix form *      106.172833 *        0.010617 *         106.173 *        0.010617 *   24.795 *       10000. *
+   *       Sparse matrix form *       62.086625 *        0.006209 *          62.087 *        0.006209 *   14.499 *       10000. *
  Sparse Memory used :            0 Mb
-
+ 
       
      For 2n+1 calculations of force constants please cite:
       1. Lorenzo Paulatto, Francesco Mauri, and Michele Lazzeri
@@ -43,4 +41,4 @@
      For spectral function calculations also cite:
       7. Lorenzo Paulatto, Ion Errea, Matteo Calandra, and Francesco Mauri,
          Phys. Rev. B 91, 054304 (2015)
-
+ 
