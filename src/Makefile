@@ -21,7 +21,6 @@ MODFLAGS= $(BASEMOD_FLAGS) \
 D3QOBJS = \
 allocate_d3.o \
 cmdline_param.o \
-cgsolve_d3.o \
 d2mxc.o \
 d3_basis.o \
 d3com.o \
@@ -43,7 +42,6 @@ d3_recover.o \
 d3_reset.o \
 d3_restart.o \
 d3_setup.o \
-d3_setlocq.o \
 d3_shuffle.o \
 d3_symmetry.o \
 d3_valence.o \
@@ -55,7 +53,6 @@ drho_add_phase.o \
 dvdpsi.o \
 efermi_shift.o \
 gen_dpdvp.o \
-h_psiq.o \
 incdrhoscf2.o \
 print_clock_d3.o \
 qstar_d3.o \

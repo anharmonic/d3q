@@ -20,10 +20,11 @@ SUBROUTINE d3_init
   USE mp_world,      ONLY : world_comm
   USE mp,            ONLY : mp_max, mp_min
   USE ions_base,     ONLY : ntyp => nsp
-  USE gvect,         ONLY : ngm, g 
+  USE gvect,         ONLY : ngm, g, ecutrho
   USE cell_base,     ONLY : tpiba2, omega
-  USE uspp_param,    ONLY : upf
-  USE atom,          ONLY : msh, rgrid
+  USE mp_bands,      ONLY : intra_bgrp_comm
+  USE vloc_mod,      ONLY : vloc_of_g, init_tab_vloc
+  USE Coul_cut_2D,   ONLY : do_cutoff_2D
   USE uspp,          ONLY : nlcc_any
   USE d3com,         ONLY : d3v, d3c
   USE mp,            ONLY : mp_barrier
@@ -36,8 +37,10 @@ SUBROUTINE d3_init
 
   IMPLICIT NONE
   ! local vars:
-  INTEGER :: ik, nt
+  INTEGER :: ik, nt, ig, ierr
   INTEGER :: iq, ibnd, ipol
+  REAL(DP) :: qmax
+  REAL(DP),ALLOCATABLE :: qg(:)
   !
   CHARACTER(len=7),PARAMETER :: sub = 'd3_init'
   !
@@ -86,21 +89,34 @@ SUBROUTINE d3_init
     ENDIF
   ENDDO
   !
+  ! Make sure that the interpolation table of the local potential
+  ! is large enough for all the |q+G| we are going to need
+  qmax = 0._dp
+  DO iq = -3,3
+    IF (kplusq(iq)%lstored) &
+      qmax = MAX(qmax, SQRT(tpiba2*SUM(kplusq(iq)%xq**2)))
+  ENDDO
+  qmax = qmax + SQRT(ecutrho)
+  CALL init_tab_vloc(qmax, do_cutoff_2D, omega, intra_bgrp_comm, ierr)
+  IF ( ierr == 1 ) THEN
+     CALL errore(sub, 'Coulomb or GTH PPs incompatible with 2D cutoff &
+             & (see upflib/vloc_mod.f90)', ierr)
+  ELSE IF ( ierr == -1 ) THEN
+     CALL infomsg(sub, 'Interpolation table for Vloc re-allocated')
+  END IF
+  !
+  ALLOCATE(qg(ngm))
   DO iq = -3,3
     IF (kplusq(iq)%lstored) THEN
       !
       IF ( nlcc_any ) CALL set_drhoc(kplusq(iq)%xq, d3c(iq)%drc)
       !
+      ! Fourier transform of the local potential at q+G
+      DO ig = 1, ngm
+        qg(ig) = SUM( (kplusq(iq)%xq(:)+g(:,ig))**2 )
+      ENDDO
       DO nt = 1, ntyp
-          !
-          IF (upf(nt)%tcoulombp) then
-            CALL setlocq_coul( kplusq(iq)%xq, upf(nt)%zp, tpiba2, ngm, g, omega,d3v(iq)%loc(:,nt) )
-          ELSE
-            CALL setlocq( kplusq(iq)%xq, rgrid(nt)%mesh, msh(nt), rgrid(nt)%rab, rgrid(nt)%r,&
-                      upf(nt)%vloc, upf(nt)%zp, tpiba2, ngm, g, omega, &
-                      d3v(iq)%loc(:,nt) )
-          END IF
-          !
+        CALL vloc_of_g(nt, ngm, qg, tpiba2, do_cutoff_2D, omega, d3v(iq)%loc(:,nt))
       END DO
       !
     ELSE
@@ -112,6 +128,7 @@ SUBROUTINE d3_init
       !
     ENDIF
   ENDDO
+  DEALLOCATE(qg)
   !
   ! END: code imported from phq_init.
   !

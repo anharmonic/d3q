@@ -34,7 +34,7 @@ SUBROUTINE print_clock_d3
   !
   WRITE( stdout, * )
   CALL print_clock ('ch_psi')
-  CALL print_clock ('h_psiq')
+  CALL print_clock ('h_psi')
   CALL print_clock ('last')
 
   WRITE( stdout, * )

@@ -51,6 +51,10 @@ SUBROUTINE dvdpsi (nu_i, u_x, xq_dv, dvloc, npw_rgt, igk_rgt, npw_lft, &
   !
   ALLOCATE(aux(dfftp%nnr))
   !
+  ! The padding (npw_lft+1:npwx) must be zero: cgsolve_all operates on
+  ! the full npwx-long vectors, not only on the first npw_lft components
+  dvpsi = (0._dp, 0._dp)
+  !
   ! Apply the local potential in real space, then come back to g space
   !
   DO ibnd = 1, nbnd

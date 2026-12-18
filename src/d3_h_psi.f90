@@ -10,16 +10,17 @@ MODULE d3_h_psi
 ! *                   ~~~ IMPORTANT NOTE ~~~                           *
 ! * These subroutines are never CALLed explicitly in the D3 code!!!    *
 ! * They're instead USEd in solve_linter_d3q where they are passed     *
-! * to the phonon subroutine PH/cgsolve_all.f90                        *
+! * to the subroutine LR_Modules/cgsolve_all.f90                       *
 ! * and used. Be extremely careful when changing global variables to   *
 ! * local ones as it may break something!!!                            *
-! * In particular igkq=>igk_prj should NOT be touched lightheartedly.  *
+! * In particular, H\psi is computed by PW/h_psi which uses the global *
+! * g2kin, vkb and igk_k(:,current_k): g2kin_prj and vkb_prj are       *
+! * aliases of the global g2kin and vkb, and igk_prj must be equal     *
+! * to igk_k(:,ik) where ik is the k-point index passed to d3_ch_psi.  *
 ! **********************************************************************
 
   USE kinds, ONLY : DP
   !
-  !USE wvfct, ONLY : igk_prj => igk
-  USE qpoint, ONLY : igkq
   USE wvfct,  ONLY : g2kin_prj => g2kin ! used in solve_linter_d3q
   USE uspp,   ONLY : vkb_prj => vkb
   !
@@ -27,9 +28,6 @@ MODULE d3_h_psi
                          ! They compute:
   PUBLIC :: d3_ch_psi, & ! ( H - \epsilon S + alpha_pv P_v)
             d3_cg_psi    ! preconditioning
-
-! note : h_psiq from phonon is used instead of the internal version
-!   PUBLIC :: d3_h_psiq, & !  (H \psi) and (S \psi)
   !
   INTEGER :: nproj
   INTEGER,ALLOCATABLE,PUBLIC        :: igk_wfc(:)
@@ -47,8 +45,7 @@ SUBROUTINE d3_ch_psi(n, h, ah, e, ik, m)
   ! to a vector h. The result is given in Ah.
   !
   USE kinds,      ONLY : DP
-  USE wvfct,      ONLY : npwx!, nbnd
-! USE uspp,       ONLY : vkb
+  USE wvfct,      ONLY : npwx, current_k
   USE becmod,     ONLY : becp, calbec
   USE control_lr, ONLY : alpha_pv
   USE mp_pools,   ONLY : intra_pool_comm
@@ -59,7 +56,7 @@ SUBROUTINE d3_ch_psi(n, h, ah, e, ik, m)
   INTEGER,INTENT(in) :: n, m, ik
   ! input: the dimension of h
   ! input: the number of bands
-  ! input: the k point
+  ! input: the k point, global index (i.e. ik_prj in solve_linter_d3q)
 
   REAL(DP),INTENT(in) :: e (m)
   ! input: the eigenvalue
@@ -92,10 +89,11 @@ SUBROUTINE d3_ch_psi(n, h, ah, e, ik, m)
   spsi = (0.d0, 0.d0)
   !
   !   compute the product of the hamiltonian with the h vector
+  !   h_psi uses igk_k(:,current_k), which must coincide with igk_prj
   !
-  igkq => igk_prj ! <-- igkq is hard-coded inside h_psiq
-  CALL h_psiq (npwx, n, m, h, hpsi, spsi) !, igk_prj)
-  NULLIFY(igkq)
+  current_k = ik
+  CALL h_psi (npwx, n, m, h, hpsi)
+  CALL s_psi (npwx, n, m, h, spsi)
 
   !CALL start_clock ('last')
   !
@@ -184,155 +182,5 @@ SUBROUTINE d3_cg_psi (lda, n, m, psi, h_diag)
   RETURN
 END SUBROUTINE d3_cg_psi
 
-#ifdef DO_NOT_COMPILE_THIS_USE_H_PSIQ_FROM_PHONON
-!-----------------------------------------------------------------------
-SUBROUTINE d3_h_psiq (lda, n, m, psi, hpsi, spsi, igk_)
-  !-----------------------------------------------------------------------
-  !
-  !     This routine computes the product of the Hamiltonian
-  !     and of the S matrix with a m  wavefunctions  contained
-  !     in psi. It first computes the bec matrix of these
-  !     wavefunctions and then with the routines hus_1psi and
-  !     s_psi computes for each band the required products
-  !
-
-  USE kinds,                 ONLY : DP
-  USE wavefunctions,         ONLY : psic, psic_nc
-  USE becmod,                ONLY : bec_type, becp, calbec
-  USE noncollin_module,      ONLY : npol,domag
-  USE lsda_mod,              ONLY : current_spin
-  USE gvecs,                 ONLY : nls
-  USE fft_base,              ONLY : dffts
-  !USE spin_orb,              ONLY : domag
-  USE scf,                   ONLY : vrs
-  USE uspp,                  ONLY : vkb
-  USE wvfct,                 ONLY : npwx
-  IMPLICIT NONE
-  !
-  !     Here the local variables
-  !
-  INTEGER :: ibnd
-  ! counter on bands
-  INTEGER,INTENT(in) :: igk_(npwx)
-  ! input: plane-waves map
-  INTEGER,INTENT(in) :: lda, n, m
-  ! input: the leading dimension of the array psi
-  ! input: the real dimension of psi
-  ! input: the number of psi to compute
-  INTEGER :: j
-  ! DO loop index
-
-  COMPLEX(DP),INTENT(in)  :: psi (lda*npol, m)
-  COMPLEX(DP),INTENT(out) :: hpsi (lda*npol, m), spsi (lda*npol, m)
-  COMPLEX(DP) :: sup, sdwn
-  ! input: the functions where to apply H and S
-  ! output: H times psi
-  ! output: S times psi (Us PP's only)
-
-  CALL start_clock ('h_psiq')
-  CALL start_clock ('init')
-
-  CALL calbec ( n, vkb, psi, becp, m)
-  !
-  ! Here we apply the kinetic energy (k+G)^2 psi
-  !
-  hpsi=(0.d0,0.d0)
-  DO ibnd = 1, m
-     DO j = 1, n
-        hpsi (j, ibnd) = g2kin_prj(j) * psi(j, ibnd)
-     ENDDO
-  ENDDO
-!   IF (noncolin) THEN
-!      DO ibnd = 1, m
-!         DO j = 1, n
-!            hpsi (j+lda, ibnd) = g2kin (j) * psi (j+lda, ibnd)
-!         ENDDO
-!      ENDDO
-!   ENDIF
-  CALL stop_clock ('init')
-  !
-  ! the local potential V_Loc psi. First the psi in real space
-  !
-
-  DO ibnd = 1, m
-     CALL start_clock ('firstfft')
-!      IF (noncolin) THEN
-!         psic_nc = (0.d0, 0.d0)
-!         DO j = 1, n
-!            psic_nc(nls(igk_(j)),1) = psi (j, ibnd)
-!            psic_nc(nls(igk_(j)),2) = psi (j+lda, ibnd)
-!         ENDDO
-!         CALL cft3s (psic_nc(1,1), nr1s, nr2s, nr3s, nrx1s, nrx2s, nrx3s, 2)
-!         CALL cft3s (psic_nc(1,2), nr1s, nr2s, nr3s, nrx1s, nrx2s, nrx3s, 2)
-!      ELSE
-        psic(:) = (0.d0, 0.d0)
-        DO j = 1, n
-           psic (nls(igk_(j))) = psi (j, ibnd)
-        ENDDO
-        CALL invfft('Wave', psic, dffts)
-        !CALL cft3s (psic, nr1s, nr2s, nr3s, nrx1s, nrx2s, nrx3s, 2)
-!      END IF
-!      CALL stop_clock ('firstfft')
-     !
-     !   and then the product with the potential vrs = (vltot+vr) on the smoo
-     !
-!      if (noncolin) then
-!         if (domag) then
-!            DO j=1, nrxxs
-!               sup = psic_nc(j,1) * (vrs(j,1)+vrs(j,4)) + &
-!                     psic_nc(j,2) * (vrs(j,2)-(0.d0,1.d0)*vrs(j,3))
-!               sdwn = psic_nc(j,2) * (vrs(j,1)-vrs(j,4)) + &
-!                     psic_nc(j,1) * (vrs(j,2)+(0.d0,1.d0)*vrs(j,3))
-!               psic_nc(j,1)=sup
-!               psic_nc(j,2)=sdwn
-!            end do
-!         else
-!            DO j=1, nrxxs
-!               psic_nc(j,1)=psic_nc(j,1) * vrs(j,1)
-!               psic_nc(j,2)=psic_nc(j,2) * vrs(j,1)
-!            ENDDO
-!         endif
-!      else
-        DO j = 1, nrxxs
-           psic (j) = psic (j) * vrs (j, current_spin)
-        ENDDO
-!      endif
-     !
-     !   back to reciprocal space
-     !
-     CALL start_clock ('secondfft')
-!      IF (noncolin) THEN
-!         CALL cft3s(psic_nc(1,1),nr1s,nr2s,nr3s,nrx1s,nrx2s,nrx3s,-2)
-!         CALL cft3s(psic_nc(1,2),nr1s,nr2s,nr3s,nrx1s,nrx2s,nrx3s,-2)
-!      !
-!      !   addition to the total product
-!      !
-!         DO j = 1, n
-!            hpsi (j, ibnd) = hpsi (j, ibnd) + psic_nc (nls(igk_(j)), 1)
-!            hpsi (j+lda, ibnd) = hpsi (j+lda, ibnd) + psic_nc (nls(igk_(j)), 2)
-!         ENDDO
-!      ELSE
-        CALL fwfft('Wave', psic, dffts)
-     !
-     !   addition to the total product
-     !
-        DO j = 1, n
-           hpsi (j, ibnd) = hpsi (j, ibnd) + psic (nls(igk_(j)))
-        ENDDO
-!      END IF
-     CALL stop_clock ('secondfft')
-  ENDDO
-  !
-  !  Here the product with the non local potential V_NL psi
-  !
-
-  CALL add_vuspsi (lda, n, m, hpsi)
-
-  CALL s_psi (lda, n, m, psi, spsi)
-
-  CALL stop_clock ('h_psiq')
-  RETURN
-END SUBROUTINe d3_h_psiq
-#endif
 
 END MODULE d3_h_psi
