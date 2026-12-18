@@ -1,5 +1,5 @@
   Using      4 MPI processes
- 
+
       
      For 2n+1 calculations of force constants please cite:
       1. Lorenzo Paulatto, Francesco Mauri, and Michele Lazzeri
@@ -20,57 +20,48 @@
      For spectral function calculations also cite:
       7. Lorenzo Paulatto, Ion Errea, Matteo Calandra, and Francesco Mauri,
          Phys. Rev. B 91, 054304 (2015)
- 
+
   Reading input file 'input.LW'
   merging with command line arguments
- &LWINPUT
- CALCULATION     = lw imag         ,
- OUTDIR  = ./LW/                                                                                                                     
-                                                                                                                                     
-   ,
- PREFIX  = lw_NK                                                                                                                     
-                                                                                                                                     
-   ,
- FILE_MAT2       = mat2R                                                                                                             
-                                                                                                                                     
-           ,
- FILE_MAT3       = mat3R.asr.sparse                                                                                                  
-                                                                                                                                     
-           ,
- ASR2    = simple  ,
- FILE_DZEU       = ///                                                                                                               
-                                                                                                                                     
-           ,
- NCONF   =           1,
- SKIP_Q  =           0,
- NQ      =           4,
- NK      = 2*60,           1,
- GRID_TYPE       = random      ,
- XK0     = 3*0.000000000000000E+000  ,
- DELTA_APPROX    = tetra     ,
- OPTIMIZE_GRID   = F,
- OPTIMIZE_GRID_THR       =  1.000000000000000E-002,
- NE      =          -1,
- DE      =   1.00000000000000     ,
- E0      =  0.000000000000000E+000,
- SIGMA_E =  -1.00000000000000     ,
- NU_INITIAL      =           0,
- E_INITIAL       =  -1.00000000000000     ,
- Q_INITIAL       = 3*0.000000000000000E+000  ,
- Q_RESOLVED      = F,
- Q_SUMMED        = F,
- SIGMAQ  =  0.100000000000000     ,
- EXP_T_FACTOR    = F,
- SORT_FREQ       = default  ,
- XQ_REF  = 3*0.000000000000000E+000  ,
- ISOTOPIC_DISORDER       = F,
- CASIMIR_SCATTERING      = F,
- SAMPLE_LENGTH_AU        =  -1.00000000000000     ,
- SAMPLE_LENGTH_MU        =  -1.00000000000000     ,
- SAMPLE_LENGTH_MM        =  -1.00000000000000     ,
- SAMPLE_DIR      = 3*0.000000000000000E+000  ,
- MAX_SECONDS     =          -1,
- MAX_TIME        =  -1.00000000000000     
+&LWINPUT
+ CALCULATION="lw imag         ",
+ OUTDIR="./LW/                                                                                                                                                                                                                                                           ",
+ PREFIX="lw_NK                                                                                                                                                                                                                                                           ",
+ FILE_MAT2="mat2R                                                                                                                                                                                                                                                           ",
+ FILE_MAT3="mat3R.asr.sparse                                                                                                                                                                                                                                                ",
+ ASR2="simple  ",
+ FILE_DZEU="///                                                                                                                                                                                                                                                             ",
+ NCONF=1          ,
+ SKIP_Q=0          ,
+ NQ=4          ,
+ NK= 2*60         ,1          ,
+ GRID_TYPE="random      ",
+ XK0= 3*0.0000000000000000       ,
+ DELTA_APPROX="gauss     ",
+ OPTIMIZE_GRID=F,
+ OPTIMIZE_GRID_THR=  1.0000000000000000E-002,
+ NE=-1         ,
+ DE= -1.0000000000000000     ,
+ E0=  0.0000000000000000     ,
+ SIGMA_E= -1.0000000000000000     ,
+ NU_INITIAL=0          ,
+ E_INITIAL= -1.0000000000000000     ,
+ Q_INITIAL= 3*0.0000000000000000       ,
+ Q_RESOLVED=F,
+ Q_SUMMED=F,
+ SIGMAQ= 0.10000000000000001     ,
+ EXP_T_FACTOR=F,
+ SORT_FREQ="default  ",
+ XQ_REF= 3*0.0000000000000000       ,
+ ISOTOPIC_DISORDER=F,
+ CASIMIR_SCATTERING=F,
+ SAMPLE_LENGTH_AU= -1.0000000000000000     ,
+ SAMPLE_LENGTH_MU= -1.0000000000000000     ,
+ SAMPLE_LENGTH_MM= -1.0000000000000000     ,
+ SAMPLE_DIR= 3*0.0000000000000000       ,
+ MAX_SECONDS=-1         ,
+ MAX_TIME= -1.0000000000000000     ,
+ USE_SYMM=T,
  /
  ** Reading FC2 file: mat2R
      alat (bohr)    4.607424
@@ -78,9 +69,9 @@
      at_1 = (    1.000000    0.000000    0.000000 )
      at_2 = (   -0.500000    0.866025    0.000000 )
      at_3 = (    0.000000    0.000000    3.000000 )
-     bg_1 = (    1.000000    0.577350    0.000000 )
+     bg_1 = (    1.000000    0.577350   -0.000000 )
      bg_2 = (    0.000000    1.154701    0.000000 )
-     bg_3 = (    0.000000    0.000000    0.333333 )
+     bg_3 = (    0.000000   -0.000000    0.333333 )
      volume (bohr^3)  254.112650
  Original FC2 grid:           2           2           1
  ** Reading sparse FC3 file mat3R.asr.sparse
@@ -89,9 +80,9 @@
      at_1 = (    1.000000    0.000000    0.000000 )
      at_2 = (   -0.500000    0.866025    0.000000 )
      at_3 = (    0.000000    0.000000    3.000000 )
-     bg_1 = (    1.000000    0.577350    0.000000 )
+     bg_1 = (    1.000000    0.577350   -0.000000 )
      bg_2 = (    0.000000    1.154701    0.000000 )
-     bg_3 = (    0.000000    0.000000    0.333333 )
+     bg_3 = (    0.000000   -0.000000    0.333333 )
      volume (bohr^3)  254.112647
     Original FC3 grid:           2           2           1
     Number of R:                49
@@ -103,7 +94,7 @@
      10.0
   Smearings:   
    50.000
- 
+
  Reading QPOINTS
   Path point    1:        0.000000
   Path point    2:        0.577350
@@ -113,38 +104,36 @@
   Path point    4:        1.577350
   Read   4 lines, set-up     49 q-points, crystal coordinates
     q-points converted to cartesian coordinates (2pi/alat)
- 
+
  --> Setting up inner grid
   Random grid shift    0.008006    0.005600    0.000000
   Setup a random       grid of     3600 q-points
   Going to compute    49 points (1)
-         2.1% | STEP TIME:         0.5s | STEP END:         25.8s | WALL:         1.3s 
-        10.4% | STEP TIME:         2.5s | STEP END:         24.1s | WALL:         3.3s 
-        20.8% | STEP TIME:         5.0s | STEP END:         24.1s | WALL:         5.8s 
-        31.2% | STEP TIME:         7.5s | STEP END:         23.9s | WALL:         8.2s 
-        41.7% | STEP TIME:        10.0s | STEP END:         24.0s | WALL:        10.8s 
-        50.0% | STEP TIME:        12.0s | STEP END:         24.0s | WALL:        12.8s 
-        60.4% | STEP TIME:        14.5s | STEP END:         24.0s | WALL:        15.2s 
-        70.8% | STEP TIME:        17.2s | STEP END:         24.2s | WALL:        17.9s 
-        81.2% | STEP TIME:        19.7s | STEP END:         24.2s | WALL:        20.4s 
-        91.7% | STEP TIME:        22.2s | STEP END:         24.2s | WALL:        22.9s 
-       100.0% | STEP TIME:        24.2s | STEP END:         24.2s | WALL:        25.0s 
-   * WALL :      25.4899 s
+         2.1% | STEP TIME:         0.1s | STEP END:          4.3s | WALL:         0.5s 
+        10.4% | STEP TIME:         0.4s | STEP END:          4.3s | WALL:         0.9s 
+        20.8% | STEP TIME:         0.9s | STEP END:          4.3s | WALL:         1.3s 
+        31.2% | STEP TIME:         1.3s | STEP END:          4.3s | WALL:         1.8s 
+        41.7% | STEP TIME:         1.8s | STEP END:          4.3s | WALL:         2.2s 
+        50.0% | STEP TIME:         2.2s | STEP END:          4.3s | WALL:         2.6s 
+        60.4% | STEP TIME:         2.6s | STEP END:          4.3s | WALL:         3.0s 
+        70.8% | STEP TIME:         3.1s | STEP END:          4.3s | WALL:         3.5s 
+        81.2% | STEP TIME:         3.5s | STEP END:          4.3s | WALL:         3.9s 
+        91.7% | STEP TIME:         4.0s | STEP END:          4.3s | WALL:         4.4s 
+       100.0% | STEP TIME:         4.3s | STEP END:          4.3s | WALL:         4.7s 
+   * WALL :       4.8234 s
    *                          *              ms *         ms/call *          ms*cpu *     ms*cpu/call *  % wtime *        calls *
-   *                 lw ph-ph *    24733.936846 *      126.193555 *       98935.747 *      504.774221 *   97.034 *         196. *
-   *                read data *        3.891779 *        0.972945 *          15.567 *        3.891779 *    0.015 *           4. *
+   *                 lw ph-ph *     4423.869526 *       22.570763 *       17695.478 *       90.283052 *   91.717 *         196. *
+   *                read data *        3.493241 *        0.873310 *          13.973 *        3.493241 *    0.072 *           4. *
 *** * Contributions to ph-ph linewidth time:
-   *         ph interp & diag *      404.537521 *        0.002291 *        1618.150 *        0.009163 *    1.587 *      176596. *
-   *            freqs on grid *      424.824008 *        2.167469 *        1699.296 *        8.669878 *    1.667 *         196. *
-   *               tetrahedra *    19327.463272 *       98.609506 *       77309.853 *      394.438026 *   75.824 *         196. *
-   *             bose distrib *       10.961230 *        0.000062 *          43.845 *        0.000249 *    0.043 *      176400. *
-   *                sum modes *      175.638049 *        0.000996 *         702.552 *        0.003983 *    0.689 *      176400. *
-   *          fc3 interpolate *      126.270752 *        0.000716 *         505.083 *        0.002863 *    0.495 *      176400. *
-   *           fc3 modulus sq *        8.770988 *        0.000050 *          35.084 *        0.000199 *    0.034 *      176400. *
-   *               fc3 rotate *     4139.063340 *        0.023464 *       16556.253 *        0.093856 *   16.238 *      176400. *
-   *        mpi communication *      105.208906 *        0.536780 *         420.836 *        2.147121 *    0.413 *         196. *
-   *         merge degenerate *        1.526262 *        0.000009 *           6.105 *        0.000035 *    0.006 *      176400. *
- 
+   *         ph interp & diag *     1712.022876 *        0.001617 *        6848.092 *        0.006469 *   35.494 *     1058596. *
+   *             bose distrib *       40.086424 *        0.000038 *         160.346 *        0.000151 *    0.831 *     1058400. *
+   *                sum modes *      781.076549 *        0.000738 *        3124.306 *        0.002952 *   16.193 *     1058400. *
+   *          fc3 interpolate *      512.010225 *        0.000484 *        2048.041 *        0.001935 *   10.615 *     1058400. *
+   *           fc3 modulus sq *       31.109126 *        0.000029 *         124.437 *        0.000118 *    0.645 *     1058400. *
+   *               fc3 rotate *     1448.871344 *        0.000037 *        5795.485 *        0.000148 *   30.038 *    39160800. *
+   *        mpi communication *       65.072445 *        0.332002 *         260.290 *        1.328009 *    1.349 *         196. *
+   *         merge degenerate *        6.006242 *        0.000006 *          24.025 *        0.000023 *    0.125 *     1058400. *
+
       
      For 2n+1 calculations of force constants please cite:
       1. Lorenzo Paulatto, Francesco Mauri, and Michele Lazzeri
@@ -165,4 +154,4 @@
      For spectral function calculations also cite:
       7. Lorenzo Paulatto, Ion Errea, Matteo Calandra, and Francesco Mauri,
          Phys. Rev. B 91, 054304 (2015)
- 
+

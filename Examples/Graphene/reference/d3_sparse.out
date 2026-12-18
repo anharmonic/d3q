@@ -4,23 +4,23 @@
      at_1 = (    1.000000    0.000000    0.000000 )
      at_2 = (   -0.500000    0.866025    0.000000 )
      at_3 = (    0.000000    0.000000    3.000000 )
-     bg_1 = (    1.000000    0.577350    0.000000 )
+     bg_1 = (    1.000000    0.577350   -0.000000 )
      bg_2 = (    0.000000    1.154701    0.000000 )
-     bg_3 = (    0.000000    0.000000    0.333333 )
+     bg_3 = (    0.000000   -0.000000    0.333333 )
      volume (bohr^3)  254.112647
     Original FC3 grid:           2           2           1
     Number of R:                49
  FC Memory used :            0 Mb
- Cutting off FCs smaller than :   0.000000000000000E+000 Ry/bohr^3
+ Cutting off FCs smaller than :    0.0000000000000000      Ry/bohr^3
  FC+Sparse Memory used :            0 Mb
  Running       10000 test configurations
- Max delta:   0.000000000000000E+000  0.000000000000000E+000
- Avg delta:   0.000000000000000E+000
- Speedup:      1.71007576913706     
-   *         Full matrix form *      106.172833 *        0.010617 *         106.173 *        0.010617 *   24.795 *       10000. *
-   *       Sparse matrix form *       62.086625 *        0.006209 *          62.087 *        0.006209 *   14.499 *       10000. *
+ Max delta:    0.0000000000000000        0.0000000000000000     
+ Avg delta:    0.0000000000000000     
+ Speedup:      1.2731092164983377     
+   *         Full matrix form *       72.963049 *        0.007296 *          72.963 *        0.007296 *    8.918 *       10000. *
+   *       Sparse matrix form *       57.310911 *        0.005731 *          57.311 *        0.005731 *    7.005 *       10000. *
  Sparse Memory used :            0 Mb
- 
+
       
      For 2n+1 calculations of force constants please cite:
       1. Lorenzo Paulatto, Francesco Mauri, and Michele Lazzeri
@@ -41,4 +41,4 @@
      For spectral function calculations also cite:
       7. Lorenzo Paulatto, Ion Errea, Matteo Calandra, and Francesco Mauri,
          Phys. Rev. B 91, 054304 (2015)
- 
+
