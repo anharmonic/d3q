@@ -296,7 +296,21 @@ CONTAINS
     timer_CALL t_mpicom%stop()
 
     linewidth_q = linewidth_q * pi / 2
-    if (input%delta_approx == 'tetra') linewidth_q = linewidth_q * grid%nqtot
+
+    !if (input%delta_approx == 'tetra') linewidth_q = linewidth_q * grid%nqtot
+    if (input%delta_approx == 'tetra') then
+      linewidth_q = linewidth_q * grid%nqtot
+      do it = 1, input%nconf
+      do ii = 1, S%nat3
+        if(linewidth_q(ii,it)< -0.1_dp/RY_TO_CMM1 ) then
+           WRITE(*,'(a,3f8.3,2i4,f12.6)') "Badly negative linewidth: leaving it alone", xq1, ii, it, linewidth_q(ii,it)*RY_TO_CMM1
+        else if(linewidth_q(ii,it)< 0._dp .and. linewidth_q(ii,it)> -0.1_dp/RY_TO_CMM1 ) then 
+           WRITE(*,'(a,3f8.3,2i4,f12.6)') "Slightly negative linewidth: fixing and hoping", xq1, ii, it, linewidth_q(ii,it)*RY_TO_CMM1
+           linewidth_q(ii,it) = - linewidth_q(ii,it)
+        endif
+      enddo
+      enddo
+    endif
 
     if(allocated(weights_C)) deallocate(weights_C, weights_X)
     call dqr%deallocate()
