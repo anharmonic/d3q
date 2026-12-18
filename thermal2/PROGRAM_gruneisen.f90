@@ -15,9 +15,9 @@ MODULE add_gruneisen_program
   FUNCTION gruneisen_q(xq0, nconf, T, sigma, S, grid, fc2, fc3)
     USE q_grids,          ONLY : q_grid
     USE input_fc,         ONLY : ph_system_info, div_mass_dyn
-    USE fc2_interpolate,  ONLY : forceconst2_grid, freq_phq_safe, bose_phq,&
-                                 set_nu0, ip_cart2pat, dyn_cart2pat
-    USE fc3_interpolate,  ONLY : forceconst3
+    USE fc2_interpolate,  ONLY : forceconst2_grid, freq_phq_safe, bose_phq, &
+                                 set_nu0, dyn_cart2pat
+    USE fc3_interpolate,  ONLY : forceconst3, ip_cart2pat
     USE constants,        ONLY : RY_TO_CMM1
     USE mpi_thermal,      ONLY : mpi_bsum
     USE ph_velocity,      ONLY : velocity

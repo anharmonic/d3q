@@ -32,7 +32,7 @@ DFLAGS+= -D__HASVTRIG
 #F90FLAGS += -Mbounds -Mchkptr -Mchkstk -traceback
 
 
-PHOBJS = ../../PHonon/PH/libph.a ../../PHonon/PH/libphaux.a
+PHOBJS = ../../PHonon/PH/libph.a 
 LRMODS = ../../LR_Modules/liblrmod.a
 PWOBJS = ../../PW/src/libpw.a
 QEMODS = ../../Modules/libqemod.a ../../KS_Solvers/Davidson/libdavid.a ../../KS_Solvers/CG/libcg.a \
@@ -107,7 +107,8 @@ FATHERNAME   = $(shell cd ..; basename `pwd -P`)
 THELINKPLACE = $(FATHERNAME)/$(MYNAME)
 
 
-EXEC = $(shell ls PROGRAM_*.f90 | sed -e 's/PROGRAM_//' -e 's/\.f90//')
+#EXEC = $(shell ls PROGRAM_*.f90 | sed -e 's/PROGRAM_//' -e 's/\.f90//')
+EXEC = asr3 db def gruneisen import_shengbte impurity interpolate2 lw mtx q2r qha qq2rr r2q recenter rmzeu sparse sqom tdph tk
 # db tk lw qha asr3 sqom sparse q2r r2q qq2rr import_shengbte recenter interpolate2 rmzeu tdph mtx impurity dd prova
 #make_wedge decompose_d2
 #gruneisen
