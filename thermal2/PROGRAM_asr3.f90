@@ -211,25 +211,18 @@ MODULE asr3_module
   END FUNCTION
   ! \/o\________\\\_________________________________________/^>
   ! Reshape 3rd order force constant matrix from 3 to 6 indexes (dir>0), or back (dir<0)
-  SUBROUTINE fc_3idx_2_6idx(nat, fc3, fc6, dir, def)
+  SUBROUTINE fc_3idx_2_6idx(nat, fc3, fc6, dir)
     USE kinds, ONLY : DP
     IMPLICIT NONE
     REAL(DP),INTENT(inout) :: fc3(:,:,:)   ! d3 in cartesian basis
     REAL(DP),INTENT(inout) :: fc6(:,:,:,:,:,:)    ! d3 in pattern basis
     INTEGER,INTENT(in) :: nat
     INTEGER,INTENT(in) :: dir
-    logical, INTENT(in), OPTIONAL :: def
-    integer :: natd3
     !
     INTEGER :: i, j, k
     INTEGER :: at_i, at_j, at_k
     INTEGER :: pol_i, pol_j, pol_k
     !
-    if(present(def) .and. def) then
-      natd3 = 1
-    else
-      natd3 = nat*3
-    endif
     !
     DO k = 1, 3*nat
       at_k  = 1 + (k-1)/3
@@ -239,7 +232,7 @@ MODULE asr3_module
         at_j  = 1 + (j-1)/3
         pol_j = j - 3*(at_j-1)
         !
-        DO i = 1, natd3
+        DO i = 1, 3*nat
           at_i  = 1 + (i-1)/3
           pol_i = i - 3*(at_i-1)
           !
@@ -263,7 +256,7 @@ MODULE asr3_module
   ! Initially the force constants are indexed on coupe of (R2,R3)
   ! this subroutine reshuffle the elements and assign them to two different
   ! indexes: one for R2 and one for R3.
-  SUBROUTINE reindex_fc3(nat,fc,idR23,idx2,idx3,fx,dir,def)
+  SUBROUTINE reindex_fc3(nat,fc,idR23,idx2,idx3,fx,dir)
     USE fc3_interpolate,       ONLY : grid
     IMPLICIT NONE
     !
@@ -272,29 +265,20 @@ MODULE asr3_module
     TYPE(index_r_type) :: idx2, idx3
     INTEGER,INTENT(in) :: idR23(idx2%nR,idx3%nR)
     TYPE(forceconst3_ofRR),INTENT(inout) :: fx(idx2%nR,idx3%nR)
-    logical,INTENT(in),OPTIONAL :: def
-    integer :: natd, pold
     !
     INTEGER :: iR2,iR3
 
-    if(present(def) .and. def) then
-      natd = 1
-      pold = 1
-    else
-      natd = nat
-      pold = 3
-    endif
     IF(dir>0) THEN
         DO iR2 = 1,idx2%nR
         DO iR3 = 1,idx3%nR
           IF(.not.ALLOCATED(fx(iR2,iR3)%F)) &
-            ALLOCATE(fx(iR2,iR3)%F(pold,3,3,natd,nat,nat))
+            ALLOCATE(fx(iR2,iR3)%F(3,3,3,nat,nat,nat))
           fx(iR2,iR3)%F = 0._dp
         ENDDO
         ENDDO
     ELSE IF(dir<0) THEN
       IF(.not.ALLOCATED(fc%fc)) &
-        ALLOCATE(fc%fc(pold*natd,3*nat,3*nat, fc%n_R))
+        ALLOCATE(fc%fc(3*nat,3*nat,3*nat, fc%n_R))
       fc%fc = 0._dp
     ELSE
           CALL errore("reindex_fc3","bad direction (+1/-1)",1)
@@ -305,7 +289,7 @@ MODULE asr3_module
       IF(idR23(iR2,iR3)>0) THEN
         CALL fc_3idx_2_6idx(nat, &
                             fc%fc(:,:,:,  idR23(iR2,iR3)), &
-                            fx(iR2,iR3)%F, dir, def=def)
+                            fx(iR2,iR3)%F, dir)
 
       ENDIF
     ENDDO
@@ -407,7 +391,7 @@ MODULE asr3_module
   ! Note that the first R of the FC is always zero, hence we have to
   ! use translational symmetry, i.e.:
   ! F^3(R2,0,R3| b,a,c | j,i,k )  --> F^3(0,-R2,R3-R2| b,a,c | j,i,k )
-  FUNCTION perm_symmetrize_fc3(nat,idx,fx, def) RESULT(delta)
+  FUNCTION perm_symmetrize_fc3(nat,idx,fx) RESULT(delta)
     USE timers, ONLY : t_asr3s
     IMPLICIT NONE
     !
@@ -416,9 +400,6 @@ MODULE asr3_module
     TYPE(forceconst3_ofRR),INTENT(inout) :: fx(idx%nR,idx%nR)
     !TYPE(forceconst3_ofRR),ALLOCATABLE,SAVE :: fsym(:,:)
     TYPE(todo3_ofRR),ALLOCATABLE,SAVE       :: todo(:,:)
-    logical,INTENT(in),OPTIONAL :: def
-    integer :: natd, pold
-    real(dp) :: norm
     !
     INTEGER :: iR2,iR3, a,b,c, i,j,k
     INTEGER :: mR2, mR3, iR2mR3, iR3mR2
@@ -427,22 +408,13 @@ MODULE asr3_module
 
     CALL t_asr3s%start()
     delta = 0._dp
-    if(present(def) .and. def) then
-      natd = 1
-      pold = 1
-      norm = 0.5_dp
-    else
-      natd = nat
-      pold = 3
-      norm = onesixth
-    endif
 
     IF(.not.allocated(todo)) THEN
       !ALLOCATE(fsym(idx%nR,idx%nR))
       ALLOCATE(todo(idx%nR,idx%nR))
       DO iR2 = 1,idx%nR
       DO iR3 = 1,idx%nR
-        ALLOCATE(todo(iR2,iR3)%F(pold,3,3, natd,nat,nat))
+        ALLOCATE(todo(iR2,iR3)%F(3,3,3, nat,nat,nat))
         todo(iR2,iR3)%F = .true.
       ENDDO
       ENDDO
@@ -463,33 +435,29 @@ MODULE asr3_module
       iR2mR3 = idx%idRmR(iR2,iR3)
       iR3mR2 = idx%idRmR(iR3,iR2)
       !
-      if(.not. def) then
-        IF(iR2mR3<0 .or. iR3mR2<0.or.mR3<0 .or. mR2<0) THEN
-          IF( ANY(ABS(fx(iR2,iR3)%F) > eps0) ) THEN
-            print*, ">>", MAXVAL(ABS(fx(iR2,iR3)%F)), iR2, iR3, mR2, mR3, iR2mR3, iR3mR2
-            CALL errore('impose_asr3', "A matrix element that should be zero isn't. Increase the image distance search in qq2rr"&
-                                      //" with '-f' option, or if using non-center mat3R use asr3 with option '-m' ", 1)
-          ENDIF
-          fx(iR2,iR3)%F = 0._dp
-          CYCLE R3_LOOP
+      IF(iR2mR3<0 .or. iR3mR2<0.or.mR3<0 .or. mR2<0) THEN
+        IF( ANY(ABS(fx(iR2,iR3)%F) > eps0) ) THEN
+          print*, ">>", MAXVAL(ABS(fx(iR2,iR3)%F)), iR2, iR3, mR2, mR3, iR2mR3, iR3mR2
+          CALL errore('impose_asr3', "A matrix element that should be zero isn't. Increase the image distance search in qq2rr"&
+                                    //" with '-f' option, or if using non-center mat3R use asr3 with option '-m' ", 1)
         ENDIF
-      endif
+        fx(iR2,iR3)%F = 0._dp
+        CYCLE R3_LOOP
+      ENDIF
       !
 !$OMP PARALLEL DO DEFAULT(shared) PRIVATE(a,b,c,i,j,k,avg)  &
 !$OMP REDUCTION(+:delta) COLLAPSE(6)
-      DO a = 1,pold
+      DO a = 1,3
       DO b = 1,3
       DO c = 1,3
-        DO i = 1,natd
+        DO i = 1,nat
         DO j = 1,nat
         DO k = 1,nat
 
           IF( todo(iR2,iR3)%F(a,b,c, i,j,k) ) THEN
-            avg = norm * ( &
+            avg = onesixth * ( &
                       fx(iR2,   iR3   )%F(a,b,c, i,j,k) &
-                    + fx(iR3,   iR2   )%F(a,c,b, i,k,j))
-            if(.not. present(def)) &
-              avg = avg + norm * ( &
+                    + fx(iR3,   iR2   )%F(a,c,b, i,k,j) &
                     + fx(mR2,   iR3mR2)%F(b,a,c, j,i,k) &
                     + fx(iR3mR2,mR2   )%F(b,c,a, j,k,i) &
                     + fx(mR3,   iR2mR3)%F(c,a,b, k,i,j) &
@@ -500,21 +468,17 @@ MODULE asr3_module
 
             fx(iR2,   iR3   )%F(a,b,c, i,j,k) = avg
             fx(iR3,   iR2   )%F(a,c,b, i,k,j) = avg
-            if(.not. present(def)) then
-              fx(mR2,   iR3mR2)%F(b,a,c, j,i,k) = avg
-              fx(iR3mR2,mR2   )%F(b,c,a, j,k,i) = avg
-              fx(mR3,   iR2mR3)%F(c,a,b, k,i,j) = avg
-              fx(iR2mR3,mR3   )%F(c,b,a, k,j,i) = avg
-            endif
+            fx(mR2,   iR3mR2)%F(b,a,c, j,i,k) = avg
+            fx(iR3mR2,mR2   )%F(b,c,a, j,k,i) = avg
+            fx(mR3,   iR2mR3)%F(c,a,b, k,i,j) = avg
+            fx(iR2mR3,mR3   )%F(c,b,a, k,j,i) = avg
 
             todo(iR2,   iR3   )%F(a,b,c, i,j,k) = .false.
             todo(iR3,   iR2   )%F(a,c,b, i,k,j) = .false.
-            IF(.not. present(def)) THEN
-              todo(mR2,   iR3mR2)%F(b,a,c, j,i,k) = .false.
-              todo(iR3mR2,mR2   )%F(b,c,a, j,k,i) = .false.
-              todo(mR3,   iR2mR3)%F(c,a,b, k,i,j) = .false.
-              todo(iR2mR3,mR3   )%F(c,b,a, k,j,i) = .false.
-            endif
+            todo(mR2,   iR3mR2)%F(b,a,c, j,i,k) = .false.
+            todo(iR3mR2,mR2   )%F(b,c,a, j,k,i) = .false.
+            todo(mR3,   iR2mR3)%F(c,a,b, k,i,j) = .false.
+            todo(iR2mR3,mR3   )%F(c,b,a, k,j,i) = .false.
           ENDIF
 
         ENDDO
@@ -535,7 +499,7 @@ MODULE asr3_module
   !
   ! \/o\________\\\_________________________________________/^>
   ! Imposes sum rule on the first index of the FCs
-  REAL(DP) FUNCTION impose_asr3_1idx(nat,idx,fx,pow, def) RESULT(delta)
+  REAL(DP) FUNCTION impose_asr3_1idx(nat,idx,fx,pow) RESULT(delta)
     USE timers, ONLY : t_asr3a
     IMPLICIT NONE
     !
@@ -543,8 +507,6 @@ MODULE asr3_module
     TYPE(index_r_type) :: idx
     TYPE(forceconst3_ofRR),INTENT(inout) :: fx(idx%nR,idx%nR)
     REAL(DP),INTENT(in) :: pow
-    LOGICAL,INTENT(in),OPTIONAL :: def
-    integer :: natd, pold
     !
     INTEGER :: iR2,iR3, a,b,c, i,j,k
     REAL(DP):: deltot, delsig, delperm
@@ -553,13 +515,6 @@ MODULE asr3_module
     !
     CALL t_asr3a%start()
     !
-    if(present(def) .and. def) then
-      natd = 1
-      pold = 1
-    else
-      natd = nat
-      pold = 3
-    endif
     !
     invpow = 1._dp/pow
 
@@ -568,10 +523,10 @@ MODULE asr3_module
     DO iR2 = 1,idx%nR
       !
       DO j = 1,nat
-      DO i = 1,natd
+      DO i = 1,nat
         DO c = 1,3
         DO b = 1,3
-        DO a = 1,pold
+        DO a = 1,3
           !
           ! The sum is on one R (it does not matter which)
           ! and the first atom index
@@ -615,7 +570,7 @@ MODULE asr3_module
     CALL t_asr3a%stop()
     !
     ! Re-symmetrize the matrix
-    delperm = perm_symmetrize_fc3(nat,idx,fx, def=def)
+    delperm = perm_symmetrize_fc3(nat,idx,fx)
     !
     IF(iter==1) THEN
     WRITE(*,'(2x,a)') "Minimization started: create a file named 'STOP' to stop."
@@ -781,7 +736,6 @@ PROGRAM asr3
   CHARACTER(len=256) :: self, filein, fileout, aux
   INTEGER :: niter_max
   REAL(DP) :: pow
-  logical :: def
   !
   TYPE(grid) :: fcb
   INTEGER :: nq(3), nq_trip
@@ -793,7 +747,6 @@ PROGRAM asr3
   threshold    = cmdline_param_dble("t", 1.d-12)
   niter_max   = cmdline_param_int("n", 1000)
   pow         = cmdline_param_dble("p", 2._dp)
-  def         = cmdline_param_logical("d")
   use_modulo  = cmdline_param_logical("m")
   IF (cmdline_param_logical('h')) THEN
       WRITE(*,*) "Syntax: d3_asr3.x [-i FILEIN] [-o FILEOUT] [-t THR] [-n NITER] [-p POWER] [-m]"
@@ -825,7 +778,7 @@ PROGRAM asr3
   WRITE(*,*) " --- ------------ ---"
   ! ----------------------------------------------------------------------------
     CALL t_asr3io%start()
-  CALL fc%read(filein, S, def=def)
+  CALL fc%read(filein, S)
   CALL aux_system(s)
     CALL t_asr3io%stop()
   !
@@ -862,7 +815,7 @@ PROGRAM asr3
   !
   ALLOCATE(fx(idx2%nR, idx3%nR))
 
-  CALL reindex_fc3(S%nat,fc,idR23,idx2,idx3,fx,+1, def=def)
+  CALL reindex_fc3(S%nat,fc,idR23,idx2,idx3,fx,+1)
     CALL t_asr3idx%stop()
   CALL memstat(kb)
   WRITE(*,*) "FC3 reindex : done. //  Mem used:", kb/1000, "Mb"
@@ -873,11 +826,11 @@ PROGRAM asr3
 !!  threshold = impose_asr3_mauri(S%nat,idx2,fx)
   print*, "prova"
 
-    !  delta = perm_symmetrize_fc3(S%nat,idx2,fx, def=def)
+    !  delta = perm_symmetrize_fc3(S%nat,idx2,fx)
      !
      APPLY_ASR : &
      DO j = 1,niter_max
-       IF( impose_asr3_1idx(S%nat,idx2,fx,pow, def=def) < threshold) EXIT
+       IF( impose_asr3_1idx(S%nat,idx2,fx,pow) < threshold) EXIT
        OPEN(unit=100, file="STOP", status='OLD', iostat=ios)
        IF(ios==0) THEN
          CLOSE(100,status="DELETE")
@@ -890,11 +843,11 @@ PROGRAM asr3
   ! ----------------------------------------------------------------------------
   !
     CALL t_asr3idx%start()
-  CALL reindex_fc3(S%nat,fc,idR23,idx2,idx3,fx,-1, def=def)
+  CALL reindex_fc3(S%nat,fc,idR23,idx2,idx3,fx,-1)
     CALL t_asr3idx%stop()
 
     CALL t_asr3io%start()
-  CALL fc%write(fileout, S, def=def)
+  CALL fc%write(fileout, S)
     CALL t_asr3io%stop()
   !
   CALL print_citations_linewidth()
